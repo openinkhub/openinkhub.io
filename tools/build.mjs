@@ -188,7 +188,9 @@ const QA_FORMS = [
 ];
 const reEsc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 function boldKeyphrase(t, kp) {
-  if (!kp || /<strong>/i.test(t)) return t;
+  if (!kp) return t;
+  const strong = [...t.matchAll(/<strong>([\s\S]*?)<\/strong>/gi)].map((m) => m[1].replace(/<[^>]+>/g, "").toLowerCase());
+  if (strong.some((s) => s.includes(kp.toLowerCase()))) return t; // already bold
   // whole-phrase match outside tags; flexible whitespace
   const re = new RegExp(`(^|[^\\w])(${reEsc(kp).replace(/\s+/g, "\\s+")})(?!\\w)(?![^<]*>)`, "i");
   return t.replace(re, (m, pre, k) => `${pre}<strong>${k}</strong>`);
@@ -204,14 +206,35 @@ function qaLead(p, kp) {
   if (kp && /^seo (agency|company|services|services company|experts?) in /i.test(kp)) return QA_ASK[qaHash(p) % QA_ASK.length](kpShow(kp));
   return "";
 }
+const hasKp = (t, kp) => !!kp && new RegExp(`(^|[^\\w])${reEsc(kp).replace(/\s+/g, "\\s+")}(?!\\w)`, "i").test(t.replace(/<[^>]+>/g, ""));
+const answerBox = (t, kp, p) => {
+  t = t.trim();
+  const lead = hasKp(t, kp) ? "" : qaLead(p, kp);
+  return `<div class="quick-answer"><p>${boldKeyphrase(lead ? `${lead} ${t}` : t, kp)}</p></div>`;
+};
+// pages without a written quick answer: the opening paragraph of the content (before the first H2) is the direct
+// answer when it reads as one (25-100 words); a hand-written answer in content/seo/direct-answers.json goes first
+// instead where the opening is scene-setting. Legal pages, listings and the 404 page get none.
+const QA_WRITTEN = fs.existsSync(path.join(C, "seo", "direct-answers.json")) ? load(path.join(C, "seo", "direct-answers.json")) : {};
+const QA_TYPES = Object.fromEntries(RECS.map((r) => [r.path, r.type]));
+const QA_SKIP = /^\/(cookie|disclaimer|privacy-policy|refund|terms|shipping|contact-us|404)\/$|^\/(category|tag|page)\//;
+const qaWords = (t) => t.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+function promoteAnswer(html, kp, p) {
+  if (html.includes('class="quick-answer"') || QA_SKIP.test(p) || !["post", "guide", "page"].includes(QA_TYPES[p])) return html;
+  const start = html.indexOf("<!--seo:content-->");
+  if (start < 0) return html;
+  const h2 = html.indexOf("<h2", start);
+  const zone = html.slice(start, h2 < 0 ? undefined : h2);
+  const m = /<p(?: class="lead")?>([\s\S]*?)<\/p>/.exec(zone);
+  if (!m) return html;
+  const at = start + m.index;
+  if (QA_WRITTEN[p]) return html.slice(0, at) + answerBox(QA_WRITTEN[p], kp, p) + "\n" + html.slice(at);
+  if (qaWords(m[1]) < 25 || qaWords(m[1]) > 100) return html;
+  return html.slice(0, at) + answerBox(m[1], kp, p) + html.slice(at + m[0].length);
+}
 function directAnswers(html, kp, p) {
-  for (const re of QA_FORMS) html = html.replace(re, (m, t) => {
-    t = t.trim();
-    const has = kp && new RegExp(`(^|[^\\w])${reEsc(kp).replace(/\s+/g, "\\s+")}(?!\\w)`, "i").test(t.replace(/<[^>]+>/g, ""));
-    const lead = has ? "" : qaLead(p, kp);
-    return `<div class="quick-answer"><p>${boldKeyphrase(lead ? `${lead} ${t}` : t, kp)}</p></div>`;
-  });
-  return html;
+  for (const re of QA_FORMS) html = html.replace(re, (m, t) => answerBox(t, kp, p));
+  return promoteAnswer(html, kp, p);
 }
 const POSTS = RECS.filter((r) => r.type === "post").sort((a, b) => (b.date || "").localeCompare(a.date || ""));
 const now = new Date();
