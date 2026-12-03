@@ -583,7 +583,7 @@
       "/whatsapp-business-calling/": "WhatsApp Business Calling: Voice Calls Within Chat in 2027",
       "/seo-agency-in-patna-top-seo-services-company/": "SEO Company in Patna: Services, Maps & AI Search in 2027"
     },
-    "skipPaths": ["/best-answer-engine-optimization-services/", "/generative-engine-optimization/"],
+    "skipPaths": ["/best-answer-engine-optimization-services/", "/generative-engine-optimization/", "/artificial-intelligence-optimization/"],
     "skipTypes": [],
     "overrides": {
       "/best-seo-agency-in-aizawl/": "SEO Agency in Aizawl (2026): Local & AI Search, Mizoram",
