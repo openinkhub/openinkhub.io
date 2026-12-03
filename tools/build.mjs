@@ -1261,9 +1261,17 @@ function sitemaps() {
   const idx = ['<?xml version="1.0" encoding="UTF-8"?>', '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];
   const listed = [];
   for (const name of ["home", "posts", "pages", "categories", "tags", "archives"]) {
-    const rows = [...(groups[name] || [])].sort((a, b) => (b.lastmod || "").localeCompare(a.lastmod || ""));
+    // lastmod = the later of the imported lastmod and the page's own modified date (IST, as in the page's dateModified),
+    // so pages edited here tell Google they changed
+    const lastmodOf = (r) => {
+      const mod = r.modified ? (/[+-]\d\d:\d\d$|Z$/.test(r.modified) ? r.modified : r.modified + "+05:30") : "";
+      if (!r.lastmod) return mod;
+      if (!mod) return r.lastmod;
+      return Date.parse(mod) > Date.parse(r.lastmod) ? mod : r.lastmod;
+    };
+    const rows = [...(groups[name] || [])].sort((a, b) => (Date.parse(lastmodOf(b)) || 0) - (Date.parse(lastmodOf(a)) || 0));
     const urls = rows.map((r) => {
-      const lm = r.lastmod || r.modified ? `<lastmod>${E(r.lastmod || (r.modified || "") + "+00:00")}</lastmod>` : "";
+      const lm = lastmodOf(r) ? `<lastmod>${E(lastmodOf(r))}</lastmod>` : "";
       return `<url><loc>${E(r.path !== "/" ? r.url : BASE + "/")}</loc>${lm}</url>\n`;
     }).join("");
     write(`/sitemap-${name}.xml`, '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n");

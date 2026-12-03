@@ -204,6 +204,54 @@
       "to": "/",
       "code": 301,
       "why": "old URL still crawled by Google, 404 (Search Console, 2026-12-03)"
+    },
+    {
+      "from": "/applicant-tracking-system/",
+      "to": "/application-tracking-system/",
+      "code": 301,
+      "why": "old WordPress URL in Search Console 'crawled, not indexed' (2026-12-03)"
+    },
+    {
+      "from": "/clients/",
+      "to": "/our-success-stories/",
+      "code": 301,
+      "why": "old WordPress URL in Search Console 'crawled, not indexed' (2026-12-03)"
+    },
+    {
+      "from": "/hello-world/",
+      "to": "/category/best-seo-content-agency/",
+      "code": 301,
+      "why": "old WordPress URL in Search Console 'crawled, not indexed' (2026-12-03)"
+    },
+    {
+      "from": "/feed/",
+      "to": "/category/best-seo-content-agency/",
+      "code": 301,
+      "why": "old WordPress URL in Search Console 'crawled, not indexed' (2026-12-03)"
+    },
+    {
+      "from": "/category/best-seo-content-agency/feed/",
+      "to": "/category/best-seo-content-agency/",
+      "code": 301,
+      "why": "old WordPress URL in Search Console 'crawled, not indexed' (2026-12-03)"
+    },
+    {
+      "from": "/category/beyond-news/feed/",
+      "to": "/category/best-seo-content-agency/",
+      "code": 301,
+      "why": "old WordPress URL in Search Console 'crawled, not indexed' (2026-12-03)"
+    },
+    {
+      "from": "/category/:cat/feed/",
+      "to": "/category/best-seo-content-agency/",
+      "code": 301,
+      "why": "old WordPress URL in Search Console 'crawled, not indexed' (2026-12-03)"
+    },
+    {
+      "from": "/wp-includes/*",
+      "to": "/",
+      "code": 301,
+      "why": "old WordPress URL in Search Console 'crawled, not indexed' (2026-12-03)"
     }
   ]
 }
