@@ -59,7 +59,7 @@ for (const p of D.plans) {
 <tbody><tr><td>${E(p.name)} AI SEO</td><td>From ${E(p.price)}* ${E(p.period)}</td>${p.best_for ? `<td>${E(p.best_for)}</td>` : ""}</tr></tbody></table>
 <h2>What the ${E(p.name)} AI SEO plan includes</h2>
 ${includesHtml(p)}
-<h2>How the ${E(p.name)} plan works</h2>
+${p.fit ? `<h2>Who the ${E(p.name)} plan is for</h2>\n<p>${E(p.fit)}</p>\n` : ""}<h2>How the ${E(p.name)} plan works</h2>
 <ol>${li(p.process)}</ol>
 <p>${others.some(ready) ? `Need more? See the ${others.filter(ready).map((o) => lk(o, E(o.name))).join(" and ")} plan${others.filter(ready).length > 1 ? "s" : ""}, or read` : "Read"} about our <a href="/best-seo-services-in-india/">SEO services in India</a>.</p>`;
   // shared by every plan page: rendered outside <!--seo:content--> by build.mjs, so it does not count as duplicate content

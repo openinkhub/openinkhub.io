@@ -471,7 +471,14 @@ function fixAnchors(html) {
   return html;
 }
 const NO_KIT = new Set([]); // every page gets the parts it lacks
-const kitFor = (rec, body, legal) => (RULES.autofix.topicKits && !legal && !NO_KIT.has(rec.path.replace(/^\/+|\/+$/g, "")) ? kitHtml(rec, body, KITS) : "");
+// City guides get no kit: the same four blocks on 100 city pages read as doorway boilerplate, and each guide
+// already has its own steps, sources and examples. Blog posts and guides use the blog title year (2027).
+const TY = RULES.titleYear || {};
+const kitFor = (rec, body, legal) => {
+  if (!RULES.autofix.topicKits || legal || NO_KIT.has(rec.path.replace(/^\/+|\/+$/g, "")) || rec.content_source === "city-posts" || /^\/(best-)?seo-agency-in-/.test(rec.path)) return "";
+  const blog = TY.blogYear && (TY.blogTypes || ["post", "guide"]).includes(rec.type);
+  return kitHtml(rec, body, { ...KITS, year: blog ? TY.blogYear : TY.year || KITS.year });
+};
 
 const LEGAL = new Set(["privacy-policy", "terms", "refund", "shipping", "disclaimer", "cookie"]);
 
@@ -774,7 +781,7 @@ function pageTpl(rec) {
     lead = `<p class="lead">${m[1]}</p>`;
     body = body.slice(m[0].length);
   }
-  const faqs = contentHasFaq(body, rec.faqs) ? "" : faqBlock(rec.faqs);
+  const faqs = contentHasFaq(body, rec.faqs) ? "" : (rec.plan ? (f) => f && `<!--seo:content-->${f}<!--/seo:content-->` : (f) => f)(faqBlock(rec.faqs)); // plan pages: the FAQ is their own copy, so the audit reads it
   const contact = rec.path === "/contact-us/" ? contactCards() : "";
   const img = rec.featured_image;
   const heroImg = img && !legal ? `<div class="page-hero-img"><img src="${E(rel(img.src))}" alt="${E(img.alt || h1Txt)}" ` +

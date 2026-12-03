@@ -12,9 +12,9 @@
       "keyword": "affordable seo packages",
       "title": "Affordable SEO Packages: Basic AI SEO Plan",
       "h1": "Affordable SEO packages: the Basic AI SEO plan",
-      "description": "Basic AI SEO plan from ₹10,000/month: 30 pages optimised, 30 blogs, 600 social posts, 150 profile links, AEO, GEO and local SEO. GST extra.",
+      "description": "Affordable SEO packages from ₹10,000/month: 30 pages optimised, 30 blogs, 600 social posts, 150 profile links, AEO, GEO and local SEO. GST extra.",
       "brochure": "/brochures/openink-hub-basic-ai-seo-plan.pdf",
-      "intro": "Our affordable SEO package for businesses that want to rank on Google and be cited in AI answers. The Basic AI SEO plan starts at ₹10,000* per month and runs as an ongoing monthly project, with its targets set for months 10 to 12.",
+      "intro": "Our affordable SEO packages start here, for businesses that want to rank on Google and be cited in AI answers. The Basic AI SEO plan starts at ₹10,000* per month and runs as an ongoing monthly project, with its targets set for months 10 to 12.",
       "best_for": "",
       "includes": [
         {
@@ -264,7 +264,8 @@
           "title": "Social media marketing",
           "text": "Marketing across Facebook, Instagram, X, LinkedIn and YouTube."
         }
-      ]
+      ],
+      "fit": "Choose these affordable SEO packages if you are starting out. You get the technical and on-page groundwork, 30 mapped pages, fresh content every month, local SEO and AI search work at our lowest monthly price. If you also need monthly link building, the Standard plan adds it."
     },
     {
       "key": "standard",
@@ -275,7 +276,7 @@
       "keyword": "seo pricing packages",
       "title": "SEO Pricing Packages: Standard AI SEO Plan",
       "h1": "SEO pricing packages: the Standard AI SEO plan",
-      "description": "Standard AI SEO plan from ₹15,000/month: everything in Basic plus 300 backlinks a month and full Google Business Profile management. GST extra.",
+      "description": "SEO pricing packages from ₹15,000/month: everything in Basic plus 300 backlinks a month and full Google Business Profile management. GST extra.",
       "brochure": "/brochures/openink-hub-standard-ai-seo-plan.pdf",
       "intro": "SEO pricing packages built around one clear monthly price. The Standard AI SEO plan starts at ₹15,000* per month: everything in Basic, plus 300 backlink submissions every month and full Google Business Profile management. It runs as an ongoing monthly project, with its targets set for months 10 to 12.",
       "best_for": "",
@@ -527,7 +528,8 @@
           "title": "Social media marketing",
           "text": "Marketing across Facebook, Instagram, X, LinkedIn and YouTube."
         }
-      ]
+      ],
+      "fit": "These SEO pricing packages suit businesses that have the basics in place and now need authority. Standard keeps everything in Basic and adds 300 backlink submissions a month and full Google Business Profile management. If you also want your social media run for you, choose Premium."
     },
     {
       "key": "premium",
@@ -538,9 +540,9 @@
       "keyword": "monthly seo packages",
       "title": "Monthly SEO Packages: Premium AI SEO Plan",
       "h1": "Monthly SEO packages: the Premium AI SEO plan",
-      "description": "Premium AI SEO plan from ₹20,000/month: everything in Standard plus full social media marketing on 5 platforms. GST extra.",
+      "description": "Monthly SEO packages: Premium AI SEO from ₹20,000/month, everything in Standard plus full social media marketing on 5 platforms. GST extra.",
       "brochure": "/brochures/openink-hub-premium-ai-seo-plan.pdf",
-      "intro": "Our most complete monthly SEO package. The Premium AI SEO plan starts at ₹20,000* per month: everything in Standard, plus full social media marketing on Facebook, Instagram, X, LinkedIn and YouTube, with content creation, scheduling and engagement management. It runs as an ongoing monthly project, with its targets set for months 10 to 12.",
+      "intro": "Premium is the most complete of our monthly SEO packages. The Premium AI SEO plan starts at ₹20,000* per month: everything in Standard, plus full social media marketing on Facebook, Instagram, X, LinkedIn and YouTube, with content creation, scheduling and engagement management. It runs as an ongoing monthly project, with its targets set for months 10 to 12.",
       "best_for": "",
       "includes": [
         {
@@ -786,7 +788,8 @@
           "title": "WordPress and Next.js development",
           "text": "Complete websites: WordPress with a custom theme, SEO plugin and caching, or Next.js with server-side rendering and static generation. Both include SEO-ready product, service and location pages."
         }
-      ]
+      ],
+      "fit": "Our monthly SEO packages at Premium level suit businesses that want one team for search and social. You get everything in Standard, plus content creation, scheduling and engagement on five social platforms. If you only need SEO and AI search work, Basic or Standard costs less."
     }
   ]
 }

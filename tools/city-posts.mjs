@@ -25,6 +25,7 @@
  *   example   a worked local scenario
  *   faqs      [[question, answer], x3]
  *   near      nearby city slugs (link to /best-seo-agency-in-<slug>/)
+ *   see       optional [href, link text]: the sister page for the same city (guide <-> service page)
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -148,6 +149,8 @@ function render(c, img) {
     `<p>${E(pick(k("lead"), LEAD)(c.city))}</p>`,
     ...c.intro.map((p) => `<p>${T(p)}</p>`),
     `<blockquote><p><strong>Quick answer:</strong> ${T(c.quick)}</p></blockquote>`,
+    // see: [href, text] — the sister page for the same city (guide <-> service page), so the two don't compete
+    c.see ? `<p>Also read ${`<a href="${E(c.see[0])}">${E(c.see[1])}</a>`}.</p>` : "",
     h2("market"), `<p>${T(c.market)}</p>`,
     `<ul>${c.sectors.map(([s, d]) => `<li><strong>${E(s)}:</strong> ${T(d)}</li>`).join("")}</ul>`,
     h2("seo"), `<p>${T(c.seo)}</p>`, `<ul>${c.tactics.map((t) => `<li>${T(t)}</li>`).join("")}</ul>`, `<p>${pick(k("cseo"), CITE.seo)} ${pick(k("lseo"), LINKS.seo)}</p>`,
