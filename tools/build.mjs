@@ -18,6 +18,7 @@ import { makeCover, makeArticleCover, coverFigure } from "./covers.mjs";
 import { kitHtml, cardify, cardLists, faqPlain, openDetails, fixLinks } from "./layout.mjs";
 import { simplifyHtml } from "./content-rules.mjs";
 import { splitService, renderBlocks, ctaRow } from "./service-layout.mjs";
+import { addCaseStudy } from "./case-studies.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const C = path.join(ROOT, "content");
@@ -171,6 +172,9 @@ function cityCompare(rec) {
 }
 const RECS = fs.readdirSync(path.join(C, "pages")).filter((n) => n.endsWith(".json")).sort()
   .map((n) => load(path.join(C, "pages", n))).filter((r) => r.status === 200 && r.head).map(fixRecord); // safe SEO auto-fixes (content/seo/rules.json)
+// client case studies on city pages (content/city-case-studies.json), added before the SEO checks read the content
+const CASES = fs.existsSync(path.join(C, "city-case-studies.json")) ? load(path.join(C, "city-case-studies.json")) : {};
+for (const r of RECS) addCaseStudy(r, CASES, HOME.work?.items || []);
 const HTML_FIXES = {}; // image fixes applied per page, reported in /admin
 const POSTS = RECS.filter((r) => r.type === "post").sort((a, b) => (b.date || "").localeCompare(a.date || ""));
 const now = new Date();

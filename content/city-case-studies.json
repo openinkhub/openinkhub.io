@@ -1,0 +1,30 @@
+{
+  "_note": "Client case studies on city pages, keyed by page path. Facts (services, screenshot, PageSpeed scores, referring domains) come from the matching work item in content/home.json (by url); only the story text lives here. Rendered by tools/case-studies.mjs into the page content, before the FAQ heading. Only real clients, only facts we can show.",
+  "/best-seo-agency-in-bhubaneswar/": {
+    "url": "https://skyyriderelectric.com/",
+    "place": "Bhubaneswar",
+    "h2": "Bhubaneswar case study: Skyy Rider Electric",
+    "story": [
+      "Skyy Rider Electric is an electric vehicle maker with its head office on the Govt. Polytechnic campus in Bhubaneswar and a manufacturing unit in Jatani. It builds golf carts, e-rickshaws, e-buses and e-trucks, and sells to campuses, resorts, farmhouses and factories across India.",
+      "We built its product website and run its SEO. Each vehicle has its own page written for the way buyers search, such as an electric golf cart for a resort or a campus. Every page ends in an enquiry, so search visits turn into sales conversations. For a Bhubaneswar maker, this is the lesson: a local business can rank for national product searches when each product page answers one buyer's need."
+    ]
+  },
+  "/best-seo-agency-in-delhi/": {
+    "url": "https://etrialtrack.in/",
+    "place": "New Delhi",
+    "h2": "Delhi case study: eTrialTrack",
+    "story": [
+      "eTrialTrack is a clinical trial software company based in East Delhi. Its platform covers EDC, CTMS, eConsent, ePRO, RTSM and telehealth, and its buyers are sponsors, CROs and research sites.",
+      "We built the website and handle its SEO and AEO. Each module has its own product page, so a buyer who searches for eConsent or RTSM software lands on the right answer at once. The copy opens with a direct answer, and schema markup labels the company, products and FAQs, so Google and AI assistants can describe the platform correctly. In a crowded Delhi NCR software market, clear product pages and answer-first copy are what set a niche B2B firm apart."
+    ]
+  },
+  "/best-seo-agency-in-bangalore/": {
+    "url": "https://rekhakrishnamurthy.com/",
+    "place": "Bengaluru",
+    "h2": "Bangalore case study: Makeup By Rekha",
+    "story": [
+      "Makeup By Rekha is a bridal makeup artist based in Kumaraswamy Layout, Bengaluru. She offers HD and airbrush bridal makeup and runs a makeup academy.",
+      "We built a booking-focused website with separate pages for HD makeup, airbrush makeup, the academy and her portfolio. Local SEO, including her Google Business Profile, address and opening hours in schema, helps brides in South Bengaluru find her and book a trial. For a Bangalore service business, this shows how a focused local site can compete with large listing apps."
+    ]
+  }
+}

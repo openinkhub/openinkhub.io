@@ -59,7 +59,9 @@ const H = {
     (c) => `Where AI optimization pays off in ${c}`, (c) => `Using AI to scale search work in ${c}`],
   example: [(c) => `A worked example from ${c}`, (c) => `What this looks like for a ${c} business`, (c) => `Putting it together in ${c}`,
     (c) => `A ${c} scenario, step by step`],
-  areas: [(c) => `Areas we cover in and around ${c}`, (c) => `Serving businesses across ${c}`, (c) => `${c} neighbourhoods and nearby markets`],
+  areas: [(c) => `Areas we cover in and around ${c}`, (c) => `Serving businesses across ${c}`, (c) => `${c} neighbourhoods and nearby markets`,
+    (c) => `Localities to target in ${c}`, (c) => `Where in ${c} your customers search from`, (c) => `Mapping ${c} one locality at a time`,
+    (c) => `Beyond central ${c}`],
   faq: [(c) => `${c} SEO, AEO, GEO and AIO — FAQs`, (c) => `Frequently asked questions about SEO in ${c}`, (c) => `Questions ${c} business owners ask us`],
 };
 const LINKS = {
@@ -90,10 +92,18 @@ const LEAD = [
   (c) => `A good SEO agency in ${c} should help you win on Google and in AI answers. Below, we explain how that works locally.`,
   (c) => `Hiring an SEO agency in ${c}? First, see how search, answer engines and AI tools shape local buying decisions.`,
 ];
+// (c, areas list, sector, first area, other areas) - every line keeps the keyphrase "SEO agency in <city>"
 const AREAS = [
   (c, a) => `As an SEO agency in ${c}, we also work with businesses in ${a}.`,
-  (c, a) => `In practice, our work as an SEO agency in ${c} covers ${a}.`,
-  (c, a) => `So we support clients of our SEO agency in ${c} across ${a}.`,
+  (c, a) => `Beyond the city centre, our SEO agency in ${c} supports firms in ${a}.`,
+  (c, a, s) => `For ${s} and other local trades, our work as an SEO agency in ${c} reaches ${a}.`,
+  (c, a, s, f, r) => `${f} is only the start: as an SEO agency in ${c}, we also plan local pages for ${r}.`,
+  (c, a) => `Search demand changes from one area to the next, so our SEO agency in ${c} plans for ${a}.`,
+  (c, a) => `Local pages work best when they name real places, so as an SEO agency in ${c} we target ${a}.`,
+  (c, a) => `If your customers come from ${a}, an SEO agency in ${c} should give each of those areas its own page.`,
+  (c, a, s) => `Our SEO agency in ${c} plans ${s} content for buyers in ${a}.`,
+  (c, a, s, f, r) => `Starting from ${f}, our plans as an SEO agency in ${c} also cover ${r}.`,
+  (c, a) => `Each locality searches a little differently, which is why our SEO agency in ${c} treats ${a} as separate markets.`,
 ];
 // Primary-source citations (authority signal), rotated per city
 const CITE = {
@@ -116,23 +126,54 @@ function steps(c, k) {
   const lc = (x) => x.charAt(0).toLowerCase() + x.slice(1);
   const sec = c.sectors.slice(0, 2).map(([n]) => lc(n));
   const q = c.questions[0].replace(/\*\*/g, "").trim();
+  const [a1, a2] = [c.areas[0], c.areas[1]], s = sec.join(" and ");
   return [
-    `First, focus on the searches that matter most here, such as ${sec.join(" and ")}.`,
-    `Next, name the areas you serve, like ${c.areas[0]} and ${c.areas[1]}, on your service pages.`,
-    `Then answer the questions people ask, for example: “${q}”`,
+    pick(k("st1"), [`First, focus on the searches that matter most here, such as ${s}.`, `First, start with the demand that is already there: ${s}.`,
+      `To begin, list the services buyers look for most, such as ${s}.`, `First, rank for what people here need most, like ${s}.`]),
+    pick(k("st2"), [`Next, name the areas you serve, like ${a1} and ${a2}, on your service pages.`, `Next, give ${a1} and ${a2} their own local pages.`,
+      `After that, mention ${a1}, ${a2} and other localities wherever you describe a service.`, `Next, show the localities you cover, starting with ${a1} and ${a2}.`]),
+    pick(k("st3"), [`Then answer the questions people ask, for example: “${q}”`, `Then write a clear answer to common questions, such as “${q}”`,
+      `Then add an FAQ that covers questions like “${q}”`, `Then reply on your pages to what buyers really type, such as “${q}”`]),
     pick(k("sgbp"), STEP_GBP),
     pick(k("strk"), STEP_TRACK),
   ];
 }
-const DEMO = `<a href="https://calendly.com/openinkhub/30min/">book a free 30-minute demo</a>`;
+const DEMO = (t) => `<a href="https://calendly.com/openinkhub/30min/">${t}</a>`;
 const CONTACT = (t) => `<a href="/contact-us/">${t}</a>`;
-const CTA = [
-  (c) => `Want a plan from an SEO agency in ${c}? ${CONTACT("Talk to the Openink Hub team")} or ${DEMO}.`,
-  (c) => `Ready to work with an SEO agency in ${c}? ${CONTACT("Get in touch")}, or ${DEMO} with our team.`,
-  (c) => `If you run a business in ${c} and need an SEO agency in ${c}, we'd be glad to review your search presence. ${CONTACT("Contact us")} or ${DEMO}.`,
-  (c) => `Curious where your ${c} business stands in Google and AI answers? As an SEO agency in ${c}, we can tell you. ${CONTACT("Ask us for an audit")} or ${DEMO}.`,
-  (c) => `Planning your next step with an SEO agency in ${c}? ${CONTACT("Message the Openink Hub team")}, or ${DEMO}.`,
+// Closing call to action: opener x contact x demo x joiner, picked per city, with the city's own sector and area.
+// Every opener keeps the keyphrase "SEO agency in <city>" (keyphrase density), in a different sentence each time.
+const CTA_OPEN = [
+  (c, s) => `Want an SEO agency in ${c} to plan search for your ${s} business?`,
+  (c, s, a) => `Ready to be found across ${a}? Our SEO agency in ${c} can help.`,
+  (c) => `Need an SEO agency in ${c} that also covers AI answers?`,
+  (c) => `Curious how an SEO agency in ${c} would rate your Google and ChatGPT presence?`,
+  (c, s) => `Planning to grow your ${s} enquiries with an SEO agency in ${c}?`,
+  (c) => `Not sure where your website is losing customers? An SEO agency in ${c} can find out.`,
+  (c) => `Thinking about hiring an SEO agency in ${c}?`,
+  (c, s, a) => `Running a business near ${a}? Start with a short chat with an SEO agency in ${c}.`,
 ];
+const CTA_CONTACT = [(c) => `Talk to our team about ${c}`, (c) => `Send us your ${c} website`, (c) => `Ask for a free ${c} search review`,
+  () => "Message the Openink Hub team", () => "Contact us", (c) => `Tell us about your ${c} market`, () => "Share your goals with us", () => "Get in touch"];
+const CTA_DEMO = [() => "book a free 30-minute demo", () => "pick a slot for a free call", () => "schedule a short video call",
+  () => "book a free strategy session", () => "choose a time on our calendar", () => "set up a 30-minute walkthrough",
+  (c) => `book a call to go through your ${c} rankings`, () => "reserve a free consultation"];
+const CTA_JOIN = [" or ", ", or ", ". You can also ", " — or "];
+const CTA = { open: CTA_OPEN, contact: CTA_CONTACT, demo: CTA_DEMO, join: CTA_JOIN };
+
+// keep acronyms ("NRI services") and drop "(Trichy)"-style asides from names used inside sentences
+const lcFirst = (x) => (/^[A-Z][a-z]/.test(x) ? x.charAt(0).toLowerCase() + x.slice(1) : x);
+const short = (x) => x.replace(/\s*\(.*?\)/g, "");
+// "A, B and C" from up to five localities (long lists made the sentence hard to read)
+const list = (a) => (a.length === 1 ? a[0] : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`);
+function cta(c, k) {
+  const city = short(c.city), s = lcFirst(short(c.sectors[0][0])), a = short(c.areas[0]);
+  const j = pick(k("cj"), CTA.join), contact = pick(k("cc"), CTA.contact)(city), demo = pick(k("cd"), CTA.demo)(city);
+  return `${E(pick(k("co"), CTA.open)(city, s, a))} ${CONTACT(E(contact))}${j}${DEMO(E(demo))}.`;
+}
+function areasLine(c, k) {
+  const ar = c.areas.slice(0, 5).map(short);
+  return pick(k("areas"), AREAS)(short(c.city), list(ar), lcFirst(short(c.sectors[0][0])), ar[0], list(ar.slice(1)));
+}
 
 function render(c, img) {
   const k = (s) => c.file + ":" + s;
@@ -158,11 +199,11 @@ function render(c, img) {
     h2("geo"), `<p>${T(c.geo)} ${pick(k("lgeo"), LINKS.geo)}</p>`,
     h2("aio"), `<p>${T(c.aio)} ${pick(k("laio"), LINKS.aio)}</p>`,
     h2("example"), `<p>${T(c.example)}</p>`,
-    h2("areas"), `<p>${E(pick(k("areas"), AREAS)(c.city, c.areas.slice(0, -1).join(", ") + " and " + c.areas[c.areas.length - 1]))}</p>`,
+    h2("areas"), `<p>${E(areasLine(c, k))}</p>`,
     near.length ? `<p>Also see nearby: ${near.join(", ")}.</p>` : "",
     `<h2>${E(pick(k("steps"), STEPS_H)(c.city))}</h2>`, `<ul>${steps(c, k).map((x) => `<li>${E(x)}</li>`).join("")}</ul>`,
     h2("faq"), ...c.faqs.flatMap(([q, a]) => [`<h3>${E(q)}</h3>`, `<p>${T(a)}</p>`]),
-    `<p>${pick(k("cta"), CTA)(E(c.city))}</p>`,
+    `<p>${cta(c, k)}</p>`,
   ].filter(Boolean).join("\n");
 }
 
