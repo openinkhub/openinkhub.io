@@ -106,13 +106,43 @@ const AREAS = [
   (c, a) => `Each locality searches a little differently, which is why our SEO agency in ${c} treats ${a} as separate markets.`,
 ];
 // Primary-source citations (authority signal), rotated per city
+// Each source has several phrasings (most name the city), so no citation sentence repeats across the 100 guides
+const A = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
+const STARTER = (t) => A("https://developers.google.com/search/docs/fundamentals/seo-starter-guide", t);
+const LOCALRANK = (t) => A("https://support.google.com/business/answer/7091", t);
+const CWV = (t) => A("https://developers.google.com/search/docs/appearance/core-web-vitals", t);
+const FAQPAGE = (t) => A("https://schema.org/FAQPage", t);
+const SDGUIDE = (t) => A("https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data", t);
+const HELPFUL = (t) => A("https://developers.google.com/search/docs/fundamentals/creating-helpful-content", t);
 const CITE = {
-  seo: [`In addition, Google's own <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide" target="_blank" rel="noopener">SEO starter guide</a> sets out the same basics.`,
-    `Also, Google explains how relevance, distance and prominence decide local results in its <a href="https://support.google.com/business/answer/7091" target="_blank" rel="noopener">local ranking guide</a>.`,
-    `Speed also matters, as Google's <a href="https://developers.google.com/search/docs/appearance/core-web-vitals" target="_blank" rel="noopener">Core Web Vitals documentation</a> explains.`],
-  aeo: [`In practice, marking up answers with <a href="https://schema.org/FAQPage" target="_blank" rel="noopener">FAQPage structured data</a> helps search engines read them.`,
-    `In addition, Google's <a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" target="_blank" rel="noopener">structured data guide</a> shows how to label answers for search.`,
-    `After that, clear, people-first answers are what Google's <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content" target="_blank" rel="noopener">helpful content guidance</a> asks for.`],
+  seo: [
+    () => `In addition, Google's own ${STARTER("SEO starter guide")} sets out the same basics.`,
+    (c) => `In fact, Google's ${STARTER("search starter guide")} lists the same fundamentals for ${c} sites.`,
+    (c) => `Also, these are the basics Google recommends to every site owner, ${c} included, in its ${STARTER("SEO starter guide")}.`,
+    () => `For example, Google's ${STARTER("beginner's guide to SEO")} covers titles, links and crawling.`,
+    () => `Also, Google explains how relevance, distance and prominence decide local results in its ${LOCALRANK("local ranking guide")}.`,
+    (c) => `In fact, map results in ${c} follow the three factors in Google's ${LOCALRANK("guide to local rankings")}.`,
+    () => `In addition, Google's ${LOCALRANK("Business Profile ranking help page")} confirms that complete, active profiles rank better nearby.`,
+    (c) => `Similarly, Google spells out what decides ${c} map listings in its ${LOCALRANK("local results guide")}.`,
+    () => `Speed also matters, as Google's ${CWV("Core Web Vitals documentation")} explains.`,
+    (c) => `Also, many ${c} visitors browse on mobile data. Google's ${CWV("Core Web Vitals guide")} sets the speed targets.`,
+    () => `In addition, Google measures loading, response and layout shift, as its ${CWV("page experience documentation")} describes.`,
+    (c) => `Besides, fast pages keep ${c} buyers from leaving, as Google's ${CWV("Web Vitals guidance")} shows.`,
+  ],
+  aeo: [
+    () => `In practice, marking up answers with ${FAQPAGE("FAQPage structured data")} helps search engines read them.`,
+    (c) => `Also, mark up these ${c} answers with the ${FAQPAGE("schema.org FAQPage type")} so machines can read them.`,
+    () => `In addition, the ${FAQPAGE("FAQPage vocabulary")} tells search engines which text is a question and which is the answer.`,
+    (c) => `For instance, ${FAQPAGE("FAQPage markup")} turns each ${c} answer into data search tools can read.`,
+    () => `In addition, Google's ${SDGUIDE("structured data guide")} shows how to label answers for search.`,
+    (c) => `Likewise, Google's ${SDGUIDE("introduction to structured data")} shows ${c} firms how to label services and FAQs.`,
+    () => `Also, Google's ${SDGUIDE("structured data documentation")} lists the markup that can earn rich results.`,
+    (c) => `Then, ${c} sites can follow Google's ${SDGUIDE("guide to structured data")} to label answers.`,
+    () => `After that, clear, people-first answers are what Google's ${HELPFUL("helpful content guidance")} asks for.`,
+    (c) => `Also, write for ${c} readers first, as Google's ${HELPFUL("guide to helpful content")} recommends.`,
+    () => `In addition, Google's ${HELPFUL("people-first content advice")} favours answers written from real experience.`,
+    (c) => `In short, answers from real ${c} experience match Google's ${HELPFUL("helpful content guidance")}.`,
+  ],
 };
 // "Key steps" list: short, transition-led sentences built from each city's own data (readability + transitions)
 const STEPS_H = [(c) => `Choosing an SEO agency in ${c}: key steps`, (c) => `Working with an SEO agency in ${c}: where to start`, (c) => `SEO agency in ${c}: a simple plan`, (c) => `Your first five SEO moves in ${c}`];
@@ -194,8 +224,8 @@ function render(c, img) {
     c.see ? `<p>Also read ${`<a href="${E(c.see[0])}">${E(c.see[1])}</a>`}.</p>` : "",
     h2("market"), `<p>${T(c.market)}</p>`,
     `<ul>${c.sectors.map(([s, d]) => `<li><strong>${E(s)}:</strong> ${T(d)}</li>`).join("")}</ul>`,
-    h2("seo"), `<p>${T(c.seo)}</p>`, `<ul>${c.tactics.map((t) => `<li>${T(t)}</li>`).join("")}</ul>`, `<p>${pick(k("cseo"), CITE.seo)} ${pick(k("lseo"), LINKS.seo)}</p>`,
-    h2("aeo"), `<p>${T(c.aeo)}</p>`, `<ul>${c.questions.map((q) => `<li>${T(q)}</li>`).join("")}</ul>`, `<p>${pick(k("caeo"), CITE.aeo)} ${pick(k("laeo"), LINKS.aeo)}</p>`,
+    h2("seo"), `<p>${T(c.seo)}</p>`, `<ul>${c.tactics.map((t) => `<li>${T(t)}</li>`).join("")}</ul>`, `<p>${pick(k("cseo"), CITE.seo)(short(c.city))} ${pick(k("lseo"), LINKS.seo)}</p>`,
+    h2("aeo"), `<p>${T(c.aeo)}</p>`, `<ul>${c.questions.map((q) => `<li>${T(q)}</li>`).join("")}</ul>`, `<p>${pick(k("caeo"), CITE.aeo)(short(c.city))} ${pick(k("laeo"), LINKS.aeo)}</p>`,
     h2("geo"), `<p>${T(c.geo)} ${pick(k("lgeo"), LINKS.geo)}</p>`,
     h2("aio"), `<p>${T(c.aio)} ${pick(k("laio"), LINKS.aio)}</p>`,
     h2("example"), `<p>${T(c.example)}</p>`,
