@@ -138,13 +138,30 @@
       "path": "/category/best-seo-content-agency/"
     },
     {
+      "count": 1,
+      "name": "AI SEO",
+      "slug": "ai-seo",
+      "path": "/category/ai-seo/",
+      "link": "https://openinkhub.io/category/ai-seo/",
+      "parent": 0,
+      "description": "",
+      "merges": [
+        "/category/seo-services/",
+        "/category/aeo/",
+        "/category/geo/",
+        "/category/aio/",
+        "/category/gmb/"
+      ]
+    },
+    {
       "count": 3,
       "name": "SEO",
       "slug": "seo-services",
       "path": "/category/seo-services/",
       "link": "https://openinkhub.io/category/seo-services/",
       "parent": 0,
-      "description": ""
+      "description": "",
+      "chip": false
     },
     {
       "id": 32,
@@ -163,7 +180,8 @@
       "path": "/category/aeo/",
       "link": "https://openinkhub.io/category/aeo/",
       "parent": 0,
-      "description": ""
+      "description": "",
+      "chip": false
     },
     {
       "count": 3,
@@ -172,7 +190,8 @@
       "path": "/category/geo/",
       "link": "https://openinkhub.io/category/geo/",
       "parent": 0,
-      "description": ""
+      "description": "",
+      "chip": false
     },
     {
       "count": 3,
@@ -181,7 +200,8 @@
       "path": "/category/aio/",
       "link": "https://openinkhub.io/category/aio/",
       "parent": 0,
-      "description": ""
+      "description": "",
+      "chip": false
     },
     {
       "count": 4,
@@ -190,7 +210,8 @@
       "path": "/category/gmb/",
       "link": "https://openinkhub.io/category/gmb/",
       "parent": 0,
-      "description": ""
+      "description": "",
+      "chip": false
     },
     {
       "count": 2,

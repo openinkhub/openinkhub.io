@@ -1308,5 +1308,79 @@
         ]
       }
     ]
+  },
+  "/category/ai-seo/": {
+    "eyebrow": "Blog category",
+    "h1": "AI SEO Articles: Rank on Google and in AI Answers in 2027",
+    "lead": "Every SEO, AEO, GEO, AIO and Google Business Profile article in one place, newest first.",
+    "quick": "AI SEO articles explain how to rank on Google and get cited by AI tools such as ChatGPT, Gemini, Perplexity and Google AI Overviews. They cover classic SEO, answer engine optimization (AEO), generative engine optimization (GEO), artificial intelligence optimization (AIO) and Google Business Profile, each with steps you can take this week.",
+    "ctas": [
+      {
+        "label": "See AI SEO services",
+        "href": "/artificial-intelligence-optimization/"
+      },
+      {
+        "label": "Get a free audit",
+        "href": "/report/"
+      }
+    ],
+    "browse": {
+      "eyebrow": "AI SEO",
+      "title": "All AI SEO articles",
+      "lead": "Newest first. Use the chips to switch to another topic."
+    },
+    "sections": [
+      {
+        "eyebrow": "Related topics",
+        "title": "Where to go next",
+        "lead": "Start with the basics, then pick the service that fits your goal.",
+        "cards": [
+          {
+            "title": "Start here",
+            "text": "New to AI search? These three guides cover the basics, a checklist and how to choose a provider.",
+            "links": [
+              [
+                "What is AI SEO",
+                "/ai-seo/"
+              ],
+              [
+                "AI optimization checklist",
+                "/ai-optimization/"
+              ],
+              [
+                "AI SEO services",
+                "/ai-seo-services/"
+              ]
+            ]
+          },
+          {
+            "title": "Our services",
+            "text": "One plan for Google and AI tools, or a single service if you only need one part.",
+            "links": [
+              [
+                "AIO services",
+                "/artificial-intelligence-optimization/"
+              ],
+              [
+                "AEO services",
+                "/best-answer-engine-optimization-services/"
+              ],
+              [
+                "GEO services",
+                "/generative-engine-optimization/"
+              ],
+              [
+                "SEO services",
+                "/best-seo-services-in-india/"
+              ],
+              [
+                "Google My Business service",
+                "/google-my-business/"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

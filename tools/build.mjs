@@ -1024,8 +1024,9 @@ function listingTpl(rec, posts, label) {
   const cards = posts.map((p, i) => postCard(i < maxImg ? p : { ...p, featured_image: null, _card: null })).join("") || "<p>No articles yet.</p>";
   const months = RECS.filter((r) => r.type === "archive").sort((a, b) => b.path.localeCompare(a.path));
   // SEO by City has no filter chip: visitors reach it from the footer ("All cities") and the home page city list
-  const filters = CATS.filter((c) => c.count && c.path !== "/category/seo-agency-by-city/").map((c) =>
-    `<a class="chip${c.path === rec.path ? " is-on" : ""}" href="${E(c.path)}">${E(c.name)}</a>`).join("") +
+  // categories merged into a combined one (site.json "chip": false) keep their pages but lose their chip
+  const filters = CATS.filter((c) => c.count && c.chip !== false && c.path !== "/category/seo-agency-by-city/").map((c) =>
+    `<a class="chip${c.path === rec.path || (c.merges || []).includes(rec.path) ? " is-on" : ""}" href="${E(c.path)}">${E(c.name)}</a>`).join("") +
     months.map((m) => `<a class="chip${m.path === rec.path ? " is-on" : ""}" href="${E(m.path)}">${E(listingLabel(m))}</a>`).join("");
   if (CATX[rec.path]) return categoryTpl(rec, posts, CATX[rec.path], cards, filters);
   return document_(rec, `<!--seo:content--><section class="page-hero page-hero-sm"><div class="wrap">
@@ -1456,6 +1457,11 @@ function main() {
     for (const c of p.categories || []) (byCat[c.path] ||= []).push(p);
     for (const t of p.tags || []) (byTag[t.path] ||= []).push(p);
     if (p.date) (byMonth[`/${p.date.slice(0, 4)}/${p.date.slice(5, 7)}/`] ||= []).push(p);
+  }
+  // combined categories (site.json "merges"): list every post of the merged categories once, newest first
+  for (const c of CATS.filter((x) => x.merges)) {
+    const inMerged = (p) => (p.categories || []).some((k) => c.merges.includes(k.path));
+    byCat[c.path] = LISTED.filter((p) => inMerged(p) && !(byCat[c.path] || []).includes(p)).concat(byCat[c.path] || []);
   }
   for (const r of RECS) {
     const out = r.type === "home" ? homeTpl(r)
