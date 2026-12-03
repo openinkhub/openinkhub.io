@@ -42,6 +42,168 @@
       "to": "/category/gmb/",
       "code": 301,
       "why": "Local SEO category merged into GMB"
+    },
+    {
+      "from": "/category/blog/",
+      "to": "/category/best-seo-content-agency/",
+      "code": 301,
+      "why": "old URL still crawled by Google, 404 (Search Console, 2026-12-03)"
+    },
+    {
+      "from": "/category/best-seo-content-agency/page/2/",
+      "to": "/category/best-seo-content-agency/",
+      "code": 301,
+      "why": "old URL still crawled by Google, 404 (Search Console, 2026-12-03)"
+    },
+    {
+      "from": "/category/openink-hub-news/",
+      "to": "/category/best-seo-content-agency/",
+      "code": 301,
+      "why": "old URL still crawled by Google, 404 (Search Console, 2026-12-03)"
+    },
+    {
+      "from": "/category/beyond-news/",
+      "to": "/category/best-seo-content-agency/",
+      "code": 301,
+      "why": "old URL still crawled by Google, 404 (Search Console, 2026-12-03)"
+    },
+    {
+      "from": "/blog-post-title-5/",
+      "to": "/category/best-seo-content-agency/",
+      "code": 301,
+      "why": "old URL still crawled by Google, 404 (Search Console, 2026-12-03)"
+    },
+    {
+      "from": "/blog-post-title-7/",
+      "to": "/category/best-seo-content-agency/",
+      "code": 301,
+      "why": "old URL still crawled by Google, 404 (Search Console, 2026-12-03)"
+    },
+    {
+      "from": "/blog-post-title-8/",
+      "to": "/category/best-seo-content-agency/",
+      "code": 301,
+      "why": "old URL still crawled by Google, 404 (Search Console, 2026-12-03)"
+    },
+    {
+      "from": "/your-post-title-32/",
+      "to": "/category/best-seo-content-agency/",
+      "code": 301,
+      "why": "old URL still crawled by Google, 404 (Search Console, 2026-12-03)"
+    },
+    {
+      "from": "/content-writing/",
+      "to": "/ai-blog-article-writing/",
+      "code": 301,
+      "why": "old URL still crawled by Google, 404 (Search Console, 2026-12-03)"
+    },
+    {
+      "from": "/blog-automation/",
+      "to": "/ai-blog-article-writing/",
+      "code": 301,
+      "why": "old URL still crawled by Google, 404 (Search Console, 2026-12-03)"
+    },
+    {
+      "from": "/workflow-automation/",
+      "to": "/ai-agentic-workflow-automation/",
+      "code": 301,
+      "why": "old URL still crawled by Google, 404 (Search Console, 2026-12-03)"
+    },
+    {
+      "from": "/business-process-optimization/",
+      "to": "/ai-agentic-workflow-automation/",
+      "code": 301,
+      "why": "old URL still crawled by Google, 404 (Search Console, 2026-12-03)"
+    },
+    {
+      "from": "/social-media-marketing/",
+      "to": "/social-media-optimization/",
+      "code": 301,
+      "why": "old URL still crawled by Google, 404 (Search Console, 2026-12-03)"
+    },
+    {
+      "from": "/social-media/",
+      "to": "/social-media-optimization/",
+      "code": 301,
+      "why": "old URL still crawled by Google, 404 (Search Console, 2026-12-03)"
+    },
+    {
+      "from": "/privacy/",
+      "to": "/privacy-policy/",
+      "code": 301,
+      "why": "old URL still crawled by Google, 404 (Search Console, 2026-12-03)"
+    },
+    {
+      "from": "/shipping-and-delivery/",
+      "to": "/shipping/",
+      "code": 301,
+      "why": "old URL still crawled by Google, 404 (Search Console, 2026-12-03)"
+    },
+    {
+      "from": "/seo-audit/",
+      "to": "/ai-seo-audit/",
+      "code": 301,
+      "why": "old URL still crawled by Google, 404 (Search Console, 2026-12-03)"
+    },
+    {
+      "from": "/seo-tools/",
+      "to": "/best-seo-audit-tools/",
+      "code": 301,
+      "why": "old URL still crawled by Google, 404 (Search Console, 2026-12-03)"
+    },
+    {
+      "from": "/digital-solutions-company/",
+      "to": "/technology-development-services/",
+      "code": 301,
+      "why": "old URL still crawled by Google, 404 (Search Console, 2026-12-03)"
+    },
+    {
+      "from": "/how-smart-messaging-and-editorial-pipelines-are-reshaping-online-reach-and-conversions/",
+      "to": "/whatsapp-marketing-guide/",
+      "code": 301,
+      "why": "old URL still crawled by Google, 404 (Search Console, 2026-12-03)"
+    },
+    {
+      "from": "/contact/",
+      "to": "/contact-us/",
+      "code": 301,
+      "why": "old URL still crawled by Google, 404 (Search Console, 2026-12-03)"
+    },
+    {
+      "from": "/about/",
+      "to": "/best-expert-in-answer-engine-optimization/",
+      "code": 301,
+      "why": "old URL still crawled by Google, 404 (Search Console, 2026-12-03)"
+    },
+    {
+      "from": "/whatsapp-automation/",
+      "to": "/whatsapp-ai-chatbot/",
+      "code": 301,
+      "why": "old URL still crawled by Google, 404 (Search Console, 2026-12-03)"
+    },
+    {
+      "from": "/ats-automation/",
+      "to": "/application-tracking-system/",
+      "code": 301,
+      "why": "old URL still crawled by Google, 404 (Search Console, 2026-12-03)"
+    },
+    {
+      "from": "/crm/",
+      "to": "/whatsapp-crm-integration/",
+      "code": 301,
+      "why": "old URL still crawled by Google, 404 (Search Console, 2026-12-03)"
+    },
+    {
+      "from": "/best-seo-agency-in-kolkatta/",
+      "to": "/best-seo-agency-in-kolkata/",
+      "code": 301,
+      "why": "old URL still crawled by Google, 404 (Search Console, 2026-12-03)"
+    },
+    {
+      "from": "/wp-content/themes/*",
+      "to": "/",
+      "code": 301,
+      "why": "old URL still crawled by Google, 404 (Search Console, 2026-12-03)"
     }
   ]
 }
