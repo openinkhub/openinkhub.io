@@ -252,6 +252,78 @@
       "to": "/",
       "code": 301,
       "why": "old WordPress URL in Search Console 'crawled, not indexed' (2026-12-03)"
+    },
+    {
+      "from": "/best-seo-agency-in-tiruchirappalli/",
+      "to": "/website-development-company-in-trichy/",
+      "code": 301,
+      "why": "2026-12-03: low SEO demand in this city, real website-development demand; moved to the website development cluster"
+    },
+    {
+      "from": "/best-seo-agency-in-guwahati/",
+      "to": "/website-development-company-in-guwahati/",
+      "code": 301,
+      "why": "2026-12-03: low SEO demand in this city, real website-development demand; moved to the website development cluster"
+    },
+    {
+      "from": "/best-seo-agency-in-siliguri/",
+      "to": "/website-development-company-in-siliguri/",
+      "code": 301,
+      "why": "2026-12-03: low SEO demand in this city, real website-development demand; moved to the website development cluster"
+    },
+    {
+      "from": "/best-seo-agency-in-salem/",
+      "to": "/website-development-company-in-salem/",
+      "code": 301,
+      "why": "2026-12-03: low SEO demand in this city, real website-development demand; moved to the website development cluster"
+    },
+    {
+      "from": "/best-seo-agency-in-vashi/",
+      "to": "/website-development-company-in-vashi/",
+      "code": 301,
+      "why": "2026-12-03: low SEO demand in this city, real website-development demand; moved to the website development cluster"
+    },
+    {
+      "from": "/best-seo-agency-in-jamshedpur/",
+      "to": "/website-development-company-in-jamshedpur/",
+      "code": 301,
+      "why": "2026-12-03: low SEO demand in this city, real website-development demand; moved to the website development cluster"
+    },
+    {
+      "from": "/best-seo-agency-in-bareilly/",
+      "to": "/website-development-company-in-bareilly/",
+      "code": 301,
+      "why": "2026-12-03: low SEO demand in this city, real website-development demand; moved to the website development cluster"
+    },
+    {
+      "from": "/best-seo-agency-in-rohtak/",
+      "to": "/website-development-company-in-rohtak/",
+      "code": 301,
+      "why": "2026-12-03: low SEO demand in this city, real website-development demand; moved to the website development cluster"
+    },
+    {
+      "from": "/best-seo-agency-in-haridwar/",
+      "to": "/website-development-company-in-haridwar/",
+      "code": 301,
+      "why": "2026-12-03: low SEO demand in this city, real website-development demand; moved to the website development cluster"
+    },
+    {
+      "from": "/best-seo-agency-in-kota/",
+      "to": "/website-development-company-in-kota/",
+      "code": 301,
+      "why": "2026-12-03: low SEO demand in this city, real website-development demand; moved to the website development cluster"
+    },
+    {
+      "from": "/best-seo-agency-in-solapur/",
+      "to": "/website-development-company-in-solapur/",
+      "code": 301,
+      "why": "2026-12-03: low SEO demand in this city, real website-development demand; moved to the website development cluster"
+    },
+    {
+      "from": "/best-seo-agency-in-muzaffarpur/",
+      "to": "/website-development-company-in-muzaffarpur/",
+      "code": 301,
+      "why": "2026-12-03: low SEO demand in this city, real website-development demand; moved to the website development cluster"
     }
   ]
 }

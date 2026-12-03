@@ -35,6 +35,7 @@ import { makeCover, coverFigure } from "./covers.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = path.join(ROOT, "content", "city-posts");
 const PAGES = path.join(ROOT, "content", "pages");
+const RETIRED = new Map(JSON.parse(fs.readFileSync(path.join(ROOT, "content", "seo", "retired.json"), "utf8")).redirects.map((r) => [r.from, r.to]));
 const BASE = "https://openinkhub.io";
 const CATEGORY = { name: "SEO by City", path: "/category/seo-agency-by-city/" };
 const TODAY = new Date().toISOString().slice(0, 10) + "T09:00:00+05:30";
@@ -209,6 +210,12 @@ function render(c, img) {
   const k = (s) => c.file + ":" + s;
   const h2 = (s) => `<h2>${E(pick(k(s), H[s])(c.city))}</h2>`;
   const near = (c.near || []).map((s) => {
+    // a nearby city whose guide was retired (content/seo/retired.json) links to the page it moved to
+    const moved = RETIRED.get(`/best-seo-agency-in-${s}/`);
+    if (moved) {
+      const name = s === "tiruchirappalli" ? "Trichy" : s.replace(/-/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
+      return `<a href="${moved}">${E(name)} website development guide</a>`;
+    }
     const f = path.join(PAGES, `best-seo-agency-in-${s}.json`);
     if (!fs.existsSync(f)) throw new Error(`${c.file}: unknown nearby city "${s}"`);
     const name = JSON.parse(fs.readFileSync(f, "utf8")).citylabel || s.replace(/-/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());

@@ -1,17 +1,14 @@
 {
-  "_note": "Pages kept live but set to noindex,follow and left out of the sitemaps (tools/build.mjs). 2026-12-03: city guides Google had 'crawled, not indexed' whose city has under 100 monthly searches for 'SEO agency/company/services/expert in <city>' (content/seo/city-search-volumes.json). Remove a path here to make it indexable again.",
+  "_note": "Pages kept live but set to noindex,follow and left out of the sitemaps (tools/build.mjs). 2026-12-03: city guides Google had 'crawled, not indexed' whose city has under 100 monthly searches for 'SEO agency/company/services/expert in <city>' (content/seo/city-search-volumes.json). Remove a path here to make it indexable again. 2026-12-03: 12 of them (website-development demand) moved to /website-development-company-in-<city>/ with a 301 (retired.json).",
   "paths": [
-    "/best-seo-agency-in-jammu/", "/best-seo-agency-in-amravati/", "/best-seo-agency-in-tiruchirappalli/", "/best-seo-agency-in-gangtok/",
-    "/best-seo-agency-in-bhavnagar/", "/best-seo-agency-in-giridih/", "/best-seo-agency-in-salem/", "/best-seo-agency-in-muzaffarpur/",
-    "/best-seo-agency-in-vashi/", "/best-seo-agency-in-sonipat/", "/best-seo-agency-in-jamnagar/", "/best-seo-agency-in-agartala/",
+    "/best-seo-agency-in-jammu/", "/best-seo-agency-in-amravati/", "/best-seo-agency-in-gangtok/", "/best-seo-agency-in-bhavnagar/",
+    "/best-seo-agency-in-giridih/", "/best-seo-agency-in-sonipat/", "/best-seo-agency-in-jamnagar/", "/best-seo-agency-in-agartala/",
     "/best-seo-agency-in-aizawl/", "/best-seo-agency-in-guntur/", "/best-seo-agency-in-ujjain/", "/best-seo-agency-in-muzaffarnagar/",
-    "/best-seo-agency-in-shimla/", "/best-seo-agency-in-deoghar/", "/best-seo-agency-in-kota/", "/best-seo-agency-in-kohima/",
-    "/best-seo-agency-in-tirunelveli/", "/best-seo-agency-in-rourkela/", "/best-seo-agency-in-bilaspur/", "/best-seo-agency-in-wardha/",
-    "/best-seo-agency-in-bhagalpur/", "/best-seo-agency-in-thoothukudi/", "/best-seo-agency-in-raebareli/", "/best-seo-agency-in-saharanpur/",
-    "/best-seo-agency-in-mathura/", "/best-seo-agency-in-rohtak/", "/best-seo-agency-in-puri/", "/best-seo-agency-in-guwahati/",
-    "/best-seo-agency-in-shillong/", "/best-seo-agency-in-patiala/", "/best-seo-agency-in-satna/", "/best-seo-agency-in-haridwar/",
-    "/best-seo-agency-in-solapur/", "/best-seo-agency-in-bareilly/", "/best-seo-agency-in-allahabad/", "/best-seo-agency-in-dhanbad/",
-    "/best-seo-agency-in-siliguri/", "/best-seo-agency-in-haldia/", "/best-seo-agency-in-itanagar/", "/best-seo-agency-in-bokaro/",
-    "/best-seo-agency-in-darjeeling/", "/best-seo-agency-in-jamshedpur/"
+    "/best-seo-agency-in-shimla/", "/best-seo-agency-in-deoghar/", "/best-seo-agency-in-kohima/", "/best-seo-agency-in-tirunelveli/",
+    "/best-seo-agency-in-rourkela/", "/best-seo-agency-in-bilaspur/", "/best-seo-agency-in-wardha/", "/best-seo-agency-in-bhagalpur/",
+    "/best-seo-agency-in-thoothukudi/", "/best-seo-agency-in-raebareli/", "/best-seo-agency-in-saharanpur/", "/best-seo-agency-in-mathura/",
+    "/best-seo-agency-in-puri/", "/best-seo-agency-in-shillong/", "/best-seo-agency-in-patiala/", "/best-seo-agency-in-satna/",
+    "/best-seo-agency-in-allahabad/", "/best-seo-agency-in-dhanbad/", "/best-seo-agency-in-haldia/", "/best-seo-agency-in-itanagar/",
+    "/best-seo-agency-in-bokaro/", "/best-seo-agency-in-darjeeling/"
   ]
 }
