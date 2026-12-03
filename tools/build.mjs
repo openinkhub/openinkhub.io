@@ -176,6 +176,43 @@ const RECS = fs.readdirSync(path.join(C, "pages")).filter((n) => n.endsWith(".js
 const CASES = fs.existsSync(path.join(C, "city-case-studies.json")) ? load(path.join(C, "city-case-studies.json")) : {};
 for (const r of RECS) addCaseStudy(r, CASES, HOME.work?.items || []);
 const HTML_FIXES = {}; // image fixes applied per page, reported in /admin
+const KP = Object.fromEntries(RECS.map((r) => [r.path, r.keyphrase]).filter(([, k]) => k)); // page path -> focus keyphrase
+
+// AEO direct answer: no "Quick answer:" label. Every form (div.quick-answer, blockquote, plain paragraph) becomes one
+// highlighted paragraph, with the page's keyphrase in bold where the answer uses it.
+const QA_FORMS = [
+  /<div class="quick-answer">\s*<p>\s*<strong>Quick answer:<\/strong>\s*([\s\S]*?)<\/p>\s*<\/div>/gi,
+  /<div class="quick-answer">\s*<strong>Quick answer:<\/strong>\s*([\s\S]*?)<\/div>/gi,
+  /<blockquote>\s*<p>\s*<strong>Quick answer:<\/strong>\s*([\s\S]*?)<\/p>\s*<\/blockquote>/gi,
+  /<p>\s*<strong>Quick answer:<\/strong>\s*([\s\S]*?)<\/p>/gi,
+];
+const reEsc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function boldKeyphrase(t, kp) {
+  if (!kp || /<strong>/i.test(t)) return t;
+  // whole-phrase match outside tags; flexible whitespace
+  const re = new RegExp(`(^|[^\\w])(${reEsc(kp).replace(/\s+/g, "\\s+")})(?!\\w)(?![^<]*>)`, "i");
+  return t.replace(re, (m, pre, k) => `${pre}<strong>${k}</strong>`);
+}
+// when the answer does not use the keyphrase, a lead sentence with it goes first: hand-written per page
+// (content/seo/direct-answer-leads.json), or a question for "SEO agency/company/services in <city>" keyphrases
+const QA_LEADS = fs.existsSync(path.join(C, "seo", "direct-answer-leads.json")) ? load(path.join(C, "seo", "direct-answer-leads.json")) : {};
+const QA_ASK = [(k) => `Looking for an ${k}?`, (k) => `Choosing an ${k}?`, (k) => `Need an ${k}?`, (k) => `Searching for an ${k}?`, (k) => `Want to hire an ${k}?`, (k) => `Comparing options for an ${k}?`];
+const kpShow = (k) => k.replace(/\b(seo|aeo|geo|aio|ai)\b/gi, (w) => w.toUpperCase()).replace(/ in (.+)$/, (m, c) => ` in ${c.replace(/\b[a-z]/g, (x) => x.toUpperCase())}`);
+const qaHash = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+function qaLead(p, kp) {
+  if (QA_LEADS[p]) return QA_LEADS[p];
+  if (kp && /^seo (agency|company|services|services company|experts?) in /i.test(kp)) return QA_ASK[qaHash(p) % QA_ASK.length](kpShow(kp));
+  return "";
+}
+function directAnswers(html, kp, p) {
+  for (const re of QA_FORMS) html = html.replace(re, (m, t) => {
+    t = t.trim();
+    const has = kp && new RegExp(`(^|[^\\w])${reEsc(kp).replace(/\s+/g, "\\s+")}(?!\\w)`, "i").test(t.replace(/<[^>]+>/g, ""));
+    const lead = has ? "" : qaLead(p, kp);
+    return `<div class="quick-answer"><p>${boldKeyphrase(lead ? `${lead} ${t}` : t, kp)}</p></div>`;
+  });
+  return html;
+}
 const POSTS = RECS.filter((r) => r.type === "post").sort((a, b) => (b.date || "").localeCompare(a.date || ""));
 const now = new Date();
 const VERSION = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}${pad(now.getHours())}${pad(now.getMinutes())}`;
@@ -1182,6 +1219,7 @@ function write(p, text) {
   if (p.endsWith("/")) target = path.join(target, "index.html");
   fs.mkdirSync(path.dirname(target), { recursive: true });
   if (target.endsWith(".html")) {
+    text = directAnswers(text, KP[p], p);
     const fx = fixHtml(text, DIST, (/<title>([^<]*)<\/title>/.exec(text) || [])[1] || "");
     text = fx.html;
     if (fx.fixes.length) HTML_FIXES[p] = [...new Set(fx.fixes)].map((f) => `${f}:${fx.fixes.filter((x) => x === f).length}`);

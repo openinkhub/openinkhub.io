@@ -1,0 +1,13 @@
+{
+  "_note": "Lead sentence put before a page's AEO direct answer when the answer does not already use the page's focus keyphrase (tools/build.mjs directAnswers). Each lead must contain the keyphrase; the keyphrase is shown in bold. City guides and 'SEO agency/company/services in <city>' pages get a question lead automatically, so they are not listed here.",
+  "/best-seo-services-in-india/": "Looking for SEO services in India?",
+  "/category/articles/": "Our business articles are practical guides for Indian firms.",
+  "/category/best-seo-content-agency/": "As an SEO content agency, we publish what we learn here.",
+  "/category/seo-agency-by-city/": "SEO by city matters because buyers search close to home.",
+  "/google-my-business/": "Google My Business is now called Google Business Profile.",
+  "/high-quality-backlinks/": "High-quality backlinks come from trusted, relevant websites.",
+  "/": "Looking for AI search optimization?",
+  "/human-resources-management/": "Human resources management is simpler on one system.",
+  "/best-seo-agency-in-ranchi/": "SEO in Ranchi works best when it is local.",
+  "/whatsapp-ai-chatbot/": "Our WhatsApp AI chatbot answers customers day and night."
+}
