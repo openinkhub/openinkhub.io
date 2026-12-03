@@ -20,6 +20,9 @@ import { RULES, fixRecord } from "./seo-fix.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist");
 const PAGES = path.join(ROOT, "content", "pages");
+// pages set to noindex on purpose (content/seo/noindex.json): reported as info, not a failure
+const NOINDEX_FILE = path.join(ROOT, "content", "seo", "noindex.json");
+const NOINDEX = new Set(fs.existsSync(NOINDEX_FILE) ? JSON.parse(fs.readFileSync(NOINDEX_FILE, "utf8")).paths || [] : []);
 const T = RULES.thresholds, W = RULES.words, SITE = RULES.site;
 const BASE = SITE.url;
 const NOW = Date.now();
@@ -231,7 +234,8 @@ function audit(p) {
   const ogImg = metaMap["og:image"]; const firstImg = imgs.find((t) => !/favicon/.test(attr(t, "src") || ""));
   c.hero_image = r(ogImg && firstImg ? "pass" : ogImg || firstImg ? "warn" : "fail", ogImg ? "og:image set" : "no og:image", firstImg ? "" : "no image in page body");
   c.h1 = h1s.length !== 1 ? r("fail", `${h1s.length} H1 tags`) : r("pass", h1s[0].slice(0, 90));
-  c.indexing = r(/noindex/.test(robots) ? "fail" : "pass", robots || "index (default)");
+  c.indexing = /noindex/.test(robots) && NOINDEX.has(rec.path) ? r("info", robots, "noindex on purpose (content/seo/noindex.json)")
+    : r(/noindex/.test(robots) ? "fail" : "pass", robots || "index (default)");
   const outbound = p.contentLinks.filter((l) => /^https?:\/\//.test(l.href) && !l.href.includes("openinkhub.io"));
   const authority = outbound.filter((l) => W.authority_domains.some((d) => { try { const h = new URL(l.href).hostname; return d.startsWith(".") ? h.endsWith(d) : h === d || h.endsWith("." + d); } catch { return false; } }));
   c.authority_signal = r(authority.length ? "pass" : isPost ? "warn" : "info", `${authority.length} authoritative citation(s)`, authority.length ? "" : "cite a primary source (Google docs, schema.org, government, standards)");

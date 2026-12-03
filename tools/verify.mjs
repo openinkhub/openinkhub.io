@@ -55,6 +55,8 @@ const errors = [];
 let rewritten = 0, retiredOk = 0;
 const RETIRED_FILE = path.join(ROOT, "content", "seo", "retired.json");
 const RETIRED = new Map(fs.existsSync(RETIRED_FILE) ? JSON.parse(fs.readFileSync(RETIRED_FILE, "utf8")).redirects.map((x) => [x.from, x.to]) : []);
+const NOINDEX_FILE = path.join(ROOT, "content", "seo", "noindex.json");
+const NOINDEX = new Set(fs.existsSync(NOINDEX_FILE) ? JSON.parse(fs.readFileSync(NOINDEX_FILE, "utf8")).paths || [] : []);
 for (const r of rows) {
   const p = new URL(r.url).pathname || "/";
   const f = path.join(DIST, ...p.split("/").filter(Boolean), "index.html");
@@ -76,7 +78,8 @@ for (const r of rows) {
     // URL contract: must always match the live site exactly
     // (the site root with or without its trailing slash is the same URL; the slash form avoids "canonical points elsewhere")
     canonical: [canon ? unescapeHtml(canon[1]).replace(/^(https:\/\/[^/]+)\/$/, "$1") : "", r.canonical.replace(/^(https:\/\/[^/]+)\/$/, "$1")],
-    robots: [meta(doc, "robots"), r.robots],
+    // pages set to noindex on purpose (content/seo/noindex.json) must carry exactly noindex,follow
+    robots: [meta(doc, "robots"), NOINDEX.has(p) ? "noindex,follow" : r.robots],
     // head copy: must match what the content files intend
     title: [unescapeHtml(/<title>([\s\S]*?)<\/title>/.exec(doc)?.[1] ?? ""), rec.head.title],
     description: [meta(doc, "description"), metaOf(rec, "description")],

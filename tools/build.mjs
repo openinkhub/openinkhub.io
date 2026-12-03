@@ -175,6 +175,13 @@ const RECS = fs.readdirSync(path.join(C, "pages")).filter((n) => n.endsWith(".js
 // client case studies on city pages (content/city-case-studies.json), added before the SEO checks read the content
 const CASES = fs.existsSync(path.join(C, "city-case-studies.json")) ? load(path.join(C, "city-case-studies.json")) : {};
 for (const r of RECS) addCaseStudy(r, CASES, HOME.work?.items || []);
+// pages kept live but out of Google's index and the sitemaps (content/seo/noindex.json)
+const NOINDEX = new Set(fs.existsSync(path.join(C, "seo", "noindex.json")) ? load(path.join(C, "seo", "noindex.json")).paths || [] : []);
+for (const r of RECS) {
+  if (!NOINDEX.has(r.path)) continue;
+  const m = r.head.meta.find((x) => x.key === "robots");
+  if (m) m.content = "noindex,follow"; else r.head.meta.push({ attr: "name", key: "robots", content: "noindex,follow" });
+}
 const HTML_FIXES = {}; // image fixes applied per page, reported in /admin
 const KP = Object.fromEntries(RECS.map((r) => [r.path, r.keyphrase]).filter(([, k]) => k)); // page path -> focus keyphrase
 
