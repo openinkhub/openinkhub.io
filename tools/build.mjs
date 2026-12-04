@@ -1090,7 +1090,7 @@ function workSection(W, items) {
       // when the PageSpeed run was captured (ISO time with offset, shown in that local time) and a link to the exact report
       const t = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(w.pagespeed_tested || "");
       const when = t ? `${+t[3]} ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+t[2] - 1]} ${t[1]}, ${(+t[4] % 12) || 12}:${t[5]} ${+t[4] < 12 ? "AM" : "PM"}${/\+05:30$/.test(w.pagespeed_tested) ? " IST" : ""}` : "";
-      const tested = when || w.pagespeed_report ? `<p class="work-tested">${when ? `PageSpeed mobile test: <time datetime="${E(w.pagespeed_tested)}">${when}</time>` : "PageSpeed mobile test"}${w.pagespeed_report ? ` · <a href="${E(w.pagespeed_report)}" target="_blank" rel="noopener nofollow">View report</a>` : ""}</p>` : "";
+      const tested = when || w.pagespeed_report ? `<p class="work-tested">${when ? `PageSpeed mobile test: <time datetime="${E(w.pagespeed_tested)}">${when}</time>` : "PageSpeed mobile test"}${w.pagespeed_report ? ` · <a href="${E(w.pagespeed_report)}" target="_blank" rel="noopener nofollow">View the ${E(w.name)} PageSpeed report</a>` : ""}</p>` : "";
       return `<div class="work-kpis kpi-n${kpis.length}" role="img" aria-label="${E(w.name)}: ${kpis.map(([k, l]) => `${l} ${w.pagespeed[k]}`).join(", ")}">${kpis.map(([k, l]) => ring(k, l, w.pagespeed[k])).join("")}</div>${tested}`;
     })() : ""}
     <a class="link-arrow" href="${E(w.url)}" target="_blank" rel="noopener">Visit ${E(w.url.replace(/^https?:\/\/(www\.)?|\/$/g, ""))}${icon("arrow")}</a></div>
