@@ -58,7 +58,7 @@ p{margin:0 0 1.1em}
 .main-nav a:hover,.main-nav a[aria-current]{background:var(--blue-50);color:var(--blue)}
 .has-sub{position:relative}
 .has-sub>a::after{content:"";display:inline-block;width:6px;height:6px;margin-left:8px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-3px) rotate(45deg)}
-.sub{position:absolute;top:100%;left:50%;transform:translate(-50%,8px);min-width:290px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:2px;width:540px;opacity:0;visibility:hidden;transition:.18s}
+.sub{position:absolute;top:100%;left:50%;transform:translate(-50%,8px);min-width:290px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:8px;display:grid;grid-template-columns:1fr;gap:2px;width:290px;opacity:0;visibility:hidden;transition:.18s}
 .has-sub:hover .sub,.has-sub:focus-within .sub{opacity:1;visibility:visible;transform:translate(-50%,0)}
 .sub a{border-radius:10px;font-size:14px;padding:10px 12px}
 .nav-cta{display:flex;align-items:center;gap:10px}

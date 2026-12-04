@@ -763,7 +763,7 @@ ${k ? `<section class="section kit"><div class="wrap narrow prose">${localizeBod
 // own CTA buttons, quick answer, image), a stat strip, then each H2 section full width with eyebrow, heading, lead and
 // components rebuilt from the imported widgets (tools/service-layout.mjs). Sections alternate white / grey.
 const SVC_NAV = CFG.nav.find((n) => n.label === "Services") || {};
-const SERVICE_PATHS = new Set([SVC_NAV.href, ...(SVC_NAV.children || []).map((c) => c.href)].filter((p) => p && p !== ABOUT_PATH));
+const SERVICE_PATHS = new Set([SVC_NAV.href, ...(SVC_NAV.pages || (SVC_NAV.children || []).map((c) => c.href))].filter((p) => p && p !== ABOUT_PATH));
 function serviceTpl(rec) {
   let [eyebrow, h1, body] = splitH1(rec.content_html || "", rec.h1 || rec.title, true);
   if (RULES.autofix.linkText) body = fixLinks(body, titleOf);

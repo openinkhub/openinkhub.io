@@ -15,65 +15,42 @@
       "href": "/best-seo-services-in-india/",
       "children": [
         {
-          "label": "WhatsApp AI Chatbot",
+          "label": "WhatsApp Automation",
           "href": "/whatsapp-ai-chatbot/"
-        },
-        {
-          "label": "SEO / AEO / GEO / AIO Audit",
-          "href": "/report/"
-        },
-        {
-          "label": "AI Blogs & Articles",
-          "href": "/ai-blog-article-writing/"
-        },
-        {
-          "label": "On-Page SEO",
-          "href": "/best-on-page-seo-services/"
-        },
-        {
-          "label": "AEO (Answer Engines)",
-          "href": "/best-answer-engine-optimization-services/"
-        },
-        {
-          "label": "GEO (AI Answers)",
-          "href": "/generative-engine-optimization/"
-        },
-        {
-          "label": "AIO (AI-Ready Brand)",
-          "href": "/artificial-intelligence-optimization/"
-        },
-        {
-          "label": "Google My Business",
-          "href": "/google-my-business/"
-        },
-        {
-          "label": "Local SEO by City",
-          "href": "/category/seo-agency-by-city/"
-        },
-        {
-          "label": "AI Voice Agent",
-          "href": "/ai-voice-agent/"
-        },
-        {
-          "label": "HRMS",
-          "href": "/human-resources-management/"
-        },
-        {
-          "label": "Applicant Tracking System",
-          "href": "/application-tracking-system/"
-        },
-        {
-          "label": "Social Media (SMO)",
-          "href": "/social-media-optimization/"
-        },
-        {
-          "label": "High Quality Backlinks",
-          "href": "/high-quality-backlinks/"
         },
         {
           "label": "Website Development",
           "href": "/website-design-agency/"
+        },
+        {
+          "label": "AI SEO",
+          "href": "/artificial-intelligence-optimization/"
+        },
+        {
+          "label": "Social Media Optimization",
+          "href": "/social-media-optimization/"
+        },
+        {
+          "label": "AI Tools",
+          "href": "/best-seo-services-in-india/#services-panel"
         }
+      ],
+      "pages": [
+        "/whatsapp-ai-chatbot/",
+        "/report/",
+        "/ai-blog-article-writing/",
+        "/best-on-page-seo-services/",
+        "/best-answer-engine-optimization-services/",
+        "/generative-engine-optimization/",
+        "/artificial-intelligence-optimization/",
+        "/google-my-business/",
+        "/category/seo-agency-by-city/",
+        "/ai-voice-agent/",
+        "/human-resources-management/",
+        "/application-tracking-system/",
+        "/social-media-optimization/",
+        "/high-quality-backlinks/",
+        "/website-design-agency/"
       ]
     },
     {

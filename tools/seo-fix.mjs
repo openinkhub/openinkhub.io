@@ -23,7 +23,7 @@ const SITE = RULES.site;
 // Service pages (Services menu + hub, not About) for Service schema
 const CFG_NAV = JSON.parse(fs.readFileSync(path.join(ROOT, "content", "site-config.json"), "utf8")).nav || [];
 const SVC_MENU = CFG_NAV.find((n) => n.label === "Services") || {};
-const SERVICE_PATHS = new Set([SVC_MENU.href, ...(SVC_MENU.children || []).map((c) => c.href)].filter((p) => p && p !== "/best-expert-in-answer-engine-optimization/"));
+const SERVICE_PATHS = new Set([SVC_MENU.href, ...(SVC_MENU.pages || (SVC_MENU.children || []).map((c) => c.href))].filter((p) => p && p !== "/best-expert-in-answer-engine-optimization/"));
 
 const strip = (h) => String(h || "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#x27;|&#039;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
 const clip = (s, n) => { s = strip(s); if (s.length <= n) return s; const cut = s.slice(0, n - 1); return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:—-]+$/, "") + "…"; };
