@@ -541,7 +541,7 @@ function fixAnchors(html) {
   }
   return html;
 }
-const NO_KIT = new Set([]); // every page gets the parts it lacks
+const NO_KIT = new Set(["ai-tools"]); // every page gets the parts it lacks, except hubs whose own sections already cover them
 // City guides get no kit: the same four blocks on 100 city pages read as doorway boilerplate, and each guide
 // already has its own steps, sources and examples. Blog posts and guides use the blog title year (2027).
 const TY = RULES.titleYear || {};
