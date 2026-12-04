@@ -151,7 +151,8 @@ function cityCompare(rec) {
   if (!m) return "";
   const own = key === slug || !!m.here;
   const city = m.here ? c.city : own ? m.city : c.city;
-  const ext = (href, t) => `<a href="${E(href)}" target="_blank" rel="noopener nofollow">${E(t)}</a>`;
+  // listed SEO companies get a normal (dofollow) link
+  const ext = (href, t) => `<a href="${E(href)}" target="_blank" rel="noopener">${E(t)}</a>`;
   const o = CMP.openink;
   const rows = m.agencies.map((a) => `<tr><td>${ext(a.url, a.name)}</td><td>${E(a.based)}</td><td>${E(a.plans)}</td><td>${a.aeo_url ? ext(a.aeo_url, a.aeo) : E(a.aeo)}</td></tr>`).join("") +
     `<tr class="cmp-us"><td><a href="${E(o.href)}">${E(o.name)}</a></td><td>${E(o.based)}</td><td>${AIP.plans.length ? `AI SEO: ${AIP.plans.map((p) => `${planLink(p, E(p.name))} ${E(p.price)}*`).join(" · ")} per month${AIP.plans.some(brochureReady) ? `<br><a href="/best-seo-services-in-india/#brochure">Download AI SEO brochures</a>` : ""}` : E(o.plans)}</td><td>${E(o.aeo)}</td></tr>`;
