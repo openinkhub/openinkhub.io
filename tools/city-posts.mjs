@@ -50,20 +50,43 @@ const DEMAND_H = [(c) => `SEO search demand in ${c}: the numbers`, (c) => `How m
 function demand(c, k) {
   const v = volFor(c);
   if (!v) return '';
+  const city = c.city, lc = String(city).toLowerCase();
   const rows = [['company', 'seo company in'], ['services', 'seo services in'], ['agency', 'seo agency in'], ['expert', 'seo expert in']]
-    .filter(([key]) => v[key] > 0).map(([key, p]) => [`${p} ${c.city.toLowerCase()}`, v[key]]).sort((a, b) => b[1] - a[1]);
+    .filter(([key]) => v[key] > 0).map(([key, p]) => [`${p} ${lc}`, v[key]]).sort((a, b) => b[1] - a[1]);
   if (!rows.length) return '';
   const total = rows.reduce((t, [, n]) => t + n, 0);
   const fmt = (n) => n.toLocaleString('en-IN');
-  const read = total >= 1000
-    ? `That is a busy, competitive market: several agencies compete for these searches, so strong reviews, a complete Google Business Profile and clear service pages decide who gets the call.`
-    : total >= 200
-    ? `That is steady demand. In addition, many buyers in ${c.city} skip these phrases and search for the service they need (for example "website designer" or "digital marketing"), so local pages and your Google Business Profile matter as much as ranking for "SEO".`
-    : `That is a small, focused market. As a result, few local competitors target these phrases, so a well-built page and an active Google Business Profile has a real chance to rank, and AI answers in ChatGPT or Google AI Overviews carry extra weight.`;
+  const top = `<strong>"${E(rows[0][0])}"</strong>`, tot = `<strong>${fmt(total)}</strong>`;
+  const intro = pick(k('dintro:' + total), [
+    () => `Roughly ${tot} Google searches a month in India look for SEO help in ${E(city)}, according to Semrush (checked ${VOL_DATE}). Of those, ${top} is used most.`,
+    () => `How big is the market? Semrush counts about ${tot} monthly searches across the phrases below (India database, ${VOL_DATE}), led by ${top}.`,
+    () => `We checked Semrush on ${VOL_DATE}: businesses in ${E(city)} type ${top} more than any other SEO phrase, and the phrases below add up to around ${tot} searches every month.`,
+    () => `Local buyers do search for this. On ${VOL_DATE}, Semrush put the monthly total at about ${tot} for ${E(city)}, with ${top} as the biggest single phrase.`,
+    () => `Before planning any work, it helps to size demand. For ${E(city)}, Semrush (Google India, ${VOL_DATE}) reports close to ${tot} searches per month, mostly for ${top}.`,
+  ])();
+  const head = pick(k('dhead'), [['Search phrase', 'Monthly searches'], ['What people type', 'Searches per month'], ['Keyword', 'Volume (India, monthly)'], ['Phrase searched on Google', 'Approx. searches a month']]);
+  const n1 = fmt(rows[0][1]), p1 = rows[0][0], n2 = rows[1] ? fmt(rows[1][1]) : null, p2 = rows[1] ? rows[1][0] : null;
+  const also = p2 ? ` (${n2} for "${p2}")` : '';
+  const big = [
+    `${fmt(total)} searches make ${city} crowded: ${n1} a month for "${p1}" alone${also}. Reviews, a complete Google Business Profile and specific service pages decide who wins the enquiry.`,
+    `Demand at ${fmt(total)} a month attracts competition. With ${n1} searches for "${p1}", page one in ${city} usually goes to firms with strong reviews and detailed service pages.`,
+    `At ${fmt(total)} monthly searches, ${city} has real competition. Ranking for "${p1}" (${n1} a month) takes useful pages, local proof such as case studies, and steady link building.`,
+  ];
+  const mid = [
+    `${fmt(total)} a month is healthy, steady demand. Besides "${p1}" (${n1})${p2 ? `, "${p2}" adds ${n2}` : ''}; many ${city} buyers also search for the job itself, such as "website designer".`,
+    `It is a mid-sized market of ${fmt(total)} searches. ${n1} of them are for "${p1}", so one strong service page plus clear pricing and local reviews can capture a good share in ${city}.`,
+    `${fmt(total)} searches a month bring regular leads. Pairing a page built for "${p1}" (${n1}) with Google Maps visibility usually beats many thin pages in ${city}.`,
+  ];
+  const small = [
+    `Only ${fmt(total)} searches a month, so competition is light: a page for "${p1}" (${n1}) and an active Google Business Profile have a real chance to rank, and AI answers carry extra weight.`,
+    `${fmt(total)} a month is modest, which helps you. Few ${city} firms target "${p1}" (${n1}), and people who search it are usually ready to talk.`,
+    `With just ${fmt(total)} monthly searches, do not rely on "${p1}" (${n1}) alone. Rank for the service itself, nearby towns and AI assistants to reach more buyers in ${city}.`,
+  ];
+  const read = pick(k('dread:' + total), total >= 1000 ? big : total >= 200 ? mid : small);
   return [
-    `<h2>${E(pick(k('demand'), DEMAND_H)(c.city))}</h2>`,
-    `<p>Semrush data for Google India (pulled ${VOL_DATE}) shows about <strong>${fmt(total)} searches a month</strong> for SEO help in ${E(c.city)}. The most common phrase is \"${E(rows[0][0])}\".</p>`,
-    `<table><thead><tr><th>Search phrase</th><th>Monthly searches</th></tr></thead><tbody>${rows.map(([p, n]) => `<tr><td>${E(p)}</td><td>${fmt(n)}</td></tr>`).join('')}</tbody></table>`,
+    `<h2>${E(pick(k('demand'), DEMAND_H)(city))}</h2>`,
+    `<p>${intro}</p>`,
+    `<table><thead><tr><th>${head[0]}</th><th>${head[1]}</th></tr></thead><tbody>${rows.map(([p, n]) => `<tr><td>${E(p)}</td><td>${fmt(n)}</td></tr>`).join('')}</tbody></table>`,
     `<p>${E(read)}</p>`,
   ].join('\n');
 }
