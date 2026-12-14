@@ -57,6 +57,8 @@ function pyDumps(v) {
 
 const chars = (s) => Array.from(s ?? "");               // slice/len by code point, like Python
 const cut = (s, n) => chars(s).slice(0, n).join("");
+// shorten at a word boundary and mark it with an ellipsis, so labels never end in a broken word ("Requireme")
+const wcut = (s, n) => { if (len(s) <= n) return s; const c = cut(s, n); const i = c.lastIndexOf(" "); return (i > n * 0.5 ? c.slice(0, i) : c).replace(/[\s,;:·—–-]+$/, "") + "…"; };
 const len = (s) => chars(s).length;
 const pyRound = (x) => { const f = Math.floor(x), d = x - f; return d > 0.5 ? f + 1 : d < 0.5 ? f : (f % 2 === 0 ? f : f + 1); };
 const stripTags = (h) => unescapeHtml(h.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim());
@@ -460,7 +462,7 @@ function postCard(r) {
   <div class="post-card-body">
     <span class="tag">${E(cat)}</span>
     <h3><a href="${E(r.path)}">${E(r.title)}</a></h3>
-    <p>${E(cut(ex, 150))}${len(ex) > 150 ? "…" : ""}</p>
+    <p>${E(wcut(ex, 150))}</p>
     <span class="meta">${icon("clock")}${fmtDate(r.date || "")}</span>
   </div>
 </article>`;
@@ -656,7 +658,7 @@ function aboutTpl(rec) {
   const quickText = A.quick || (quick ? quick[1] : "");
   const k = kitFor(rec, out, false);
   const faqs = "";
-  const crumb = len(rec.title) < 60 ? rec.title : cut(stripTags(h1), 60);
+  const crumb = len(rec.title) < 60 ? rec.title : wcut(stripTags(h1), 60);
   return document_(rec, `<section class="hero hero-about">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-grid">
@@ -826,7 +828,7 @@ function serviceTpl(rec) {
   addWork(); // no FAQ / in-short section: add it at the end
   const k = kitFor(rec, body, false);
   const faqs = /asked questions|frequently/i.test(body) || contentHasFaq(body, rec.faqs) ? "" : faqBlock(rec.faqs);
-  const crumb = len(rec.title) < 60 ? rec.title : cut(stripTags(h1), 60);
+  const crumb = len(rec.title) < 60 ? rec.title : wcut(stripTags(h1), 60);
   const ctas = heroCtas ? ctaRow(heroCtas, "hero-ctas") :
     `<div class="hero-ctas"><a class="btn btn-primary" href="${E(CFG.contact.demo_url)}" target="_blank" rel="noopener">Schedule a Free Demo${icon("arrow")}</a><a class="btn btn-ghost" href="/contact-us/">Contact Us</a></div>`;
   return document_(rec, `${tickerFor(rec)}<section class="hero hero-about hero-service">
@@ -865,7 +867,7 @@ function pageTpl(rec) {
   const img = rec.featured_image;
   const heroImg = img && !legal ? `<div class="page-hero-img"><img src="${E(rel(img.src))}" alt="${E(img.alt || h1Txt)}" ` +
     `width="${img.width || ""}" height="${img.height || ""}"></div>` : "";
-  const crumb = len(rec.title) < 60 ? rec.title : cut(h1Txt, 60);
+  const crumb = len(rec.title) < 60 ? rec.title : wcut(h1Txt, 60);
   return document_(rec, `<section class="page-hero${legal ? " page-hero-sm" : ""}">
   <div class="wrap ${heroImg ? "hero-split" : ""}">
     <div>${breadcrumb(rec.hub ? [["Website Design & Development", rec.hub], [rec.card_title || crumb, null]] : [[crumb, null]])}
@@ -923,7 +925,7 @@ function postTpl(rec) {
   const [eyebrow, h1, body] = splitH1(rec.content_html || "", rec.h1 || rec.title);
   const h1Txt = stripTags(h1);
   const cat = rec.categories?.length ? rec.categories[0] : null;
-  const trail = [...(cat ? [[cat.name, cat.path]] : []), [len(h1Txt) < 50 ? h1Txt : cut(h1Txt, 50) + "…", null]];
+  const trail = [...(cat ? [[cat.name, cat.path]] : []), [wcut(h1Txt, 50), null]];
   const img = rec.featured_image;
   // don't repeat the featured image if the article body already opens with it
   const first = /<img[^>]*src="([^"]+)"/.exec(cut(body, 600));
