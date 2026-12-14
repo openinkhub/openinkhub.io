@@ -18,7 +18,7 @@ const PLANS = {
   premium: { name: "Premium AI SEO plan", file: "/brochures/openink-hub-premium-ai-seo-plan.pdf", page: "/monthly-seo-packages/" },
 };
 
-const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } });
 const clean = (s, max) => String(s ?? "").replace(/[\r\n\t]+/g, " ").trim().slice(0, max);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -74,6 +74,7 @@ export async function onRequestPost({ request, env }) {
 }
 
 export const onRequestGet = () => json({ ok: false, error: "POST only" }, 405);
+export const onRequestHead = () => new Response(null, { status: 405, headers: { allow: "POST", "x-robots-tag": "noindex, nofollow" } });
 
 /* ---------- Resend (HTTPS API). Hostinger SMTP cannot be used: its servers sit on Cloudflare's network,
    which Pages Functions are not allowed to open sockets to. ---------- */

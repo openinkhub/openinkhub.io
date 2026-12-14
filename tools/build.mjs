@@ -1299,7 +1299,7 @@ function sitemaps() {
   idx.push("</sitemapindex>\n");
   write("/sitemap.xml", idx.join("\n"));
   write("/sitemap_index.xml", idx.join("\n")); // was live on WordPress too
-  write("/robots.txt", "User-agent: *\nAllow: /\n" + (RULES.autofix.robotsDisallowAdmin ? "Disallow: /admin/\n" : "") + "\n" + ["", ...listed]
+  write("/robots.txt", "User-agent: *\nAllow: /\n" + (RULES.autofix.robotsDisallowAdmin ? "Disallow: /admin/\n" : "") + "Disallow: /api/\n" + "\n" + ["", ...listed]
     .map((n) => `Sitemap: ${BASE}/sitemap${n ? "-" + n : ""}.xml\n`).join(""));
 }
 
