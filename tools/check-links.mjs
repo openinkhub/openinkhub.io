@@ -61,7 +61,8 @@ for (const f of pages) {
     if (src.startsWith("/") && !exists(src)) problems.push(`${page}: image file missing ${src}`);
   }
 }
-for (const [from, to] of redirects) if (to.startsWith("/") && !exists(to)) problems.push(`_redirects: ${from} -> ${to} (target missing)`);
+// targets with a placeholder (/:slug/) are resolved per request, so they cannot be checked here
+for (const [from, to] of redirects) if (to.startsWith("/") && !/\/:[a-z]/i.test(to) && !exists(to)) problems.push(`_redirects: ${from} -> ${to} (target missing)`);
 
 if (EXTERNAL) {
   const list = [...external.keys()];
