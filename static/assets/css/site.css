@@ -672,3 +672,4 @@ main :is(p, li, td, dd, small, blockquote) a:not([class]):hover{text-decoration-
 @media (max-width:1240px){.nav-cta:has(.btn-wa-start) .hide-sm{display:none}}
 .nav-cta .btn-wa-login,.nav-cta .btn-wa-start{border-radius:10px}
 @media (max-width:480px){.nav-cta .btn-wa-login{display:none}}
+.svc-card .price{font:800 30px/1.1 var(--f-head);color:var(--ink);margin:2px 0 10px;flex:0 0 auto}

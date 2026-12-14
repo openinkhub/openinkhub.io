@@ -2,6 +2,109 @@
   "_note": "Topic kits added to every page (except home, contact, legal and listings) at build time: a 'How to choose' guide, an evaluation table, named tools and key numbers with sources. A page only gets the parts its own content lacks (no table -> table; no 'how to choose' heading -> guide; fewer than 3 of the tools named -> tools). Groups are matched by path, first match wins.",
   "groups": [
     {
+      "id": "backlinks",
+      "match": [
+        "high-quality-backlinks",
+        "guest-posting",
+        "business-profile-backlinks"
+      ],
+      "topic": "high-quality backlinks",
+      "year": 2027,
+      "choose": [
+        "Check relevance first: the linking site should cover your industry or a close topic.",
+        "Look at real organic traffic, not only Domain Authority; a high DA site with no visitors adds little.",
+        "Check spam signals: spam score, thin content, and pages full of unrelated outbound links.",
+        "Make sure the site's pages get indexed on Google and Bing within days of publishing.",
+        "Prefer unique, useful articles over duplicated text pasted across many sites.",
+        "Vary anchor text between brand, page title and natural phrases instead of one exact keyword.",
+        "Grow steadily every month and track indexing, referral visits and rankings, not just link counts."
+      ],
+      "compare": {
+        "cols": [
+          "What to check",
+          "What good looks like",
+          "Red flag"
+        ],
+        "rows": [
+          [
+            "Relevance",
+            "Same or close industry",
+            "Sites on every topic"
+          ],
+          [
+            "Authority",
+            "DA 40+ with real traffic",
+            "High DA, no traffic"
+          ],
+          [
+            "Spam",
+            "Clean spam score, edited content",
+            "Open link-selling pages"
+          ],
+          [
+            "Indexing",
+            "Indexed within days",
+            "Pages never indexed"
+          ],
+          [
+            "Reporting",
+            "Live URLs and index status",
+            "Screenshots only"
+          ]
+        ]
+      },
+      "tools": [
+        [
+          "Google Search Console",
+          "Links report and indexing status for your site"
+        ],
+        [
+          "Bing Webmaster Tools",
+          "Backlink data and URL submission for Bing"
+        ],
+        [
+          "Yandex Webmaster",
+          "Indexing and link data for Yandex"
+        ],
+        [
+          "IndexNow",
+          "Instant URL updates to Bing, Yandex, Seznam, Naver and Yep"
+        ],
+        [
+          "Moz",
+          "Domain Authority and spam score checks"
+        ],
+        [
+          "Ahrefs",
+          "Backlink profile and competitor link research"
+        ],
+        [
+          "Semrush",
+          "Backlink audit and toxic link checks"
+        ]
+      ],
+      "numbers": [
+        [
+          "3",
+          "rel values Google recognises for qualifying links: nofollow, sponsored and ugc",
+          "Google Search Central",
+          "https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links"
+        ],
+        [
+          "1–100",
+          "the scale of Moz Domain Authority; higher means a stronger predicted ranking ability",
+          "Moz",
+          "https://moz.com/learn/seo/domain-authority"
+        ],
+        [
+          "2020",
+          "year Google began treating nofollow as a hint for crawling and indexing (from 1 March)",
+          "Google Search Central Blog",
+          "https://developers.google.com/search/blog/2019/09/evolving-nofollow-new-ways-to-identify"
+        ]
+      ]
+    },
+    {
       "id": "whatsapp",
       "match": [
         "whatsapp"

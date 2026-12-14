@@ -1,0 +1,317 @@
+{
+  "url": "https://openinkhub.io/business-profile-backlinks/",
+  "path": "/business-profile-backlinks/",
+  "status": 200,
+  "final_url": "https://openinkhub.io/business-profile-backlinks/",
+  "sitemap": "posts",
+  "lastmod": "2026-12-14T10:00:00+05:30",
+  "head": {
+    "title": "Business Profile Backlinks: A Complete Guide",
+    "meta": [
+      {
+        "attr": "name",
+        "key": "robots",
+        "content": "index,follow"
+      },
+      {
+        "attr": "name",
+        "key": "googlebot",
+        "content": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"
+      },
+      {
+        "attr": "name",
+        "key": "bingbot",
+        "content": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"
+      },
+      {
+        "attr": "name",
+        "key": "description",
+        "content": "Business profile backlinks explained: types of profile sites, why NAP consistency matters, how to build strong listings, and 150 profiles for ₹999."
+      },
+      {
+        "attr": "name",
+        "key": "keywords",
+        "content": "business profile backlinks, business profile, business listing, citation building, business directory backlinks, profile backlinks, local seo citations, NAP consistency, off page seo"
+      },
+      {
+        "attr": "property",
+        "key": "og:url",
+        "content": "https://openinkhub.io/business-profile-backlinks/"
+      },
+      {
+        "attr": "property",
+        "key": "og:title",
+        "content": "Business Profile Backlinks: A Complete Guide"
+      },
+      {
+        "attr": "property",
+        "key": "og:description",
+        "content": "Business profile backlinks explained: types of profile sites, why NAP consistency matters, how to build strong listings, and 150 profiles for ₹999."
+      },
+      {
+        "attr": "property",
+        "key": "og:type",
+        "content": "article"
+      },
+      {
+        "attr": "property",
+        "key": "og:image",
+        "content": "https://openinkhub.io/images/articles/business-profile-backlinks.svg"
+      },
+      {
+        "attr": "property",
+        "key": "og:image:width",
+        "content": "1408"
+      },
+      {
+        "attr": "property",
+        "key": "og:image:height",
+        "content": "768"
+      },
+      {
+        "attr": "property",
+        "key": "og:site_name",
+        "content": "openink Hub"
+      },
+      {
+        "attr": "property",
+        "key": "og:locale",
+        "content": "en_US"
+      },
+      {
+        "attr": "property",
+        "key": "article:published_time",
+        "content": "2026-12-14T10:00:00+05:30"
+      },
+      {
+        "attr": "property",
+        "key": "article:modified_time",
+        "content": "2026-12-14T10:00:00+05:30"
+      },
+      {
+        "attr": "property",
+        "key": "article:section",
+        "content": "Blogs"
+      },
+      {
+        "attr": "property",
+        "key": "article:author",
+        "content": "Openink Hub"
+      },
+      {
+        "attr": "name",
+        "key": "twitter:url",
+        "content": "https://openinkhub.io/business-profile-backlinks/"
+      },
+      {
+        "attr": "name",
+        "key": "twitter:title",
+        "content": "Business Profile Backlinks: A Complete Guide"
+      },
+      {
+        "attr": "name",
+        "key": "twitter:description",
+        "content": "Business profile backlinks explained: types of profile sites, why NAP consistency matters, how to build strong listings, and 150 profiles for ₹999."
+      },
+      {
+        "attr": "name",
+        "key": "twitter:image",
+        "content": "https://openinkhub.io/images/articles/business-profile-backlinks.svg"
+      },
+      {
+        "attr": "name",
+        "key": "twitter:domain",
+        "content": "openink Hub"
+      },
+      {
+        "attr": "name",
+        "key": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "attr": "name",
+        "key": "twitter:creator",
+        "content": "@twitter"
+      },
+      {
+        "attr": "name",
+        "key": "twitter:site",
+        "content": "@twitter"
+      },
+      {
+        "attr": "name",
+        "key": "author",
+        "content": "Openink Hub"
+      },
+      {
+        "attr": "name",
+        "key": "msapplication-TileImage",
+        "content": "https://openinkhub.io/wp-content/uploads/2026/07/openinkhub-favicon.webp"
+      }
+    ],
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://openinkhub.io/business-profile-backlinks/",
+        "hreflang": null,
+        "type": null,
+        "sizes": null
+      },
+      {
+        "rel": "icon",
+        "href": "https://openinkhub.io/wp-content/uploads/2026/07/openinkhub-favicon-150x150.webp",
+        "hreflang": null,
+        "type": null,
+        "sizes": "32x32"
+      },
+      {
+        "rel": "icon",
+        "href": "https://openinkhub.io/wp-content/uploads/2026/07/openinkhub-favicon.webp",
+        "hreflang": null,
+        "type": null,
+        "sizes": "192x192"
+      },
+      {
+        "rel": "apple-touch-icon",
+        "href": "https://openinkhub.io/wp-content/uploads/2026/07/openinkhub-favicon.webp",
+        "hreflang": null,
+        "type": null,
+        "sizes": null
+      }
+    ],
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "@id": "https://openinkhub.io/business-profile-backlinks/#article",
+            "url": "https://openinkhub.io/business-profile-backlinks/",
+            "headline": "Business Profile Backlinks: A Complete Guide",
+            "description": "Business profile backlinks explained: types of profile sites, why NAP consistency matters, how to build strong listings, and 150 profiles for ₹999.",
+            "inLanguage": "en-IN",
+            "datePublished": "2026-12-14T10:00:00+05:30",
+            "dateModified": "2026-12-14T10:00:00+05:30",
+            "image": "https://openinkhub.io/images/articles/business-profile-backlinks.svg",
+            "author": {
+              "@type": "Organization",
+              "name": "Openink Hub",
+              "url": "https://openinkhub.io/"
+            },
+            "publisher": {
+              "@id": "https://openinkhub.io/#organization"
+            },
+            "mainEntityOfPage": {
+              "@id": "https://openinkhub.io/business-profile-backlinks/#webpage"
+            },
+            "articleSection": "Backlinks"
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://openinkhub.io/business-profile-backlinks/#webpage",
+            "url": "https://openinkhub.io/business-profile-backlinks/",
+            "name": "Business Profile Backlinks: A Complete Guide",
+            "description": "Business profile backlinks explained: types of profile sites, why NAP consistency matters, how to build strong listings, and 150 profiles for ₹999.",
+            "isPartOf": {
+              "@id": "https://openinkhub.io/#website"
+            },
+            "inLanguage": "en-IN"
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://openinkhub.io/business-profile-backlinks/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Are business profile backlinks dofollow?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Some are and many are nofollow. Both help: dofollow profiles pass some authority, and nofollow profiles still build trust, citations and referral visits."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How many business profiles does a company need?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "There is no fixed number. Start with the major maps and directories in your country and industry, then add trusted niche sites. Consistency matters more than count."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is a business profile the same as Google Business Profile?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Google Business Profile is one business profile, and the most important for local search. Business profile backlinks cover the wider set of directories and company pages that link to your site."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://openinkhub.io/#organization",
+            "name": "openink Hub",
+            "url": "https://openinkhub.io/"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://openinkhub.io/#website",
+            "url": "https://openinkhub.io/",
+            "name": "openink Hub"
+          }
+        ]
+      }
+    ],
+    "lang": "en-US"
+  },
+  "h1": "Business profile backlinks: what they are and how to build them",
+  "type": "post",
+  "slug": "business-profile-backlinks",
+  "title": "Business Profile Backlinks: A Complete Guide",
+  "date": "2026-12-14T10:00:00",
+  "modified": "2026-12-14T10:00:00",
+  "excerpt": "Business profile backlinks are links you get by listing your company on trusted business directories, map services and company profile sites. Each profile shows your name, address, phone and website. They build brand trust, support local and AI search, and give your site a broad, natural base of links.",
+  "content_html": "<p><strong>Quick answer:</strong> Business profile backlinks are links you get by listing your company on trusted business directories, map services and company profile sites. Each profile shows your name, address, phone and website. They build brand trust, support local and AI search, and give your site a broad, natural base of links.</p>\n<h2>What is a business profile backlink?</h2>\n<p>A business profile backlink comes from a page that describes your company on another website: a directory listing, a maps listing, a review site or a company profile page. The page usually includes your business name, address, phone number (NAP), a short description, photos and a link to your website.</p>\n<p>These links are rarely the strongest single links you will have. Their value is breadth and consistency: many trusted sites agreeing on who you are and where you are.</p>\n<h2>Why business profiles matter for SEO</h2>\n<ul><li><strong>Trust and entity signals:</strong> consistent details across many sites help Google and AI assistants confirm your business is real.</li><li><strong>Local rankings:</strong> citations on trusted directories support your Google Business Profile and map results.</li><li><strong>Natural link profile:</strong> a base of brand-name links makes later keyword links look normal, not forced.</li><li><strong>Referral leads:</strong> people do search directories such as Justdial to find and compare suppliers.</li><li><strong>Faster discovery:</strong> new websites get crawled sooner when many indexed pages link to them.</li></ul>\n<h2>Types of business profile sites</h2>\n<table><thead><tr><th>Type</th><th>Examples</th><th>Best for</th></tr></thead><tbody>\n<tr><td>Maps and search listings</td><td>Google Business Profile, Bing Places, Apple Business Connect</td><td>Local search and map results</td></tr>\n<tr><td>Business directories</td><td>Justdial, Sulekha, IndiaMART, Yellow Pages style sites</td><td>Citations and local leads</td></tr>\n<tr><td>Company profile sites</td><td>Crunchbase, LinkedIn company pages, Clutch-style listings</td><td>Brand trust and B2B research</td></tr>\n<tr><td>Social and community profiles</td><td>Facebook, X, Pinterest, YouTube, Quora</td><td>Brand searches and AI visibility</td></tr>\n<tr><td>Industry directories</td><td>Trade bodies and niche listing sites</td><td>Topical relevance in your field</td></tr>\n</tbody></table>\n<h2>How to create a strong business profile</h2>\n<ol><li><strong>Fix your NAP:</strong> use exactly the same business name, address and phone number everywhere.</li><li><strong>Choose the right category:</strong> pick the closest category on each site; it decides which searches you appear in.</li><li><strong>Write a real description:</strong> explain what you do and where, in your own words; avoid copying the same text everywhere.</li><li><strong>Add proof:</strong> logo, real photos, opening hours and, where allowed, reviews from customers.</li><li><strong>Link to the right page:</strong> usually your home page, or a location page for multi-branch businesses.</li><li><strong>Keep it updated:</strong> change details everywhere when you move, rebrand or change your number.</li></ol>\n<h2>Mistakes that waste business profile links</h2>\n<ul><li>Listing on hundreds of low-quality or spam directories at once.</li><li>Inconsistent addresses or old phone numbers across sites.</li><li>Keyword-stuffed business names, which can get a profile suspended.</li><li>Leaving profiles half-finished with no description or photos.</li></ul>\n<h2>Business profiles in a wider backlink plan</h2>\n<p>Business profiles are the foundation. On top of them, <a href=\"/what-is-guest-posting/\">guest posts</a> and a 3-tier wheel add keyword authority for the pages you want to rank. For the detailed steps of setting up individual profiles, read our guide on <a href=\"/what-is-profile-creation/\">profile creation</a>.</p>\n<h2>What it costs</h2>\n<p>Openink Hub lists your business profile on 150 high-authority, 0-spam websites for ₹999, one time. See every package on the <a href=\"/high-quality-backlinks/#rate-card\">backlinks rate card</a>.</p>\n<h2>FAQs</h2>\n<h3>Are business profile backlinks dofollow?</h3><p>Some are and many are nofollow. Both help: dofollow profiles pass some authority, and nofollow profiles still build trust, citations and referral visits.</p>\n<h3>How many business profiles does a company need?</h3><p>There is no fixed number. Start with the major maps and directories in your country and industry, then add trusted niche sites. Consistency matters more than count.</p>\n<h3>Is a business profile the same as Google Business Profile?</h3><p>Google Business Profile is one business profile, and the most important for local search. Business profile backlinks cover the wider set of directories and company pages that link to your site.</p>",
+  "content_source": "openink",
+  "featured_image": {
+    "src": "https://openinkhub.io/images/articles/business-profile-backlinks.svg",
+    "alt": "Business profile backlinks: what they are and how to build them",
+    "width": 1200,
+    "height": 630
+  },
+  "author": "Openink Hub",
+  "categories": [
+    {
+      "name": "Backlinks",
+      "path": "/category/backlinks/"
+    },
+    {
+      "name": "Blogs",
+      "path": "/category/best-seo-content-agency/"
+    }
+  ],
+  "tags": [
+    {
+      "name": "seo",
+      "path": "/tag/seo/"
+    },
+    {
+      "name": "seo tools",
+      "path": "/tag/seo-tools/"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Are business profile backlinks dofollow?",
+      "a": "Some are and many are nofollow. Both help: dofollow profiles pass some authority, and nofollow profiles still build trust, citations and referral visits."
+    },
+    {
+      "q": "How many business profiles does a company need?",
+      "a": "There is no fixed number. Start with the major maps and directories in your country and industry, then add trusted niche sites. Consistency matters more than count."
+    },
+    {
+      "q": "Is a business profile the same as Google Business Profile?",
+      "a": "Google Business Profile is one business profile, and the most important for local search. Business profile backlinks cover the wider set of directories and company pages that link to your site."
+    }
+  ]
+}

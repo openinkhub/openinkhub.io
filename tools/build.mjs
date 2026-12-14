@@ -907,10 +907,12 @@ const ART_USED = new Set();
 function serviceArticles(rec, n = 2) {
   const SA = RULES.service_articles || {};
   const forSvc = (svc) => POSTS.filter((p) => p.path !== rec.path && (serviceFor(p) || []).includes(svc));
-  let pool = forSvc(rec.path);
+  // rules.json service_article_picks: a fixed list of posts for this page
+  const fixed = (RULES.service_article_picks || {})[rec.path];
+  let pool = fixed ? fixed.map((u) => POSTS.find((p) => p.path === u)).filter(Boolean) : forSvc(rec.path);
   if (!pool.length && SA[rec.path]) pool = forSvc(SA[rec.path]);
   if (!pool.length) return "";
-  pool.sort((a, b) => (a.path.includes("best-seo-agency-in-") - b.path.includes("best-seo-agency-in-")) || (b.date || "").localeCompare(a.date || ""));
+  if (!fixed) pool.sort((a, b) => (a.path.includes("best-seo-agency-in-") - b.path.includes("best-seo-agency-in-")) || (b.date || "").localeCompare(a.date || ""));
   const city = (p) => p.path.includes("best-seo-agency-in-");
   const picks = [...pool.filter((p) => !city(p) && !ART_USED.has(p.path)), ...pool.filter((p) => !city(p) && ART_USED.has(p.path)), ...pool.filter(city)].slice(0, n);
   picks.forEach((p) => ART_USED.add(p.path));

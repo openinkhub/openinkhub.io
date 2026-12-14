@@ -583,7 +583,11 @@
       "/whatsapp-business-calling/": "WhatsApp Business Calling: Voice Calls Within Chat in 2027",
       "/seo-agency-in-patna-top-seo-services-company/": "SEO Company in Patna: Services, Maps & AI Search in 2027"
     },
-    "skipPaths": ["/best-answer-engine-optimization-services/", "/generative-engine-optimization/", "/artificial-intelligence-optimization/"],
+    "skipPaths": [
+      "/best-answer-engine-optimization-services/",
+      "/generative-engine-optimization/",
+      "/artificial-intelligence-optimization/"
+    ],
     "skipTypes": [],
     "overrides": {
       "/best-seo-agency-in-aizawl/": "SEO Agency in Aizawl (2026): Local & AI Search, Mizoram",
@@ -730,5 +734,12 @@
     "/report/": "/best-seo-services-in-india/",
     "/ai-blog-article-writing/": "/artificial-intelligence-optimization/",
     "/social-media-optimization/": "/best-seo-services-in-india/"
+  },
+  "service_article_picks": {
+    "_note": "service page -> posts shown under 'Read industry articles' (in this order), instead of the automatic pick",
+    "/high-quality-backlinks/": [
+      "/what-is-guest-posting/",
+      "/business-profile-backlinks/"
+    ]
   }
 }
