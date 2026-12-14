@@ -738,6 +738,7 @@
   "service_article_picks": {
     "_note": "service page -> posts shown under 'Read industry articles' (in this order), instead of the automatic pick",
     "/high-quality-backlinks/": [
+      "/what-is-profile-creation/",
       "/what-is-guest-posting/",
       "/business-profile-backlinks/"
     ]

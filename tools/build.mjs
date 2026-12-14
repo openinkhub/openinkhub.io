@@ -914,7 +914,7 @@ function serviceArticles(rec, n = 2) {
   if (!pool.length) return "";
   if (!fixed) pool.sort((a, b) => (a.path.includes("best-seo-agency-in-") - b.path.includes("best-seo-agency-in-")) || (b.date || "").localeCompare(a.date || ""));
   const city = (p) => p.path.includes("best-seo-agency-in-");
-  const picks = [...pool.filter((p) => !city(p) && !ART_USED.has(p.path)), ...pool.filter((p) => !city(p) && ART_USED.has(p.path)), ...pool.filter(city)].slice(0, n);
+  const picks = [...pool.filter((p) => !city(p) && !ART_USED.has(p.path)), ...pool.filter((p) => !city(p) && ART_USED.has(p.path)), ...pool.filter(city)].slice(0, fixed ? fixed.length : n); // a fixed list is shown in full
   picks.forEach((p) => ART_USED.add(p.path));
   const cat = (picks[0].categories || []).find((c) => c.path !== "/category/best-seo-content-agency/") || picks[0].categories?.[0];
   return `<section class="section section-alt svc-articles"><div class="wrap"><div class="sec-head"><span class="eyebrow">From the blog</span><h2 class="sec-title">Read industry articles</h2>` +
