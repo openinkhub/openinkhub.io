@@ -248,6 +248,12 @@
       "why": "old WordPress URL in Search Console 'crawled, not indexed' (2026-12-03)"
     },
     {
+      "from": "/:slug/feed/",
+      "to": "/:slug/",
+      "code": 301,
+      "why": "2026-12-14: old WordPress per-post RSS feeds (Search Console 'excluded by noindex', now 404) go to the post itself"
+    },
+    {
       "from": "/wp-includes/*",
       "to": "/",
       "code": 301,
