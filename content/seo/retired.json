@@ -324,6 +324,12 @@
       "to": "/website-development-company-in-muzaffarpur/",
       "code": 301,
       "why": "2026-12-03: low SEO demand in this city, real website-development demand; moved to the website development cluster"
+    },
+    {
+      "from": "/case-study-how-to-improve-your-seo-scores/",
+      "to": "/our-success-stories/",
+      "code": 301,
+      "why": "2026-12-14: old WordPress theme demo post reported as 404 in Search Console; nearest page is our client case studies"
     }
   ]
 }
