@@ -51,7 +51,8 @@
         "/social-media-optimization/",
         "/high-quality-backlinks/",
         "/website-design-agency/",
-        "/ai-tools/"
+        "/ai-tools/",
+        "/up-fsda-pharmacy-website-rule/"
       ]
     },
     {
@@ -216,5 +217,16 @@
     "ga4_property": "516898450",
     "_note": "GA4 is loaded directly on the site (gtag.js). Do NOT also add a GA4 Google tag inside GTM, or every visit is counted twice. GTM is for other tags.",
     "adsense": "ca-pub-9752386624996275"
-  }
+  },
+  "tickers": [
+    {
+      "paths": [
+        "/website-design-agency/"
+      ],
+      "label": "UP FSDA notification",
+      "text": "UP FSDA directs retail and hospital pharmacies in Uttar Pradesh to run a public website with licence, pharmacist, stock and price details from 1 November 2026 (ref. FSDA/OC/2026-27/3208). Get a compliant pharmacy website for ₹3,000.",
+      "cta": "Read the rules",
+      "href": "/up-fsda-pharmacy-website-rule/"
+    }
+  ]
 }

@@ -542,7 +542,7 @@ function fixAnchors(html) {
   }
   return html;
 }
-const NO_KIT = new Set(["ai-tools"]); // every page gets the parts it lacks, except hubs whose own sections already cover them
+const NO_KIT = new Set(["ai-tools", "up-fsda-pharmacy-website-rule"]); // every page gets the parts it lacks, except hubs whose own sections already cover them
 // City guides get no kit: the same four blocks on 100 city pages read as doorway boilerplate, and each guide
 // already has its own steps, sources and examples. Blog posts and guides use the blog title year (2027).
 const TY = RULES.titleYear || {};
@@ -765,6 +765,13 @@ ${k ? `<section class="section kit"><div class="wrap narrow prose">${localizeBod
 // components rebuilt from the imported widgets (tools/service-layout.mjs). Sections alternate white / grey.
 const SVC_NAV = CFG.nav.find((n) => n.label === "Services") || {};
 const SERVICE_PATHS = new Set([SVC_NAV.href, ...(SVC_NAV.pages || (SVC_NAV.children || []).map((c) => c.href))].filter((p) => p && p !== ABOUT_PATH));
+// scrolling notice strip above the hero (site-config.json "tickers": paths, label, text, cta, href)
+function tickerFor(rec) {
+  const t = (CFG.tickers || []).find((x) => (x.paths || []).includes(rec.path));
+  if (!t) return "";
+  const item = `<span class="ticker-item"><b>${E(t.label)}:</b> ${E(t.text)} <span class="ticker-cta">${E(t.cta)} →</span></span>`;
+  return `<a class="ticker" href="${E(t.href)}" aria-label="${E(t.label)}: ${E(t.cta)}"><span class="ticker-tag">New</span><span class="ticker-track"><span class="ticker-move">${item}<span aria-hidden="true">${item}</span></span></span></a>`;
+}
 function serviceTpl(rec) {
   let [eyebrow, h1, body] = splitH1(rec.content_html || "", rec.h1 || rec.title, true);
   if (RULES.autofix.linkText) body = fixLinks(body, titleOf);
@@ -822,7 +829,7 @@ function serviceTpl(rec) {
   const crumb = len(rec.title) < 60 ? rec.title : cut(stripTags(h1), 60);
   const ctas = heroCtas ? ctaRow(heroCtas, "hero-ctas") :
     `<div class="hero-ctas"><a class="btn btn-primary" href="${E(CFG.contact.demo_url)}" target="_blank" rel="noopener">Schedule a Free Demo${icon("arrow")}</a><a class="btn btn-ghost" href="/contact-us/">Contact Us</a></div>`;
-  return document_(rec, `<section class="hero hero-about hero-service">
+  return document_(rec, `${tickerFor(rec)}<section class="hero hero-about hero-service">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">${breadcrumb([["Services", SVC_NAV.href !== rec.path ? SVC_NAV.href : null], ...(SVC_NAV.href !== rec.path ? [[crumb, null]] : [])])}

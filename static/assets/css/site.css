@@ -649,3 +649,14 @@ main :is(p, li, td, dd, small, blockquote) a:not([class]):hover{text-decoration-
 .about-one{max-width:820px;margin:0 auto}
 .work-tested{font-size:13px;color:var(--slate);margin:-4px 0 12px}
 .work-tested a{color:var(--blue)}
+
+/* scrolling notice strip (site-config.json "tickers") */
+.ticker{display:flex;align-items:center;gap:12px;background:var(--blue);color:#fff;padding:10px 16px;overflow:hidden;font:500 14px var(--f-head);text-decoration:none}
+.ticker:hover{color:#fff}
+.ticker-tag{flex:none;background:#fff;color:var(--blue);border-radius:999px;padding:3px 10px;font:700 12px var(--f-head);text-transform:uppercase;letter-spacing:.05em}
+.ticker-track{flex:1;overflow:hidden;white-space:nowrap}
+.ticker-move{display:inline-flex;gap:64px;padding-left:100%;animation:ticker 38s linear infinite}
+.ticker:hover .ticker-move,.ticker:focus .ticker-move{animation-play-state:paused}
+.ticker-cta{text-decoration:underline;font-weight:700;margin-left:6px}
+@keyframes ticker{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.ticker-move{animation:none;padding-left:0;white-space:normal}.ticker-move>span[aria-hidden]{display:none}.ticker-track{white-space:normal}}
