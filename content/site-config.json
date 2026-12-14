@@ -228,5 +228,13 @@
       "cta": "Read the rules",
       "href": "/up-fsda-pharmacy-website-rule/"
     }
-  ]
+  ],
+  "whatsapp_app": {
+    "_note": "WhatsApp pages (path contains whatsapp, or in the WhatsApp Automation category): every CTA button group becomes Log in + Get started for the app.",
+    "category": "/category/whatsapp-automation/",
+    "login_url": "https://automate.openinkhub.io/login",
+    "login_label": "Log in",
+    "signup_url": "https://automate.openinkhub.io/signup",
+    "signup_label": "Get started"
+  }
 }

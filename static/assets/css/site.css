@@ -660,3 +660,15 @@ main :is(p, li, td, dd, small, blockquote) a:not([class]):hover{text-decoration-
 .ticker-cta{text-decoration:underline;font-weight:700;margin-left:6px}
 @keyframes ticker{to{transform:translateX(-100%)}}
 @media (prefers-reduced-motion:reduce){.ticker-move{animation:none;padding-left:0;white-space:normal}.ticker-move>span[aria-hidden]{display:none}.ticker-track{white-space:normal}}
+/* WhatsApp pages: app Log in + Get started pair (site-config whatsapp_app) */
+.btn-wa-login,.btn-wa-start{border-radius:12px;font-weight:600}
+.btn-wa-login{background:#fff;color:#3f3f46;border-color:#d4d4d8}
+.btn-wa-login:hover{border-color:#a1a1aa;color:#18181b;background:#fafafa}
+.btn-wa-start{background:#6366f1;color:#fff;box-shadow:0 8px 20px -8px rgba(99,102,241,.75)}
+.btn-wa-start:hover{background:#4f46e5;color:#fff}
+.wa-ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.post-cta-btns.wa-ctas{flex-shrink:0}
+/* the header holds two app buttons on WhatsApp pages: drop the phone button before the menu labels wrap */
+@media (max-width:1240px){.nav-cta:has(.btn-wa-start) .hide-sm{display:none}}
+.nav-cta .btn-wa-login,.nav-cta .btn-wa-start{border-radius:10px}
+@media (max-width:480px){.nav-cta .btn-wa-login{display:none}}

@@ -139,6 +139,23 @@ function seoCta(p, html) {
     .replace(/<div class="cta-actions">/, `<div class="cta-actions">\n      ${signup("btn btn-light")}`)
     .replace(/(<div class="cta-actions">[\s\S]*?)<a class="btn btn-light" href="(?!https:\/\/openinkhub\.cloud)/, '$1<a class="btn btn-outline-light" href="');
 }
+// WhatsApp app (site-config whatsapp_app): on every WhatsApp page the CTA buttons (header, hero, in-page rows, post box,
+// closing band) become the app's Log in + Get started pair.
+const WAA = CFG.whatsapp_app;
+const isWaPage = (r) => !!WAA && (/whatsapp/i.test(r.path) || (r.categories || []).some((c) => c.path === WAA.category));
+function waPair(sm) {
+  const s = sm ? ' btn-sm' : '';
+  return `<a class="btn${s} btn-wa-login" href="${E(WAA.login_url)}" target="_blank" rel="noopener">${E(WAA.login_label)}</a><a class="btn${s} btn-wa-start" href="${E(WAA.signup_url)}" target="_blank" rel="noopener">${E(WAA.signup_label)}</a>`;
+}
+function waCta(html) {
+  return html
+    // header: the Free Demo button
+    .replace(/<a class="btn btn-sm btn-primary" href="[^"]*"[^>]*>Free Demo<\/a>/, waPair(true))
+    // hero / in-page button rows and the closing band
+    .replace(/<div class="((?:[^"]*\s)?(?:hero-ctas|cta-row|cta-actions)(?:\s[^"]*)?)">[\s\S]*?<\/div>/g, (m, cls) => `<div class="${cls.trim()} wa-ctas">${waPair()}</div>`)
+    // post box at the end of articles
+    .replace(/(<aside class="post-cta">[\s\S]*?<\/div>)\s*<a class="btn[^>]*>[\s\S]*?<\/a><\/aside>/, (m, a) => `${a}<div class="post-cta-btns wa-ctas">${waPair()}</div></aside>`);
+}
 const CITY_OF = new Map();
 if (fs.existsSync(path.join(C, "city-posts"))) for (const f of fs.readdirSync(path.join(C, "city-posts")).filter((x) => x.endsWith(".json")))
   for (const c of [].concat(load(path.join(C, "city-posts", f)))) CITY_OF.set(`/${c.file}/`, c);
@@ -1481,7 +1498,8 @@ function main() {
       : r.type === "archive" ? listingTpl(r, byMonth[r.path] || [], "Archive")
       : pageTpl(r);
     BROCHURE_JS = false;
-    write(r.path, seoCta(r.path, fixAnchors(planMarkers(out))));
+    const html = seoCta(r.path, fixAnchors(planMarkers(out)));
+    write(r.path, isWaPage(r) ? waCta(html) : html);
   }
   sitemaps();
   notFound();
