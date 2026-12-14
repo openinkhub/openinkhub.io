@@ -39,6 +39,34 @@ const RETIRED = new Map(JSON.parse(fs.readFileSync(path.join(ROOT, "content", "s
 const BASE = "https://openinkhub.io";
 const CATEGORY = { name: "SEO by City", path: "/category/seo-agency-by-city/" };
 const TODAY = new Date().toISOString().slice(0, 10) + "T09:00:00+05:30";
+let MOD = TODAY; // modified date of the post being composed (see apply)
+
+// Semrush monthly searches for 'seo agency / company / services / expert in <city>' (content/seo/city-search-volumes.json)
+const VOL = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'seo', 'city-search-volumes.json'), 'utf8'));
+const VOL_DATE = '3 December 2026';
+const volFor = (c) => VOL[c.file.replace('best-seo-agency-in-', '').replace(/-/g, ' ')] || VOL[String(c.city).toLowerCase()] || null;
+const DEMAND_H = [(c) => `SEO search demand in ${c}: the numbers`, (c) => `How many people in ${c} search for SEO help`,
+  (c) => `Monthly Google searches for SEO in ${c}`, (c) => `${c} SEO demand at a glance`];
+function demand(c, k) {
+  const v = volFor(c);
+  if (!v) return '';
+  const rows = [['company', 'seo company in'], ['services', 'seo services in'], ['agency', 'seo agency in'], ['expert', 'seo expert in']]
+    .filter(([key]) => v[key] > 0).map(([key, p]) => [`${p} ${c.city.toLowerCase()}`, v[key]]).sort((a, b) => b[1] - a[1]);
+  if (!rows.length) return '';
+  const total = rows.reduce((t, [, n]) => t + n, 0);
+  const fmt = (n) => n.toLocaleString('en-IN');
+  const read = total >= 1000
+    ? `That is a busy, competitive market: several agencies compete for these searches, so strong reviews, a complete Google Business Profile and clear service pages decide who gets the call.`
+    : total >= 200
+    ? `That is steady demand. In addition, many buyers in ${c.city} skip these phrases and search for the service they need (for example "website designer" or "digital marketing"), so local pages and your Google Business Profile matter as much as ranking for "SEO".`
+    : `That is a small, focused market. As a result, few local competitors target these phrases, so a well-built page and an active Google Business Profile has a real chance to rank, and AI answers in ChatGPT or Google AI Overviews carry extra weight.`;
+  return [
+    `<h2>${E(pick(k('demand'), DEMAND_H)(c.city))}</h2>`,
+    `<p>Semrush data for Google India (pulled ${VOL_DATE}) shows about <strong>${fmt(total)} searches a month</strong> for SEO help in ${E(c.city)}. The most common phrase is \"${E(rows[0][0])}\".</p>`,
+    `<table><thead><tr><th>Search phrase</th><th>Monthly searches</th></tr></thead><tbody>${rows.map(([p, n]) => `<tr><td>${E(p)}</td><td>${fmt(n)}</td></tr>`).join('')}</tbody></table>`,
+    `<p>${E(read)}</p>`,
+  ].join('\n');
+}
 
 const E = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** allow a little inline markup in source text: **bold** */
@@ -231,6 +259,7 @@ function render(c, img) {
     c.see ? `<p>Also read ${`<a href="${E(c.see[0])}">${E(c.see[1])}</a>`}.</p>` : "",
     h2("market"), `<p>${T(c.market)}</p>`,
     `<ul>${c.sectors.map(([s, d]) => `<li><strong>${E(s)}:</strong> ${T(d)}</li>`).join("")}</ul>`,
+    demand(c, k),
     h2("seo"), `<p>${T(c.seo)}</p>`, `<ul>${c.tactics.map((t) => `<li>${T(t)}</li>`).join("")}</ul>`, `<p>${pick(k("cseo"), CITE.seo)(short(c.city))} ${pick(k("lseo"), LINKS.seo)}</p>`,
     h2("aeo"), `<p>${T(c.aeo)}</p>`, `<ul>${c.questions.map((q) => `<li>${T(q)}</li>`).join("")}</ul>`, `<p>${pick(k("caeo"), CITE.aeo)(short(c.city))} ${pick(k("laeo"), LINKS.aeo)}</p>`,
     h2("geo"), `<p>${T(c.geo)} ${pick(k("lgeo"), LINKS.geo)}</p>`,
@@ -256,7 +285,7 @@ function jsonld(rec, c) {
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "Article", "@id": `${url}#article`, url, headline: c.title, description: c.desc, inLanguage: "en-IN",
-        datePublished: rec.date + "+05:30", dateModified: TODAY, articleSection: CATEGORY.name,
+        datePublished: rec.date + "+05:30", dateModified: MOD, articleSection: CATEGORY.name,
         about: [{ "@type": "Thing", name: "Search engine optimization" }, { "@type": "Thing", name: "Answer engine optimization" },
           { "@type": "Thing", name: "Generative engine optimization" }, { "@type": "Thing", name: "Artificial intelligence optimization" }],
         contentLocation: { "@type": "City", name: c.city, containedInPlace: { "@type": "State", name: c.state } },
@@ -297,9 +326,13 @@ function apply(c) {
   rec.excerpt = c.quick.replace(/\*\*/g, "");
   const img = makeCover({ dir: "articles", slug: c.file, title: c.title, label: `SEO · AEO · GEO · AIO · ${c.state}` });
   rec.featured_image = img;
-  rec.content_html = render(c, img);
+  const html = render(c, img);
+  // only a real content change moves the modified date (Google learns to ignore dates that change for nothing)
+  const prevMod = (rec.head?.meta || []).find((m) => m.key === "article:modified_time")?.content;
+  MOD = html !== rec.content_html || !prevMod ? TODAY : prevMod;
+  rec.content_html = html;
   rec.content_source = "city-posts";
-  rec.modified = TODAY.slice(0, 19);
+  rec.modified = MOD.slice(0, 19);
   rec.categories = [CATEGORY];
   rec.faqs = c.faqs.map(([q, a]) => ({ q, a: `<p>${T(a)}</p>` }));
   const hd = rec.head;
@@ -308,7 +341,7 @@ function apply(c) {
   setMeta(hd, "property", "og:title", c.title);
   setMeta(hd, "property", "og:description", c.desc);
   setMeta(hd, "property", "og:type", "article");
-  setMeta(hd, "property", "article:modified_time", TODAY);
+  setMeta(hd, "property", "article:modified_time", MOD);
   setMeta(hd, "property", "article:section", CATEGORY.name);
   setMeta(hd, "name", "twitter:title", c.title);
   setMeta(hd, "name", "twitter:description", c.desc);
