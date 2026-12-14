@@ -156,6 +156,20 @@ function waCta(html) {
     // post box at the end of articles
     .replace(/(<aside class="post-cta">[\s\S]*?<\/div>)\s*<a class="btn[^>]*>[\s\S]*?<\/a><\/aside>/, (m, a) => `${a}<div class="post-cta-btns wa-ctas">${waPair()}</div></aside>`);
 }
+// "Order Now" buttons (site-config order_now) open WhatsApp with a message naming what is being ordered:
+// in a pricing card, "<card title> @<price>"; anywhere else, the page's subject from order_now.pages (or its title).
+const ON = CFG.order_now;
+const plainText = (s) => s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+function orderLink(rec, html) {
+  if (!ON || !html.includes(">Order Now")) return html;
+  const wa = (subject) => `${CFG.contact.whatsapp}?text=${encodeURIComponent(`${ON.greeting} ${subject}\nPage: ${BASE}${rec.path}`)}`;
+  const swap = (a, subject) => a.replace(/href="[^"]*"/, `href="${E(wa(subject))}"`).replace(/\s(target|rel)="[^"]*"/g, "").replace(/^<a\b/, '<a target="_blank" rel="noopener"');
+  const ORDER = /<a\b[^>]*>\s*Order Now[\s\S]*?<\/a>/g;
+  html = html.replace(/<div class="svc-card"><h3>([^<]*)<\/h3><p class="price">([\s\S]*?)<\/p>[\s\S]*?<\/div>/g, (card, t, p) =>
+    card.replace(ORDER, (a) => swap(a, `${plainText(t)} @${plainText(p)}`)));
+  const page = (ON.pages || {})[rec.path] || plainText(rec.title || "");
+  return html.replace(ORDER, (a) => a.includes("wa.me") ? a : swap(a, page));
+}
 const CITY_OF = new Map();
 if (fs.existsSync(path.join(C, "city-posts"))) for (const f of fs.readdirSync(path.join(C, "city-posts")).filter((x) => x.endsWith(".json")))
   for (const c of [].concat(load(path.join(C, "city-posts", f)))) CITY_OF.set(`/${c.file}/`, c);
@@ -1500,7 +1514,7 @@ function main() {
       : r.type === "archive" ? listingTpl(r, byMonth[r.path] || [], "Archive")
       : pageTpl(r);
     BROCHURE_JS = false;
-    const html = seoCta(r.path, fixAnchors(planMarkers(out)));
+    const html = orderLink(r, seoCta(r.path, fixAnchors(planMarkers(out))));
     write(r.path, isWaPage(r) ? waCta(html) : html);
   }
   sitemaps();

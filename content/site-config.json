@@ -236,5 +236,13 @@
     "login_label": "Log in",
     "signup_url": "https://automate.openinkhub.io/signup",
     "signup_label": "Get started"
+  },
+  "order_now": {
+    "_note": "Every \"Order Now\" button opens WhatsApp (contact.whatsapp) with a ready message. Inside a pricing card the subject is the card title @ price; elsewhere it is the page subject below (or the page title).",
+    "greeting": "Hi Openink Hub, I want to order:",
+    "pages": {
+      "/high-quality-backlinks/": "High Authority Backlinks",
+      "/up-fsda-pharmacy-website-rule/": "UP FSDA Pharmacy Website @₹3,000 (domain + 1 year hosting)"
+    }
   }
 }
