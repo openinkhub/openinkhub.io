@@ -327,7 +327,7 @@ function jsonld(rec, c) {
         { "@type": "ListItem", position: 3, name: c.title, item: url }] },
       { "@type": "Organization", "@id": `${BASE}/#organization`, name: "openink Hub", url: `${BASE}/`,
         logo: { "@type": "ImageObject", url: `${BASE}/wp-content/uploads/2026/07/openinkhub-2.webp`, width: 928, height: 234 },
-        telephone: "+91-9204135136", email: "info@openinkhub.io",
+        telephone: "+91-7366904004", email: "info@openinkhub.io",
         address: { "@type": "PostalAddress", streetAddress: "203, Liya Complex, Main Road", addressLocality: "Ranchi",
           addressRegion: "Jharkhand", postalCode: "834001", addressCountry: "IN" } },
       { "@type": "WebSite", "@id": `${BASE}/#website`, url: `${BASE}/`, name: "openink Hub", publisher: { "@id": `${BASE}/#organization` } },

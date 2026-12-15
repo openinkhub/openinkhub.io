@@ -2,7 +2,7 @@
   "_note": "Contact page content, rendered by contactTpl in tools/build.mjs. Text kept from the imported page; FAQs also live in content/pages/contact-us.json (faqs) for FAQPage schema.",
   "eyebrow": "Contact Openink Hub",
   "lead": "Whether you already know which service you need, such as SEO, HRMS, WhatsApp automation or social media, or you are not sure where to start, this is the fastest way to reach our team. Contact Openink Hub to discuss SEO, AEO, GEO, AIO or automation for your business.",
-  "quick": "To contact Openink Hub, call or WhatsApp +91 9204135136, email info@openinkhub.io or send the message form on this page. Tell us what you want to grow, and the team will point you to the right service and share a plan for your business.",
+  "quick": "To contact Openink Hub, call or WhatsApp +91 7366904004, email info@openinkhub.io or send the message form on this page. Tell us what you want to grow, and the team will point you to the right service and share a plan for your business.",
   "ctas": [
     {
       "label": "Send us a message",
@@ -49,10 +49,10 @@
         "icon": "phone",
         "label": "Call us",
         "title": "Talk to us directly",
-        "value": "+91 9204135136",
+        "value": "+91 7366904004",
         "text": "Fastest for quick questions or urgent onboarding requests.",
         "cta": "Call now",
-        "href": "tel:+919204135136"
+        "href": "tel:+917366904004"
       },
       {
         "icon": "calendar",
@@ -188,8 +188,8 @@
       ],
       [
         "Call",
-        "+91 9204135136",
-        "tel:+919204135136"
+        "+91 7366904004",
+        "tel:+917366904004"
       ],
       [
         "Office",
