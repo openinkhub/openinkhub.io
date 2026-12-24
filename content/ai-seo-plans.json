@@ -1,20 +1,20 @@
 {
-  "_note": "Openink Hub AI SEO plans. Each plan has its own page (slug = its target keyword), built by `node tools/plan-pages.mjs`. The includes / guide / process / faqs lists come from the plan's brochure (static/brochures/). The generator refuses to publish a plan whose brochure content is still empty.",
+  "_note": "Openink Hub AI SEO plans. Each plan has its own page (slug = its target keyword), built by `node tools/plan-pages.mjs`. The includes / guide / process / faqs lists come from the plan's brochure (static/brochures/). The generator refuses to publish a plan whose brochure content is still empty. `card` and `compare` feed the rate cards that build.mjs renders wherever a page has <div data-rate-cards=\"all\"></div>.",
   "terms": "* Terms and conditions apply. GST is applicable on all prices. Prices may vary and are subject to customised solutions. The final price depends on the number of pages required.",
   "brochure_endpoint": "/api/brochure",
   "plans": [
     {
       "key": "basic",
       "name": "Basic",
-      "price": "₹10,000",
+      "price": "₹9,999",
       "period": "per month",
       "slug": "affordable-seo-packages",
       "keyword": "affordable seo packages",
       "title": "Affordable SEO Packages: Basic AI SEO Plan",
       "h1": "Affordable SEO packages: the Basic AI SEO plan",
-      "description": "Affordable SEO packages from ₹10,000/month: 30 pages optimised, 30 blogs, 600 social posts, 150 profile links, AEO, GEO and local SEO. GST extra.",
+      "description": "Affordable SEO packages from ₹9,999/month: 30 pages optimised, 30 blogs, 90 premium site posts, 90 social posts, 150 profile links and local SEO. GST extra.",
       "brochure": "/brochures/openink-hub-basic-ai-seo-plan.pdf",
-      "intro": "Our affordable SEO packages start here, for businesses that want to rank on Google and be cited in AI answers. The Basic AI SEO plan starts at ₹10,000* per month and runs as an ongoing monthly project, with its targets set for months 10 to 12.",
+      "intro": "Our affordable SEO packages start here, for businesses that want to rank on Google and be cited in AI answers. The Basic AI SEO plan starts at ₹9,999* per month and runs as an ongoing monthly project, with its targets set for months 10 to 12.",
       "best_for": "",
       "includes": [
         {
@@ -66,12 +66,16 @@
               "text": "On-page optimisation of 30 target pages: meta tags, headers, URLs, internal links and content."
             },
             {
-              "title": "30 premium platform publications",
-              "text": "Daily AI-written, SEO-optimised posts, each targeting one of your webpages, on Google Sites, Blogger, WordPress, Medium, Substack, Notion, Weebly, Strikingly, Hashnode, Evernote, Beehiiv, LiveJournal, Pearltrees, WriteUpCafe, Misar, JustPaste.it, Nexorapress, Prime Narrative, Startupstack, Beyondmetrics, Nextreach, Growthscript, SignalLoom and Openinkhub."
+              "title": "900 AI articles published",
+              "text": "AI-written articles published across Tier 1, Tier 2, Tier 3 and Tier 4 sites."
             },
             {
-              "title": "20 social platform publications",
-              "text": "Daily posts across 20 social platforms, 600 social posts a month: Instagram, Facebook, LinkedIn, YouTube, TikTok, X, Threads, Pinterest, Google Business, Bluesky, Mastodon, Tumblr, Telegram, Discord, WordPress, Dev.to, Reddit, Quora, Snapchat and WeChat."
+              "title": "90 premium platform publications a month",
+              "text": "6 AI-written, SEO-optimised posts a month on each of 15 premium platforms, each targeting one of your webpages: Google Sites, Blogger, WordPress.com, Medium, Substack, Notion, Strikingly, Pearltrees, Hashnode, Beehiiv, LiveJournal, WriteUpCafe, JustPaste.it, Weebly and Misar.blog."
+            },
+            {
+              "title": "90 social posts a month",
+              "text": "Social posts every month, including long-form publishing on LinkedIn Articles, Quora and Reddit."
             },
             {
               "title": "150 verified business profile links",
@@ -172,7 +176,7 @@
         },
         {
           "title": "Publish",
-          "text": "30 blogs, premium platform posts and 600 social posts a month, plus AEO, GEO, AIO and CXO work."
+          "text": "30 blogs, 90 premium platform posts and 90 social posts a month, plus AEO, GEO, AIO and CXO work."
         },
         {
           "title": "Build authority",
@@ -180,13 +184,13 @@
         },
         {
           "title": "Reach the targets",
-          "text": "Ongoing monthly work toward DA 70+, DR 70+ and a 40%+ AI Overview share by months 10 to 12."
+          "text": "Ongoing monthly work toward DA 40+, DR 40+ and a 40%+ AI Overview share by months 10 to 12."
         }
       ],
       "faqs": [
         [
           "How much does the Basic AI SEO plan cost?",
-          "It starts at ₹10,000 per month. GST is applicable, terms and conditions apply, and the final price depends on the number of pages and any customised work."
+          "It starts at ₹9,999 per month. GST is applicable, terms and conditions apply, and the final price depends on the number of pages and any customised work."
         ],
         [
           "When will the targets be reached?",
@@ -212,13 +216,13 @@
       "targets": [
         {
           "label": "Domain Authority",
-          "value": "70+",
-          "text": "Target a score of 70+ to strengthen overall ranking potential site-wide."
+          "value": "40+",
+          "text": "Target a score of 40+ to strengthen overall ranking potential site-wide."
         },
         {
           "label": "Domain Rating",
-          "value": "70+",
-          "text": "Build backlinks toward a Domain Rating of 70+ to boost competitive standing."
+          "value": "40+",
+          "text": "Build backlinks toward a Domain Rating of 40+ to boost competitive standing."
         },
         {
           "label": "AI Overview",
@@ -265,20 +269,35 @@
           "text": "Marketing across Facebook, Instagram, X, LinkedIn and YouTube."
         }
       ],
-      "fit": "Choose these affordable SEO packages if you are starting out. You get the technical and on-page groundwork, 30 mapped pages, fresh content every month, local SEO and AI search work at our lowest monthly price. If you also need monthly link building, the Standard plan adds it."
+      "fit": "Choose these affordable SEO packages if you are starting out. You get the technical and on-page groundwork, 30 mapped pages, fresh content every month, local SEO and AI search work at our lowest monthly price. If you also need your Google Business Profile managed and your AI search visibility tracked, the Standard plan adds both.",
+      "card": {
+        "tag": "Start here",
+        "intro": "What you get:",
+        "points": [
+          "30 pages keyword-mapped and optimised",
+          "30 website blogs and 30 FAQ sections",
+          "900 AI articles across Tier 1 to 4 sites",
+          "90 posts a month on 15 premium sites",
+          "90 social posts a month",
+          "150 verified business profile links",
+          "Local SEO and Google Business Profile optimisation",
+          "AEO, GEO, AIO and CXO",
+          "Targets: DA 40+, DR 40+"
+        ]
+      }
     },
     {
       "key": "standard",
       "name": "Standard",
-      "price": "₹15,000",
+      "price": "₹14,999",
       "period": "per month",
       "slug": "seo-pricing-packages",
       "keyword": "seo pricing packages",
       "title": "SEO Pricing Packages: Standard AI SEO Plan",
       "h1": "SEO pricing packages: the Standard AI SEO plan",
-      "description": "SEO pricing packages from ₹15,000/month: everything in Basic plus 300 backlinks a month and full Google Business Profile management. GST extra.",
+      "description": "SEO pricing packages from ₹14,999/month: everything in Basic plus Google Business Profile management, 120 social posts and AI search tracking. GST extra.",
       "brochure": "/brochures/openink-hub-standard-ai-seo-plan.pdf",
-      "intro": "SEO pricing packages built around one clear monthly price. The Standard AI SEO plan starts at ₹15,000* per month: everything in Basic, plus 300 backlink submissions every month and full Google Business Profile management. It runs as an ongoing monthly project, with its targets set for months 10 to 12.",
+      "intro": "SEO pricing packages built around one clear monthly price. The Standard AI SEO plan starts at ₹14,999* per month: everything in Basic, plus full Google Business Profile management with a post every day, 120 social posts a month and tracking of 30 searches across 10 AI platforms. It runs as an ongoing monthly project, with its targets set for months 10 to 12.",
       "best_for": "",
       "includes": [
         {
@@ -330,20 +349,20 @@
               "text": "On-page optimisation of 30 target pages: meta tags, headers, URLs, internal links and content."
             },
             {
-              "title": "30 premium platform publications",
-              "text": "Daily AI-written, SEO-optimised posts, each targeting one of your webpages, on Google Sites, Blogger, WordPress, Medium, Substack, Notion, Weebly, Strikingly, Hashnode, Evernote, Beehiiv, LiveJournal, Pearltrees, WriteUpCafe, Misar, JustPaste.it, Nexorapress, Prime Narrative, Startupstack, Beyondmetrics, Nextreach, Growthscript, SignalLoom and Openinkhub."
+              "title": "900 AI articles published",
+              "text": "AI-written articles published across Tier 1, Tier 2, Tier 3 and Tier 4 sites."
             },
             {
-              "title": "20 social platform publications",
-              "text": "Daily posts across 20 social platforms, 600 social posts a month: Instagram, Facebook, LinkedIn, YouTube, TikTok, X, Threads, Pinterest, Google Business, Bluesky, Mastodon, Tumblr, Telegram, Discord, WordPress, Dev.to, Reddit, Quora, Snapchat and WeChat."
+              "title": "90 premium platform publications a month",
+              "text": "6 AI-written, SEO-optimised posts a month on each of 15 premium platforms, each targeting one of your webpages: Google Sites, Blogger, WordPress.com, Medium, Substack, Notion, Strikingly, Pearltrees, Hashnode, Beehiiv, LiveJournal, WriteUpCafe, JustPaste.it, Weebly and Misar.blog."
+            },
+            {
+              "title": "120 social posts a month",
+              "text": "90 social posts plus 30 Google Business Profile posts (1 a day), including long-form publishing on LinkedIn Articles, Quora and Reddit."
             },
             {
               "title": "150 verified business profile links",
               "text": "Verified business profile listings on 150 high-authority directories and profile platforms, for consistent citations and trust signals."
-            },
-            {
-              "title": "300 backlink submissions a month",
-              "text": "Business and brand backlinks submitted across 300 relevant platforms every month, for authority and referral visibility."
             }
           ]
         },
@@ -365,6 +384,10 @@
             {
               "title": "Conversational Experience Optimisation (CXO)",
               "text": "Content and brand touchpoints structured for chat-based interactions across AI assistants."
+            },
+            {
+              "title": "30 AI search intents monitored",
+              "text": "30 priority searches tracked across 10 AI platforms (ChatGPT, Gemini, Google AI, Claude, Perplexity, Grok, Copilot, Meta AI, DeepSeek and Mistral) for brand mentions, citations and visibility."
             }
           ]
         },
@@ -377,7 +400,7 @@
             },
             {
               "title": "Google Business Profile optimisation and management",
-              "text": "Full optimisation and ongoing management of your Google Business Profile: categories, localised descriptions, review strategy, localised posts and complete profile management."
+              "text": "Full optimisation and ongoing management: categories, localised descriptions, review strategy, 30 localised posts a month (1 a day) and complete profile management."
             }
           ]
         },
@@ -432,15 +455,19 @@
         },
         {
           "title": "Optimise and publish",
-          "text": "The 30 pages, FAQ sections and social profiles are optimised; blogs, premium platform posts and 600 social posts go out every month."
+          "text": "The 30 pages, FAQ sections and social profiles are optimised; blogs, 90 premium platform posts and 120 social posts go out."
         },
         {
-          "title": "Build links every month",
-          "text": "300 backlink submissions a month, on top of 150 verified business profile links."
+          "title": "Build citations",
+          "text": "150 verified business profile links keep your business details consistent and build trust."
         },
         {
           "title": "Manage your Google Business Profile",
-          "text": "Ongoing profile management: categories, descriptions, review strategy and regular local posts."
+          "text": "Ongoing profile management: categories, descriptions, review strategy and one local post a day."
+        },
+        {
+          "title": "Track AI answers",
+          "text": "We check 30 priority searches across 10 AI platforms for mentions and citations of your brand."
         },
         {
           "title": "Work toward the targets",
@@ -450,11 +477,11 @@
       "faqs": [
         [
           "How much does the Standard AI SEO plan cost?",
-          "It starts at ₹15,000 per month. GST is applicable, terms and conditions apply, and the final price depends on the number of pages and any customised work."
+          "It starts at ₹14,999 per month. GST is applicable, terms and conditions apply, and the final price depends on the number of pages and any customised work."
         ],
         [
           "What does the Standard plan add?",
-          "Standard adds 300 backlink submissions a month and full Google Business Profile management to everything in Basic."
+          "Standard adds full Google Business Profile management with 30 posts a month, 120 social posts a month in place of 90, tracking of 30 searches across 10 AI platforms, and higher targets of DA 70+ and DR 70+."
         ],
         [
           "When will the targets be reached?",
@@ -529,20 +556,30 @@
           "text": "Marketing across Facebook, Instagram, X, LinkedIn and YouTube."
         }
       ],
-      "fit": "These SEO pricing packages suit businesses that have the basics in place and now need authority. Standard keeps everything in Basic and adds 300 backlink submissions a month and full Google Business Profile management. If you also want your social media run for you, choose Premium."
+      "fit": "These SEO pricing packages suit businesses that have the basics in place and now need authority. Standard raises the Domain Authority and Domain Rating targets from 40+ to 70+, manages your Google Business Profile in full and tracks how AI platforms mention you. If you also want to publish across 35 social platforms, choose Premium.",
+      "card": {
+        "tag": "More authority",
+        "intro": "Everything in Basic, plus:",
+        "points": [
+          "Full Google Business Profile management",
+          "120 social posts a month, including 1 Google Business post a day",
+          "30 AI search prompts tracked on 10 AI platforms",
+          "Higher targets: DA 70+, DR 70+"
+        ]
+      }
     },
     {
       "key": "premium",
       "name": "Premium",
-      "price": "₹20,000",
+      "price": "₹19,999",
       "period": "per month",
       "slug": "monthly-seo-packages",
       "keyword": "monthly seo packages",
       "title": "Monthly SEO Packages: Premium AI SEO Plan",
       "h1": "Monthly SEO packages: the Premium AI SEO plan",
-      "description": "Monthly SEO packages: Premium AI SEO from ₹20,000/month, everything in Standard plus full social media marketing on 5 platforms. GST extra.",
+      "description": "Monthly SEO packages: Premium AI SEO from ₹19,999/month, everything in Standard plus 350 posts a month across 35 social platforms. GST extra.",
       "brochure": "/brochures/openink-hub-premium-ai-seo-plan.pdf",
-      "intro": "Premium is the most complete of our monthly SEO packages. The Premium AI SEO plan starts at ₹20,000* per month: everything in Standard, plus full social media marketing on Facebook, Instagram, X, LinkedIn and YouTube, with content creation, scheduling and engagement management. It runs as an ongoing monthly project, with its targets set for months 10 to 12.",
+      "intro": "Premium is the most complete of our monthly SEO packages. The Premium AI SEO plan starts at ₹19,999* per month: everything in Standard, plus 350 posts a month across 35 social platforms, 10 on each. It runs as an ongoing monthly project, with its targets set for months 10 to 12.",
       "best_for": "",
       "includes": [
         {
@@ -594,20 +631,24 @@
               "text": "On-page optimisation of 30 target pages: meta tags, headers, URLs, internal links and content."
             },
             {
-              "title": "30 premium platform publications",
-              "text": "Daily AI-written, SEO-optimised posts, each targeting one of your webpages, on Google Sites, Blogger, WordPress, Medium, Substack, Notion, Weebly, Strikingly, Hashnode, Evernote, Beehiiv, LiveJournal, Pearltrees, WriteUpCafe, Misar, JustPaste.it, Nexorapress, Prime Narrative, Startupstack, Beyondmetrics, Nextreach, Growthscript, SignalLoom and Openinkhub."
+              "title": "900 AI articles published",
+              "text": "AI-written articles published across Tier 1, Tier 2, Tier 3 and Tier 4 sites."
             },
             {
-              "title": "20 social platform publications",
-              "text": "Daily posts across 20 social platforms, 600 social posts a month: Instagram, Facebook, LinkedIn, YouTube, TikTok, X, Threads, Pinterest, Google Business, Bluesky, Mastodon, Tumblr, Telegram, Discord, WordPress, Dev.to, Reddit, Quora, Snapchat and WeChat."
+              "title": "90 premium platform publications a month",
+              "text": "6 AI-written, SEO-optimised posts a month on each of 15 premium platforms, each targeting one of your webpages: Google Sites, Blogger, WordPress.com, Medium, Substack, Notion, Strikingly, Pearltrees, Hashnode, Beehiiv, LiveJournal, WriteUpCafe, JustPaste.it, Weebly and Misar.blog."
+            },
+            {
+              "title": "120 social posts a month",
+              "text": "90 social posts plus 30 Google Business Profile posts (1 a day), including long-form publishing on LinkedIn Articles, Quora and Reddit."
+            },
+            {
+              "title": "350 posts a month across 35 social platforms",
+              "text": "10 posts a month on each platform, on top of the 120 social posts: Instagram, Facebook, YouTube, TikTok, X, Threads, Pinterest, Bluesky, Mastodon, Tumblr, Telegram, Discord, Dev.to and 22 more."
             },
             {
               "title": "150 verified business profile links",
               "text": "Verified business profile listings on 150 high-authority directories and profile platforms, for consistent citations and trust signals."
-            },
-            {
-              "title": "300 backlink submissions a month",
-              "text": "Business and brand backlinks submitted across 300 relevant platforms every month, for authority and referral visibility."
             }
           ]
         },
@@ -629,6 +670,10 @@
             {
               "title": "Conversational Experience Optimisation (CXO)",
               "text": "Content and brand touchpoints structured for chat-based interactions across AI assistants."
+            },
+            {
+              "title": "30 AI search intents monitored",
+              "text": "30 priority searches tracked across 10 AI platforms (ChatGPT, Gemini, Google AI, Claude, Perplexity, Grok, Copilot, Meta AI, DeepSeek and Mistral) for brand mentions, citations and visibility."
             }
           ]
         },
@@ -641,20 +686,20 @@
             },
             {
               "title": "Google Business Profile optimisation and management",
-              "text": "Full optimisation and ongoing management of your Google Business Profile: categories, localised descriptions, review strategy, localised posts and complete profile management."
+              "text": "Full optimisation and ongoing management: categories, localised descriptions, review strategy, 30 localised posts a month (1 a day) and complete profile management."
             }
           ]
         },
         {
-          "group": "Social media marketing",
+          "group": "Social media optimisation",
           "items": [
             {
               "title": "Platforms covered",
               "text": "Facebook, Instagram, YouTube, LinkedIn and Twitter (X)."
             },
             {
-              "title": "Social media marketing",
-              "text": "Full social media marketing on Facebook, Instagram, X, LinkedIn and YouTube, including content creation, scheduling and engagement management."
+              "title": "Scope",
+              "text": "Primary profile optimisation only: banner, logo, heading, description and NAP (name, address, phone) consistency."
             },
             {
               "title": "Brand analysis",
@@ -692,15 +737,15 @@
         },
         {
           "title": "Plan social content",
-          "text": "A monthly content calendar for Facebook, Instagram, X, LinkedIn and YouTube, alongside the 600 posts a month across 20 platforms."
+          "text": "A plan for 10 posts a month on each of 35 social platforms, alongside the 120 regular social posts."
         },
         {
-          "title": "Run social media marketing",
-          "text": "We create, schedule and publish the posts, and handle comments and engagement on the 5 marketing platforms."
+          "title": "Publish across 35 platforms",
+          "text": "350 posts a month go out on Instagram, Facebook, YouTube, TikTok, X, Threads, Pinterest and 28 more platforms."
         },
         {
           "title": "Grow authority",
-          "text": "300 backlink submissions a month, 150 verified business profile links and full Google Business Profile management."
+          "text": "150 verified business profile links and full Google Business Profile management, with a local post every day."
         },
         {
           "title": "Keep content moving",
@@ -708,17 +753,17 @@
         },
         {
           "title": "Track the targets",
-          "text": "DA 70+, DR 70+ and a 40%+ AI Overview share are the goals for months 10 to 12 of the ongoing project."
+          "text": "30 searches are tracked across 10 AI platforms. DA 70+, DR 70+ and a 40%+ AI Overview share are the goals for months 10 to 12."
         }
       ],
       "faqs": [
         [
           "How much does the Premium AI SEO plan cost?",
-          "It starts at ₹20,000 per month. GST is applicable, terms and conditions apply, and the final price depends on the number of pages and any customised work."
+          "It starts at ₹19,999 per month. GST is applicable, terms and conditions apply, and the final price depends on the number of pages and any customised work."
         ],
         [
           "What does the Premium plan add?",
-          "Premium adds full social media marketing on 5 platforms to everything in Standard."
+          "Premium adds 350 posts a month across 35 social platforms, 10 on each, to everything in Standard."
         ],
         [
           "When will the targets be reached?",
@@ -734,7 +779,7 @@
         ],
         [
           "What costs extra?",
-          "ORM, digital PR, premium backlinks, multi-language blogs, international SEO and website development are charged separately."
+          "ORM, digital PR, premium backlinks, multi-language blogs, international SEO, website development and social media marketing are charged separately."
         ],
         [
           "Is our data kept confidential?",
@@ -787,9 +832,102 @@
         {
           "title": "WordPress and Next.js development",
           "text": "Complete websites: WordPress with a custom theme, SEO plugin and caching, or Next.js with server-side rendering and static generation. Both include SEO-ready product, service and location pages."
+        },
+        {
+          "title": "Social media marketing",
+          "text": "Marketing across Facebook, Instagram, X, LinkedIn and YouTube."
         }
       ],
-      "fit": "Our monthly SEO packages at Premium level suit businesses that want one team for search and social. You get everything in Standard, plus content creation, scheduling and engagement on five social platforms. If you only need SEO and AI search work, Basic or Standard costs less."
+      "fit": "Our monthly SEO packages at Premium level suit businesses that want the widest reach. You get everything in Standard, plus 350 posts a month across 35 social platforms. If you do not need that much social publishing, Basic or Standard costs less.",
+      "card": {
+        "tag": "Widest reach",
+        "intro": "Everything in Standard, plus:",
+        "points": [
+          "350 more social posts a month",
+          "10 posts on each of 35 social platforms",
+          "Targets: DA 70+, DR 70+"
+        ]
+      }
     }
+  ],
+  "compare": [
+    [
+      "Domain Authority target",
+      "40+",
+      "70+",
+      "70+"
+    ],
+    [
+      "Domain Rating target",
+      "40+",
+      "70+",
+      "70+"
+    ],
+    [
+      "AI Overview target",
+      "40%+",
+      "40%+",
+      "40%+"
+    ],
+    [
+      "Pages mapped and optimised",
+      "30",
+      "30",
+      "30"
+    ],
+    [
+      "Website blogs",
+      "30",
+      "30",
+      "30"
+    ],
+    [
+      "FAQ sections",
+      "30",
+      "30",
+      "30"
+    ],
+    [
+      "Custom AI prompts",
+      "30",
+      "30",
+      "30"
+    ],
+    [
+      "AI articles (Tier 1 to 4 sites)",
+      "900",
+      "900",
+      "900"
+    ],
+    [
+      "Premium site posts a month",
+      "90",
+      "90",
+      "90"
+    ],
+    [
+      "Social posts a month",
+      "90",
+      "120",
+      "120 + 350"
+    ],
+    [
+      "Verified business profile links",
+      "150",
+      "150",
+      "150"
+    ],
+    [
+      "AI search prompts tracked",
+      "No",
+      "30",
+      "30"
+    ],
+    [
+      "Google Business Profile",
+      "Optimisation",
+      "Optimisation and management",
+      "Optimisation and management"
+    ]
   ]
 }

@@ -113,9 +113,20 @@ ${pick}
 </form>${js}`;
 }
 // markers in page content: <span data-plan="basic">Basic</span> -> link to the plan page; <div data-brochure-form="all|basic|…"></div> -> form
+// <div data-rate-cards="all|basic|…"></div> -> the plan rate cards, a comparison table and the terms, all from ai-seo-plans.json
+// (a plan key marks that plan as the page being read and leaves out the table)
+function rateCards(key) {
+  const own = key !== "all", signup = CFG.ai_seo.signup_url;
+  const cards = AIP.plans.map((p) => `<div class="rate-card${p.key === key ? " is-current" : ""}"><span class="card-tag">${E(p.key === key ? "This plan" : p.card.tag)}</span><h3>${E(p.name)} AI SEO</h3>
+<p class="price"><strong>${E(p.price)}*</strong> <span>${E(p.period)}</span></p><p>${E(p.card.intro)}</p><ul>${p.card.points.map((x) => `<li>${E(x)}</li>`).join("")}</ul>
+<div class="rate-ctas"><a class="btn btn-primary btn-sm" href="${E(signup)}" target="_blank" rel="noopener">Get started with ${E(p.name)}</a>${p.key === key ? `<a class="btn btn-ghost btn-sm" href="#brochure">Get the ${E(p.name)} brochure</a>` : planLive(p) ? `<a class="btn btn-ghost btn-sm" href="/${p.slug}/">${E(p.name)} plan details</a>` : ""}</div></div>`).join("\n");
+  const table = own ? "" : `<div class="table-wrap"><table><thead><tr><th>What you get</th>${AIP.plans.map((p) => `<th>${E(p.name)}</th>`).join("")}</tr></thead><tbody>${AIP.compare.map(([l, ...v]) => `<tr><td>${E(l)}</td>${v.map((x) => `<td>${E(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  return `<div class="rate-cards">${cards}</div>${table}<p><em>${E(AIP.terms)}</em></p>`;
+}
 function planMarkers(html) {
   return html.replace(/<span data-plan="([a-z]+)">([\s\S]*?)<\/span>/g, (m, k, t) => { const p = AIP.plans.find((x) => x.key === k); return p ? planLink(p, t) : t; })
-    .replace(/<div data-brochure-form="([a-z]+)"><\/div>/g, (m, k) => brochureForm(k === "all" ? null : k, k === "all" ? "brochure" : `brochure-${k}`));
+    .replace(/<div data-rate-cards="([a-z]+)"><\/div>/g, (m, k) => rateCards(k))
+    .replace(/<div data-brochure-form="([a-z]+)"><\/div>/g, (m, k) => k === "all" ? `<div id="brochure">${brochureForm(null)}</div>` : brochureForm(k, `brochure-${k}`));
 }
 // AI SEO platform (site-config ai_seo). On SEO / AEO / AIO / GEO / audit / on-page SEO pages the sign-up is the CTA:
 // first hero button, first button in the post box and the closing band, and the target of in-content links to the platform.

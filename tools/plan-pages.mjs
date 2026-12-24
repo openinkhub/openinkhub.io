@@ -71,8 +71,7 @@ ${(p.extras || []).length ? `<h2>Extra services (charged separately)</h2>\n<p>Th
 <h2>What to do before you start</h2>
 <ol>${li(p.guide)}</ol>
 <h2>Compare AI SEO plans</h2>
-<table><thead><tr><th>Plan</th><th>Starting price</th></tr></thead><tbody>${D.plans.map((o) => `<tr><td>${o.key === p.key ? `${E(o.name)} (this plan)` : lk(o, `${E(o.name)} AI SEO plan`)}</td><td>From ${E(o.price)}* ${E(o.period)}</td></tr>`).join("")}</tbody></table>
-<p><em>${E(D.terms)}</em></p>`;
+<div data-rate-cards="${p.key}"></div>`;
   const faqs = (p.faqs || []).map(([q, a]) => ({ q, a: `<p>${E(a)}</p>` }));
   const title = `${p.title} | openink Hub`.length <= 60 ? `${p.title} | openink Hub` : p.title;
   const rec = {
