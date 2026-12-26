@@ -704,3 +704,8 @@ main :is(p, li, td, dd, small, blockquote) a:not([class]):hover{text-decoration-
 .home-kit ol.steps{gap:8px;margin:0}.home-kit ol.steps li{padding-block:10px;font-size:15.5px}
 @media (max-width:900px){.home-faq .faq-list,.home-kit{grid-template-columns:1fr}}
 .sol-link:last-child:nth-child(odd),.home-kit .stat-grid li:last-child:nth-child(odd){grid-column:1/-1}
+/* guide lists shown as titles only (<!--hub:name:links-->) */
+ul.guide-links,.c-card ul.guide-links,.prose ul.guide-links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.guide-links li{margin:0}
+.guide-links a{display:block;height:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:600 14.5px var(--f-head);color:var(--ink-2);text-decoration:none}
+.guide-links a:hover{border-color:var(--blue);color:var(--blue)}

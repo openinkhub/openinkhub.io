@@ -867,7 +867,7 @@ function serviceTpl(rec) {
       continue;
     }
     const r = renderBlocks(s.blocks, { icon });
-    const narrow = !/svc-grid|about-stats|about-metrics|guide-grid|svc-cards/.test(r.parts) && !(r.parts + r.introCard).includes("<table");
+    const narrow = !/svc-grid|about-stats|about-metrics|guide-grid|svc-cards/.test(r.parts) && !(isWaPage(rec) ? /<table|guide-grid|guide-links/ : /<table/).test(r.parts + r.introCard);
     out += `<section class="${cls}"><div class="wrap${narrow ? " narrow" : ""}">${head(r.lead)}${r.introCard}${r.parts}</div></section>`;
   }
   addWork(); // no FAQ / in-short section: add it at the end
@@ -1099,11 +1099,12 @@ function listingTpl(rec, posts, label) {
 /** Replace <!--hub:NAME--> with a card grid of the guides in content/articles/NAME.json.
  *  Published guides are linked; drafts show "Coming soon" (no link, so search engines never find thin pages). */
 function hubGrids(html) {
-  return html.replace(/<!--hub:([a-z0-9-]+)-->/g, (m, name) => {
+  return html.replace(/<!--hub:([a-z0-9-]+)(:links)?-->/g, (m, name, links) => { // ":links" = titles only
     const f = path.join(C, "articles", `${name}.json`);
     if (!fs.existsSync(f)) return "";
     const items = load(f).items;
     const byPath = new Map(RECS.map((r) => [r.path, r]));
+    if (links) return `<ul class="guide-links">${items.filter((a) => byPath.get(`/${a.slug}/`) && !byPath.get(`/${a.slug}/`).draft).map((a) => `<li><a href="/${E(a.slug)}/">${E(a.card_title)}</a></li>`).join("")}</ul>`;
     return `<div class="guide-grid">${items.map((a) => {
       const rec = byPath.get(`/${a.slug}/`);
       const live = rec && !rec.draft;

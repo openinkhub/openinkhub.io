@@ -115,7 +115,7 @@
         "Check how opt-ins are collected and stored, and how customers opt out.",
         "Ask how template messages are approved and how replies inside the 24-hour window are handled.",
         "Test the chatbot with your real customer questions, including hand-off to a live agent.",
-        "Compare total cost: platform fee, Meta conversation charges and setup work.",
+        "Compare total cost: platform fee, Meta message charges and setup work.",
         "Make sure chats sync to your CRM so sales can follow up."
       ],
       "compare": {
