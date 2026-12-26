@@ -698,11 +698,11 @@ main :is(p, li, td, dd, small, blockquote) a:not([class]):hover{text-decoration-
 .prose .web-rates .svc-card .spec+.btn{margin-top:auto}
 
 /* ---- home page: FAQ and guide cards use the full page width ---- */
-.home-faq{padding-block:64px}.home-faq .faq-list{grid-template-columns:repeat(3,1fr)}.home-faq .faq-card:first-child{grid-column:1/-1}
+.home-faq{padding-block:64px}.home-faq .faq-list,.is-about .faq-list{grid-template-columns:repeat(6,minmax(0,1fr))}.faq-list>.faq-card{grid-column:span 2;min-width:0;overflow-wrap:anywhere}.faq-list>.faq-card:first-child:nth-last-child(3n+1){grid-column:1/-1}.faq-list>.faq-card:first-child:nth-last-child(3n+2),.faq-list>.faq-card:first-child:nth-last-child(3n+2)+.faq-card{grid-column:span 3}
 .home-kit{max-width:var(--wrap);display:grid;grid-template-columns:1fr 1fr;gap:22px;padding-top:64px}
 .home-kit .c-card{margin:0;padding:24px 26px;min-width:0}.home-kit .c-card h2{font-size:1.4rem;margin:0 0 14px}
 .home-kit ol.steps{gap:8px;margin:0}.home-kit ol.steps li{padding-block:10px;font-size:15.5px}
-@media (max-width:900px){.home-faq .faq-list,.home-kit{grid-template-columns:1fr}}
+@media (max-width:900px){.home-faq .faq-list,.is-about .faq-list,.home-kit{grid-template-columns:minmax(0,1fr)}.faq-list>.faq-card:nth-child(n):nth-last-child(n){grid-column:1/-1}}
 .sol-link:last-child:nth-child(odd),.home-kit .stat-grid li:last-child:nth-child(odd){grid-column:1/-1}
 /* guide lists shown as titles only (<!--hub:name:links-->) */
 ul.guide-links,.c-card ul.guide-links,.prose ul.guide-links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
@@ -715,5 +715,9 @@ ul.guide-links,.c-card ul.guide-links,.prose ul.guide-links{list-style:none;marg
 .about-metrics.one-card li:first-child{border-left:0}
 @media (max-width:1000px){.about-metrics.one-card{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}.about-metrics.one-card li:nth-child(3n+1){border-left:0}}
 @media (max-width:600px){.about-metrics.one-card{grid-template-columns:repeat(2,minmax(0,1fr))}.about-metrics.one-card li:nth-child(n){border-left:0}.about-metrics.one-card li:nth-child(even){border-left:1px solid var(--line)}}
-.is-service .home-kit>.c-card:last-child:nth-child(odd){grid-column:1/-1}
-.is-service .home-kit>.c-card:last-child:nth-child(odd) .stat-grid li:last-child:nth-child(3){grid-column:auto}
+.home-kit>.c-card:last-child:nth-child(odd){grid-column:1/-1}
+.home-kit>.c-card:last-child:nth-child(odd) .stat-grid li:last-child:nth-child(3){grid-column:auto}
+.home-kit .kit-compare .table-wrap{overflow-x:auto}
+.post .home-faq .sec-title,.is-page .home-faq .sec-title{font-size:clamp(1.6rem,3vw,2.2rem)}
+.faq-after{margin-top:22px}.faq-after p{margin:0 0 .6em}
+.post>.wrap:last-child{padding-block:32px}

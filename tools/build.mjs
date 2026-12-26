@@ -208,7 +208,7 @@ function cityCompare(rec) {
     : own
     ? `Published SEO, AEO and GEO plan prices from ${m.agencies.length} agencies serving ${E(m.city)}, copied from each agency's own website.`
     : `${E(city)} businesses often compare local freelancers with agencies in ${E(m.city)}, the nearest metro market. These are published SEO, AEO and GEO plan prices from ${m.agencies.length} ${E(m.city)} agencies, copied from each agency's own website.`;
-  return `<section class="section cmp" id="agency-plans"><div class="wrap narrow prose">
+  return `<section class="section cmp" id="agency-plans"><div class="wrap prose">
 <span class="eyebrow">${E(CMP.eyebrow)}</span>
 <h2>SEO, AEO and GEO agency plans ${own ? `in ${E(city)}` : `for ${E(city)} businesses`}: price comparison</h2>
 <p>${lead} Each agency name links to the page the price was taken from.</p>
@@ -599,13 +599,42 @@ const kitFor = (rec, body, legal) => {
   return kitHtml(rec, body, { ...KITS, year: blog ? TY.blogYear : TY.year || KITS.year });
 };
 
+// From the FAQ down, every page uses the full page width: question cards side by side, then the kit cards in two columns.
+const kitSection = (k) => (k ? `<section class="section kit"><div class="wrap prose home-kit">${localizeBody(k)}</div></section>` : "");
+/** Take the FAQ card out of an article or guide body (after shape()), so it can be shown at full width below the text. */
+function splitFaq(html) {
+  const mark = '<section class="c-card">', clean = (x) => x.replace(/<\/?(details|summary|div)\b[^>]*>/g, "").trim();
+  const chunks = html.split(mark);
+  let head = null, lead = "", after = ""; const items = [];
+  for (let i = 1; i < chunks.length; i++) {
+    const end = chunks[i].lastIndexOf("</section>");
+    const m = /^\s*<h2([^>]*)>([\s\S]*?)<\/h2>/.exec(chunks[i]);
+    // a second block is joined to the first only if it is plainly another FAQ
+    if (!m || end < 0 || !(head ? /asked questions/i : /question|\bfaqs?\b/i).test(stripTags(m[2]))) continue;
+    const segs = chunks[i].slice(m[0].length, end).trim().split(/(?=<h3[\s>])/);
+    const intro = /^<h3[\s>]/.test(segs[0]) ? "" : segs.shift();
+    const found = segs.map((x) => /^<h3[^>]*>([\s\S]*?)<\/h3>([\s\S]*)$/.exec(x)).filter(Boolean).map((x) => ({ q: stripTags(x[1]), a: clean(x[2]) }));
+    if (found.length < 2 || found.filter((f) => /\?$/.test(f.q)).length < found.length / 2) continue;
+    // a closing line after the last answer (every other answer is one paragraph) goes below the cards
+    const last = found[found.length - 1], ps = last.a.match(/<p\b[\s\S]*?<\/p>/g) || [];
+    if (ps.length > 1 && ps.join("") === last.a.replace(/>\s+</g, "><") && found.slice(0, -1).every((f) => (f.a.match(/<p\b/g) || []).length <= 1)) { last.a = ps[0]; after += ps.slice(1).join(""); }
+    if (stripTags(intro).trim()) lead += clean(intro);
+    head ??= m; items.push(...found);
+    const tail = chunks[i].slice(end + "</section>".length);
+    chunks.splice(i, 1); chunks[i - 1] += tail; i--;
+  }
+  if (!head) return [html, ""];
+  return [chunks.join(mark), `<section class="section section-alt home-faq"><div class="wrap"><!--seo:content--><div class="sec-head"><h2 class="sec-title"${head[1].replace(/\sclass="[^"]*"/, "")}>${head[2]}</h2>${lead ? `<div class="sec-lead">${localizeBody(lead)}</div>` : ""}</div>` +
+    `<div class="faq-list">${items.map((f) => `<div class="faq-card"><h3>${E(f.q)}</h3><div class="faq-a">${localizeBody(f.a)}</div></div>`).join("")}</div>${after ? `<div class="faq-after">${localizeBody(after)}</div>` : ""}<!--/seo:content--></div></section>`];
+}
+
 const LEGAL = new Set(["privacy-policy", "terms", "refund", "shipping", "disclaimer", "cookie"]);
 
 // "Articles on this topic" list on hub pages that content-plan posts point to (brief_hub)
 function hubArticles(rec) {
   const list = POSTS.filter((p) => p.brief_hub === rec.path).sort((x, y) => (x.brief_id || 0) - (y.brief_id || 0));
   if (!list.length) return "";
-  return `<section class="section"><div class="wrap narrow prose"><h2>Articles on this topic</h2><ul>${list.map((p) =>
+  return `<section class="section"><div class="wrap prose"><h2>Articles on this topic</h2><ul class="guide-links">${list.map((p) =>
     `<li><a href="${E(p.path)}">${E(p.title)}</a></li>`).join("")}</ul></div></section>
 `;
 }
@@ -699,7 +728,7 @@ function aboutTpl(rec) {
   if (SUM) out += sec("", `In short: ${rec.keyphrase_override ? rec.keyphrase_override.replace(/\baeo\b/gi, "AEO") : "about Openink Hub"}`, `<div class="c-card prose"><p>${RULES.autofix.simpleWords ? simplifyHtml(SUM, keep) : SUM}</p></div>`, "", false);
   // FAQ: open cards (FAQPage schema comes from the same questions via rec.faqs)
   const F = A.faq;
-  out += sec(F.eyebrow, F.h2, `<div class="faq-list">${F.items.map(([q, a]) => `<div class="faq-card"><h3>${T(q)}</h3><div class="faq-a"><p>${T(a)}</p></div></div>`).join("")}</div>`, "", false);
+  out += sec(F.eyebrow, F.h2, `<div class="faq-list">${F.items.map(([q, a]) => `<div class="faq-card"><h3>${T(q)}</h3><div class="faq-a"><p>${T(a)}</p></div></div>`).join("")}</div>`, "", true);
   const quickText = A.quick || (quick ? quick[1] : "");
   const k = kitFor(rec, out, false);
   const faqs = "";
@@ -718,7 +747,7 @@ function aboutTpl(rec) {
   </div>
 </section>
 <!--seo:content-->${out}<!--/seo:content-->
-${k ? `<section class="section kit"><div class="wrap narrow prose">${localizeBody(k)}</div></section>` : ""}
+${kitSection(k)}
 ${faqs}`, "is-page is-about");
 }
 
@@ -780,8 +809,8 @@ else web(gmail)});})();</script>`;
     `<dt>${T(k)}</dt><dd>${h ? `<a href="${E(h)}"${ext(h)}>${E(v)}</a>` : E(v)}</dd>`).join("")}</dl>
   <h3>${T(f.covered_title)}</h3><ul class="chips">${f.covered.map((s) => `<li class="chip">${E(s)}</li>`).join("")}</ul></aside>`;
   out += sec(f.eyebrow, f.h2, `<div class="contact-form-grid">${form}${side}</div>`, f.intro, true, "contact-form");
-  out += sec("FAQ", "Frequently asked questions", `<div class="faq-list">${(rec.faqs || []).map((q) => `<div class="faq-card"><h3>${T(stripTags(q.q))}</h3><div class="faq-a">${localizeBody(q.a)}</div></div>`).join("")}</div>`, "", false);
-  out += sec("In short", "In short: contact Openink Hub", `<div class="c-card prose"><p>${T(X.in_short)}</p></div>`, "", false);
+  out += sec("FAQ", "Frequently asked questions", `<div class="faq-list">${(rec.faqs || []).map((q) => `<div class="faq-card"><h3>${T(stripTags(q.q))}</h3><div class="faq-a">${localizeBody(q.a)}</div></div>`).join("")}</div>`, "", true);
+  out += sec("In short", "In short: contact Openink Hub", `<div class="c-card prose"><p>${T(X.in_short)}</p></div>`, "", true);
   out += sec("Explore", "Related services", `<div class="svc-grid svc-cards-auto">${X.related.map(([t, h]) =>
     `<a class="svc-card svc-link" href="${E(h)}"><h3>${E(t)}</h3><span class="link-arrow">Explore${icon("arrow")}</span></a>`).join("")}</div>`);
   const k = kitFor(rec, out, false);
@@ -803,7 +832,7 @@ else web(gmail)});})();</script>`;
   </div>
 </section>
 <!--seo:content-->${out}<!--/seo:content-->
-${k ? `<section class="section kit"><div class="wrap narrow prose">${localizeBody(k)}</div></section>` : ""}`, "is-page is-about is-contact");
+${kitSection(k)}`, "is-page is-about is-contact");
 }
 
 // ---------------------------------------------------------------- service pages (home-page style)
@@ -820,7 +849,6 @@ function tickerFor(rec) {
   return `<a class="ticker" href="${E(t.href)}" aria-label="${E(t.label)}: ${E(t.cta)}"><span class="ticker-tag">New</span><span class="ticker-track"><span class="ticker-move">${item}<span aria-hidden="true">${item}</span></span></span></a>`;
 }
 function serviceTpl(rec) {
-  const wide = rec.path === "/whatsapp-ai-chatbot/"; // FAQ and decision guide at full width, like the home page
   let [eyebrow, h1, body] = splitH1(rec.content_html || "", rec.h1 || rec.title, true);
   if (RULES.autofix.linkText) body = fixLinks(body, titleOf);
   if (RULES.autofix.plainFaq) body = openDetails(body);
@@ -858,7 +886,9 @@ function serviceTpl(rec) {
         cur = { q: stripTags(q[1]), a: seg.slice(q[0].length).replace(/<\/?(details|summary|div)\b[^>]*>/g, "").trim() };
         items.push(cur);
       }
-      out += `<section class="${cls}${wide ? " home-faq" : ""}"><div class="wrap${wide ? "" : " narrow"}">${head()}<div class="faq-list">${items.map((f) => `<div class="faq-card"><h3>${E(f.q)}</h3><div class="faq-a">${f.a}</div></div>`).join("")}</div></div></section>`;
+      // a question with no answer whose text sits under the next, non-question heading: join the two
+      for (let x = 0; x < items.length - 1; x++) if (!stripTags(items[x].a).trim() && !/\?$/.test(items[x + 1].q)) { items[x].a = items[x + 1].a; items.splice(x + 1, 1); }
+      out += `<section class="${cls} home-faq"><div class="wrap">${head()}<div class="faq-list">${items.map((f) => `<div class="faq-card"><h3>${E(f.q)}</h3><div class="faq-a">${f.a}</div></div>`).join("")}</div></div></section>`;
       continue;
     }
     if (/^related services$/i.test(s.title)) {
@@ -891,8 +921,8 @@ function serviceTpl(rec) {
   </div>
 </section>
 <!--seo:content-->${out}<!--/seo:content-->
-${k ? `<section class="section kit"><div class="wrap ${wide ? "prose home-kit" : "narrow prose"}">${localizeBody(k)}</div></section>` : ""}
-${serviceArticles(rec, wide ? 3 : 2)}${faqs}`, "is-page is-service");
+${kitSection(k)}
+${serviceArticles(rec, rec.path === "/whatsapp-ai-chatbot/" ? 3 : 2)}${faqs}`, "is-page is-service");
 }
 
 function pageTpl(rec) {
@@ -910,6 +940,7 @@ function pageTpl(rec) {
     body = body.slice(m[0].length);
   }
   const faqs = contentHasFaq(body, rec.faqs) ? "" : (rec.plan ? (f) => f && `<!--seo:content-->${f}<!--/seo:content-->` : (f) => f)(faqBlock(rec.faqs)); // plan pages: the FAQ is their own copy, so the audit reads it
+  const [main, ownFaq] = legal ? [shape(body, legal), ""] : splitFaq(shape(body, legal));
   const contact = rec.path === "/contact-us/" ? contactCards() : "";
   const img = rec.featured_image;
   const heroImg = img && !legal ? `<div class="page-hero-img"><img src="${E(rel(img.src))}" alt="${E(img.alt || h1Txt)}" ` +
@@ -925,8 +956,8 @@ function pageTpl(rec) {
   </div>
 </section>
 ${contact}
-<section class="section"><div class="wrap narrow prose"><!--seo:content-->${hubGrids(localizeBody(shape(body, legal)))}<!--/seo:content--></div></section>${rec.plan_shared_html ? `<section class="section plan-shared"><div class="wrap narrow prose">${rec.plan_shared_html}</div></section>` : ""}
-${(() => { const k = kitFor(rec, body, legal); return k ? `<section class="section kit"><div class="wrap narrow prose">${localizeBody(k)}</div></section>` : ""; })()}
+<section class="section"><div class="wrap narrow prose"><!--seo:content-->${hubGrids(localizeBody(main))}<!--/seo:content--></div></section>${rec.plan_shared_html ? `<section class="section plan-shared"><div class="wrap narrow prose">${rec.plan_shared_html}</div></section>` : ""}
+${ownFaq}${kitSection(kitFor(rec, body, legal))}
 ${rec.plan ? `<section class="section section-alt" id="brochure"><div class="wrap narrow">${brochureForm(rec.plan)}</div></section>` : ""}${cityCompare(rec)}${hubArticles(rec)}${rec.plan ? "" : successCta(rec.path, "section section-alt")}${faqs}`, "is-page" + (legal ? " is-legal" : ""));
 }
 
@@ -984,6 +1015,7 @@ function postTpl(rec) {
   const tags = (rec.tags || []).map((t) => `<a class="chip" href="${E(t.path)}">#${E(t.name)}</a>`).join("");
   const faqs = contentHasFaq(body, rec.faqs) ? "" : faqBlock(rec.faqs);
   const relPosts = related(rec).map(postCard).join("");
+  const [main, ownFaq] = splitFaq(shape(body, false));
   return document_(rec, `<article class="post">
   <header class="post-hero"><div class="wrap narrow">
     ${breadcrumb(trail)}
@@ -996,8 +1028,9 @@ function postTpl(rec) {
       <span>${readMinutes(body)} min read</span>
     </div>
   </div></header>
-  <div class="wrap narrow">${fig}<div class="prose"><!--seo:content-->${localizeBody(shape(body, false))}<!--/seo:content--></div>
-  ${(() => { const k = kitFor(rec, body, false); return k ? `<div class="prose kit">${localizeBody(k)}</div>` : ""; })()}
+  <div class="wrap narrow">${fig}<div class="prose"><!--seo:content-->${localizeBody(main)}<!--/seo:content--></div></div>
+  ${ownFaq}${kitSection(kitFor(rec, body, false))}
+  <div class="wrap">
   ${tags ? `<div class="post-tags">${tags}</div>` : ""}
   <aside class="post-cta"><div><h2>Want results like this for your business?</h2>
   <p>Get a free consultation on SEO, AEO, GEO and AI automation from the Openink Hub team.</p></div>
@@ -1070,7 +1103,7 @@ function categoryTpl(rec, posts, x, cards, filters) {
     const shared = s.eyebrow === "Next step";
     out += `<section class="${secOpen()}"><div class="wrap${s.steps ? " narrow" : ""}">${shared ? "" : "<!--seo:content-->"}${head(s)}${body}${shared ? "" : "<!--/seo:content-->"}</div></section>`;
   }
-  if (rec.faqs?.length) out += `<section class="${secOpen()}"><div class="wrap narrow"><!--seo:content-->${head({ eyebrow: "FAQ", title: "Frequently Asked Questions" })}<div class="faq-list">${rec.faqs.map((f) => `<div class="faq-card"><h3>${E(stripTags(f.q))}</h3><div class="faq-a">${localizeBody(f.a)}</div></div>`).join("")}</div><!--/seo:content--></div></section>`;
+  if (rec.faqs?.length) out += `<section class="${secOpen()} home-faq"><div class="wrap"><!--seo:content-->${head({ eyebrow: "FAQ", title: "Frequently Asked Questions" })}<div class="faq-list">${rec.faqs.map((f) => `<div class="faq-card"><h3>${E(stripTags(f.q))}</h3><div class="faq-a">${localizeBody(f.a)}</div></div>`).join("")}</div><!--/seo:content--></div></section>`;
   return document_(rec, out, "is-archive is-service is-category");
 }
 

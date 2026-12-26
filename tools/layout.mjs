@@ -75,7 +75,7 @@ export function cardLists(html) {
 // ------------------------------------------------------------------ FAQ
 export function faqPlain(faqs, h2, body) {
   if (!faqs?.length) return "";
-  return `<section class="section"><div class="wrap narrow"><h2 class="sec-title">${E(h2)}</h2><div class="faq-list">` +
+  return `<section class="section home-faq"><div class="wrap"><h2 class="sec-title">${E(h2)}</h2><div class="faq-list">` +
     faqs.map((f) => `<div class="faq-card"><h3>${E(strip(f.q))}</h3><div class="faq-a">${body(f.a)}</div></div>`).join("") + `</div></div></section>`;
 }
 
