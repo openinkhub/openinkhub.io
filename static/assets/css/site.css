@@ -709,3 +709,9 @@ ul.guide-links,.c-card ul.guide-links,.prose ul.guide-links{list-style:none;marg
 .guide-links li{margin:0}
 .guide-links a{display:block;height:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:600 14.5px var(--f-head);color:var(--ink-2);text-decoration:none}
 .guide-links a:hover{border-color:var(--blue);color:var(--blue)}
+/* figures together in one card (WhatsApp page) */
+.about-metrics.one-card{grid-template-columns:repeat(6,minmax(0,1fr));gap:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 8px}
+.about-metrics.one-card li{background:none;border-radius:0;padding:4px 18px;border-left:1px solid var(--line)}
+.about-metrics.one-card li:first-child{border-left:0}
+@media (max-width:1000px){.about-metrics.one-card{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}.about-metrics.one-card li:nth-child(3n+1){border-left:0}}
+@media (max-width:600px){.about-metrics.one-card{grid-template-columns:repeat(2,minmax(0,1fr))}.about-metrics.one-card li:nth-child(n){border-left:0}.about-metrics.one-card li:nth-child(even){border-left:1px solid var(--line)}}

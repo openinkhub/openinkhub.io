@@ -867,6 +867,7 @@ function serviceTpl(rec) {
       continue;
     }
     const r = renderBlocks(s.blocks, { icon });
+    if (isWaPage(rec)) r.parts = r.parts.replace('class="about-metrics svc-metrics"', 'class="about-metrics svc-metrics one-card"'); // all figures in one card
     const narrow = !/svc-grid|about-stats|about-metrics|guide-grid|svc-cards/.test(r.parts) && !(isWaPage(rec) ? /<table|guide-grid|guide-links/ : /<table/).test(r.parts + r.introCard);
     out += `<section class="${cls}"><div class="wrap${narrow ? " narrow" : ""}">${head(r.lead)}${r.introCard}${r.parts}</div></section>`;
   }
