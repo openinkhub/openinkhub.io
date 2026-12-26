@@ -767,3 +767,4 @@ main:has(.work-more) .wrap.narrow:has(>.c-card.prose>ul:only-child:not(.guide-li
 .ck-card li b{color:var(--ink)}
 @media (max-width:1000px){.ck-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ck-full ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.ck-grid,.ck-full ul{grid-template-columns:minmax(0,1fr)}.ck-half{grid-column:auto}.ck-full .ck-head,.ck-half .ck-head{display:block}.ck-full .ck-head p,.ck-half .ck-head p{margin-top:6px}}
+.svc-link .svc-price{font:800 20px var(--f-head);color:var(--blue);margin:0 0 8px}

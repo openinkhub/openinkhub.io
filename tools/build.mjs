@@ -715,7 +715,7 @@ function aboutTpl(rec) {
   // audit framework: category cards with check counts + team expertise
   const AU = A.audit;
   out += sec(AU.eyebrow, AU.h2, `<div class="svc-grid about-grid">${AU.categories.map(([n, d, c]) =>
-    `<article class="svc-card"><span class="badge">${c} checks</span><h3>${T(n)}</h3><p>${T(d)}</p></article>`).join("")}</div>
+    `<article class="svc-card"><span class="badge">${c} checks</span><h3>${E(n)}</h3><p>${T(d)}</p></article>`).join("")}</div>
   <p class="about-note about-total">${T(AU.total)}</p>
   <div class="c-card about-expertise"><h3>${T(AU.expertise_h3)}</h3><p>${T(AU.expertise)}</p>
   <ul class="check-list">${AU.skills.map((s) => `<li>${icon("check")}<div><strong>${T(s)}</strong></div></li>`).join("")}</ul></div>`, AU.intro);
@@ -900,9 +900,9 @@ function serviceTpl(rec) {
       continue;
     }
     if (/^related services$/i.test(s.title)) {
-      const links = s.blocks.flatMap((b) => [...b.html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]);
+      const links = s.blocks.flatMap((b) => [...b.html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>(?:\s*<(?:b|strong)>([^<]*)<\/(?:b|strong)>([^<]*))?/g)]); // optional: price in bold, then one line of text
       out += `<section class="${cls}"><div class="wrap">${head()}<div class="svc-grid svc-cards-auto">${links.map((l) =>
-        `<a class="svc-card svc-link" href="${E(l[1])}"><h3>${stripTags(l[2])}</h3><span class="link-arrow">Explore${icon("arrow")}</span></a>`).join("")}</div></div></section>`;
+        `<a class="svc-card svc-link" href="${E(l[1])}"><h3>${stripTags(l[2])}</h3>${l[3] ? `<span class="svc-price">${l[3]}</span><p>${l[4].trim()}</p>` : ""}<span class="link-arrow">${l[3] ? "View details" : "Explore"}${icon("arrow")}</span></a>`).join("")}</div></div></section>`;
       continue;
     }
     const r = renderBlocks(s.blocks, { icon });

@@ -557,7 +557,9 @@
   ],
   "simpleWords": {
     "_note": "Words replaced in page text except inside the page keyphrase/secondary keyphrases: optimization->improvement, generative->AI, artificial intelligence->AI, full service names->SEO/AEO/GEO/AIO. Add phrases to keep in keep[].",
-    "keep": []
+    "keep": [
+      "Website Optimization"
+    ]
   },
   "titleYear": {
     "_note": "Adds the year to titles that have none, if it fits in the title limit. Blog posts and guides end in \"in <blogYear>\"; blogOverrides are hand-written blog titles (used where the automatic one would repeat \"in\").",
