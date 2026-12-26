@@ -7,7 +7,7 @@
       "label": "Founded"
     },
     {
-      "value": "132-point",
+      "value": "370-point",
       "label": "AI SEO checklist"
     },
     {
@@ -278,63 +278,48 @@
   },
   "audit": {
     "eyebrow": "How we work",
-    "h2": "A 132-point AI SEO, AEO, GEO & AIO audit framework",
-    "intro": "Every project uses the same 132-point checklist in 10 groups. It covers technical SEO, on-page SEO, trust signals, answers, brand facts and AI search.",
+    "h2": "A 370-point AI SEO, AEO, GEO & AIO audit framework",
+    "intro": "Every project uses the same 370-point checklist in 7 areas. It covers SEO, answers, AI search, user experience, analytics and trust signals.",
     "categories": [
       [
-        "Technical SEO",
-        "HTTPS, sitemaps, indexability, Core Web Vitals infrastructure, llms.txt, AI crawler access",
-        35
-      ],
-      [
-        "On-Page SEO",
-        "Titles, headings, keyword strategy, semantic entities, internal linking",
-        35
-      ],
-      [
-        "GEO",
-        "Entity graphs, SameAs, Wikidata, citation sources, knowledge panel readiness",
-        35
+        "SEO",
+        "Technical SEO, metadata, content, links, images, schema and page speed",
+        179
       ],
       [
         "AEO",
-        "Direct answers, FAQPage, HowTo, featured snippets, voice search readiness",
-        30
-      ],
-      [
-        "E-E-A-T",
-        "Author credentials, editorial policy, case studies, transparency signals",
-        20
+        "Direct answers, question headings, FAQs, featured snippets and voice search",
+        14
       ],
       [
         "AIO",
-        "Chunked sections, LLM-friendly formatting, retrieval blocks, AI-ready metadata",
-        20
+        "AI crawler access, llms.txt, clear page structure and consistent facts",
+        16
       ],
       [
-        "UX & Accessibility",
-        "WCAG, keyboard navigation, contrast, sticky CTAs, accessible forms",
-        20
+        "GEO",
+        "Brand mentions, citations and share of voice in AI answers",
+        14
       ],
       [
-        "Performance",
-        "Core Web Vitals, LCP, INP, CLS, caching, compression",
-        20
+        "SXO",
+        "Accessibility, browser support, safety and ease of use",
+        109
       ],
       [
-        "Analytics & Conversion",
-        "GA4, GSC, heatmaps, funnels, call and form tracking, CRM integration",
-        20
+        "Analytical",
+        "Search Console, Bing, conversion tracking, reporting and competitor benchmarks",
+        14
       ],
       [
-        "AI Discoverability",
-        "ChatGPT, Gemini, Claude, Perplexity & Copilot readiness, AI visibility score",
-        20
+        "E-E-A-T",
+        "Experience, expertise, authority and trust signals",
+        24
       ]
     ],
-    "total": "132 parameters, 10 categories: the same checklist applied to every client audit, from technical SEO through AI discoverability.",
+    "total": "370 checks, 7 areas: the same checklist applied to every client audit, from technical SEO through E-E-A-T.",
     "expertise_h3": "Team expertise across SEO, AEO, GEO & AIO",
-    "expertise": "Our team covers all of modern search: technical SEO, on-page work, trust building, AEO, GEO and AIO. That means we shape content for direct answers. We link your brand facts so AI tools can cite you, and we add schema to every page. Then we test how ChatGPT, Gemini, Claude, Perplexity and Copilot see you. Every project uses the same 132-point checklist, so nothing is missed. As an AEO expert team, we check every answer against it.",
+    "expertise": "Our team covers all of modern search: technical SEO, on-page work, trust building, AEO, GEO and AIO. That means we shape content for direct answers. We link your brand facts so AI tools can cite you, and we add schema to every page. Then we test how ChatGPT, Gemini, Claude, Perplexity and Copilot see you. Every project uses the same 370-point checklist, so nothing is missed. As an AEO expert team, we check every answer against it.",
     "skills": [
       "Technical SEO & Core Web Vitals",
       "On-page & semantic SEO",
