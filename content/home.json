@@ -24,7 +24,7 @@
     "takeaways": [
       "One team covers SEO, AEO, GEO and AIO, so you show up on Google and in AI answers such as ChatGPT and Gemini.",
       "WhatsApp AI, Google Business Profile and AI voice agents then turn that visibility into leads and replies.",
-      "Start with an SEO, AEO, GEO and AIO audit for ₹2,999 to see what to fix first."
+      "Start with an SEO, AEO, GEO and AIO audit for ₹2,999 + GST to see what to fix first."
     ]
   },
   "services": {
@@ -381,7 +381,7 @@
         "h2": "SEO work for our clients",
         "intro": "Recent sites where we handled the build and the SEO. Every one scores 100 for SEO in Google PageSpeed Insights.",
         "cta": {
-          "label": "Get an SEO audit for ₹2,999",
+          "label": "Get an SEO audit for ₹2,999 + GST",
           "href": "/report/"
         }
       },
@@ -395,7 +395,7 @@
         "h2": "On-page SEO in practice",
         "intro": "Clean headings, fast pages and full schema: these client sites score 100 for SEO and 91–97 for accessibility in PageSpeed Insights.",
         "cta": {
-          "label": "Get an on-page audit for ₹2,999",
+          "label": "Get an on-page audit for ₹2,999 + GST",
           "href": "/report/"
         }
       },
@@ -407,7 +407,7 @@
         "h2": "Answer-first content for an AI tech brand",
         "intro": "For eTrialTrack, each product page opens with a direct answer and FAQ schema, so Google and AI assistants can quote it.",
         "cta": {
-          "label": "Get an AEO audit for ₹2,999",
+          "label": "Get an AEO audit for ₹2,999 + GST",
           "href": "/report/"
         }
       },

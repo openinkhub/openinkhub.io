@@ -1582,7 +1582,7 @@ function addServiceLinks() {
     const html = r.content_html || "";
     if (want.some((s) => html.includes(`href="${s}"`) || html.includes(`href="${BASE}${s}"`))) continue;
     const s = want[0], label = SL.labels?.[s] || stripTags(r.title);
-    const line = `<p class="service-link">Want expert help with this? Our <a href="${s}">${E(label)}</a> team can do it for you, starting with a website audit for ₹2,999.</p>`;
+    const line = `<p class="service-link">Want expert help with this? Our <a href="${s}">${E(label)}</a> team can do it for you, starting with a website audit for ₹2,999 + GST.</p>`;
     const at = html.search(/<h2[^>]*>\s*(Frequently asked questions|Often asked questions|FAQs?)\b/i);
     r.content_html = at > 0 ? html.slice(0, at) + line + "\n" + html.slice(at) : html + "\n" + line;
   }
