@@ -32,7 +32,7 @@ const personNode = (name) => {
   const t = TEAM.find((p) => p.name === name), a = AUTHORS[name] || {};
   if (!t) return null;
   return { "@type": "Person", ...(a.path ? { "@id": SITE.url + a.path + "#person", url: SITE.url + a.path } : {}), name, jobTitle: t.role, image: new URL(t.img, SITE.url + "/").href,
-    worksFor: { "@id": `${SITE.url}/#organization` }, ...(a.knowsAbout ? { knowsAbout: a.knowsAbout } : {}), ...(a.sameAs?.length ? { sameAs: a.sameAs } : {}) };
+    worksFor: { "@id": `${SITE.url}/#organization` }, ...(a.knowsAbout ? { knowsAbout: a.knowsAbout } : {}), ...(a.affiliation?.length ? { affiliation: a.affiliation.map((n) => ({ "@type": "Organization", name: n })) } : {}), ...(a.sameAs?.length ? { sameAs: a.sameAs } : {}) };
 };
 
 const strip = (h) => String(h || "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#x27;|&#039;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
@@ -348,7 +348,7 @@ export function fixRecord(rec) {
         n.publishingPrinciples = `${SITE.url}/editorial-policy/`;
       }
       if (t.includes("Person") && AUTHORS[n.name]?.path) Object.assign(n, personNode(n.name));
-      for (const v of Object.values(n)) if (v && typeof v === "object") enrich(v);
+      for (const [k, v] of Object.entries(n)) if (k !== "affiliation" && v && typeof v === "object") enrich(v); // affiliation: other companies, not ours
     };
     const V = AUTHORS._review;
     if (V && ["post", "guide"].includes(rec.type) && !V.skip_sources.includes(rec.content_source) && V.reviewer !== rec.author)

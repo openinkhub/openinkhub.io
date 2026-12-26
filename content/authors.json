@@ -15,11 +15,19 @@
   },
   "Tanya Raj": {
     "path": "/author/tanya-raj/",
-    "bio": "Tanya leads marketing at Openink Hub and has 11+ years of experience in digital marketing.",
+    "bio": "Tanya is CMO at Openink Hub and the founder of Ficuslot and Eduratnam Innovation, with 11+ years of experience in digital marketing.",
     "knowsAbout": [
-      "Digital marketing"
+      "Digital marketing",
+      "Conversion-focused marketing",
+      "SaaS product development",
+      "AI and automation",
+      "Web and mobile applications"
     ],
-    "sameAs": []
+    "sameAs": [],
+    "affiliation": [
+      "Ficuslot",
+      "Eduratnam Innovation"
+    ]
   },
   "_review": {
     "_note": "Reviewer named on articles and guides (confirmed by the owner, 2026-12-26). skip_sources: pages published without that review; remove the entry once they have been reviewed.",

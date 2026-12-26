@@ -62,7 +62,7 @@ const TARGET = /optimi[sz]|generativ|artificial intelligence|utili[sz]|additiona
 const caseLike = (src, rep) => (ACR.has(rep.split(/[\s-]/)[0]) || !/^[A-Z]/.test(src) ? rep : rep.charAt(0).toUpperCase() + rep.slice(1));
 
 /** Posts whose wording is edited by hand: no automatic word swaps or sentence splits. */
-const HAND_WRITTEN = new Set(["seo-company-posts"]);
+const HAND_WRITTEN = new Set(["seo-company-posts", "eeat"]);
 
 /** Simplify one plain-text string, keeping protected phrases (keyphrases) unchanged. */
 export function simplifyText(text, protect = []) {
