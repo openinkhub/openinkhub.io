@@ -820,6 +820,7 @@ function tickerFor(rec) {
   return `<a class="ticker" href="${E(t.href)}" aria-label="${E(t.label)}: ${E(t.cta)}"><span class="ticker-tag">New</span><span class="ticker-track"><span class="ticker-move">${item}<span aria-hidden="true">${item}</span></span></span></a>`;
 }
 function serviceTpl(rec) {
+  const wide = rec.path === "/whatsapp-ai-chatbot/"; // FAQ and decision guide at full width, like the home page
   let [eyebrow, h1, body] = splitH1(rec.content_html || "", rec.h1 || rec.title, true);
   if (RULES.autofix.linkText) body = fixLinks(body, titleOf);
   if (RULES.autofix.plainFaq) body = openDetails(body);
@@ -857,7 +858,7 @@ function serviceTpl(rec) {
         cur = { q: stripTags(q[1]), a: seg.slice(q[0].length).replace(/<\/?(details|summary|div)\b[^>]*>/g, "").trim() };
         items.push(cur);
       }
-      out += `<section class="${cls}"><div class="wrap narrow">${head()}<div class="faq-list">${items.map((f) => `<div class="faq-card"><h3>${E(f.q)}</h3><div class="faq-a">${f.a}</div></div>`).join("")}</div></div></section>`;
+      out += `<section class="${cls}${wide ? " home-faq" : ""}"><div class="wrap${wide ? "" : " narrow"}">${head()}<div class="faq-list">${items.map((f) => `<div class="faq-card"><h3>${E(f.q)}</h3><div class="faq-a">${f.a}</div></div>`).join("")}</div></div></section>`;
       continue;
     }
     if (/^related services$/i.test(s.title)) {
@@ -890,8 +891,8 @@ function serviceTpl(rec) {
   </div>
 </section>
 <!--seo:content-->${out}<!--/seo:content-->
-${k ? `<section class="section kit"><div class="wrap narrow prose">${localizeBody(k)}</div></section>` : ""}
-${serviceArticles(rec)}${faqs}`, "is-page is-service");
+${k ? `<section class="section kit"><div class="wrap ${wide ? "prose home-kit" : "narrow prose"}">${localizeBody(k)}</div></section>` : ""}
+${serviceArticles(rec, wide ? 3 : 2)}${faqs}`, "is-page is-service");
 }
 
 function pageTpl(rec) {

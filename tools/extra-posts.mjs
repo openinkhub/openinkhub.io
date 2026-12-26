@@ -38,7 +38,12 @@ const POSTS = [
     title: "Best Answer Engine Optimization Solutions for AI Tech",
     desc: "The best answer engine optimization solutions for AI tech companies: AEO tools and partners compared, what to look for and how to choose.",
     keyphrase: "best answer engine optimization solutions for ai tech", secondary: ["aeo tools", "aeo for saas", "featured snippets"],
-    categories: [cat("aeo", "AEO"), BLOG], tags: [] }
+    categories: [cat("aeo", "AEO"), BLOG], tags: [] },
+  { slug: "whatsapp-opt-in", date: "2026-12-26T17:00:00",
+    title: "WhatsApp Opt-In: How to Get Customer Consent",
+    desc: "WhatsApp opt-in made simple: what Meta requires, eight places to collect consent, wording you can copy, record keeping and how to handle opt-outs.",
+    keyphrase: "whatsapp opt-in", secondary: ["whatsapp consent", "whatsapp marketing permission", "opt-in message examples"],
+    categories: [cat("whatsapp-automation", "WhatsApp Automation"), BLOG], tags: [] }
 ];
 
 const strip = (h) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
