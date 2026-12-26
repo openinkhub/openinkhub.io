@@ -282,27 +282,27 @@
     "intro": "Every project uses the same 370-point checklist in 7 areas. It covers SEO, answers, AI search, user experience, analytics and trust signals.",
     "categories": [
       [
-        "SEO",
+        "Search Engine Optimization (SEO)",
         "Technical SEO, metadata, content, links, images, schema and page speed",
         179
       ],
       [
-        "AEO",
+        "Answer Engine Optimization (AEO)",
         "Direct answers, question headings, FAQs, featured snippets and voice search",
         14
       ],
       [
-        "AIO",
+        "Artificial Intelligence Optimization (AIO)",
         "AI crawler access, llms.txt, clear page structure and consistent facts",
         16
       ],
       [
-        "GEO",
+        "Generative Engine Optimization (GEO)",
         "Brand mentions, citations and share of voice in AI answers",
         14
       ],
       [
-        "SXO",
+        "Search Experience Optimization (SXO)",
         "Accessibility, browser support, safety and ease of use",
         109
       ],

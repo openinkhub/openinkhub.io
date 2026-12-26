@@ -32,7 +32,7 @@ const personNode = (name) => {
   const t = TEAM.find((p) => p.name === name), a = AUTHORS[name] || {};
   if (!t) return null;
   return { "@type": "Person", ...(a.path ? { "@id": SITE.url + a.path + "#person", url: SITE.url + a.path } : {}), name, jobTitle: t.role, image: new URL(t.img, SITE.url + "/").href,
-    worksFor: { "@id": `${SITE.url}/#organization` }, ...(a.knowsAbout ? { knowsAbout: a.knowsAbout } : {}), ...(a.affiliation?.length ? { affiliation: a.affiliation.map((n) => ({ "@type": "Organization", name: n })) } : {}), ...(t.linkedin || a.sameAs?.length ? { sameAs: [t.linkedin, ...(a.sameAs || [])].filter(Boolean) } : {}) };
+    worksFor: { "@id": `${SITE.url}/#organization` }, ...(a.knowsAbout ? { knowsAbout: a.knowsAbout } : {}), ...(t.linkedin || a.sameAs?.length ? { sameAs: [t.linkedin, ...(a.sameAs || [])].filter(Boolean) } : {}) };
 };
 
 const strip = (h) => String(h || "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#x27;|&#039;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
@@ -354,7 +354,7 @@ export function fixRecord(rec) {
     if (V && ["post", "guide"].includes(rec.type) && !V.skip_sources.includes(rec.content_source) && V.reviewer !== rec.author)
       graph.push({ "@type": "WebPage", "@id": `${url}#reviewed`, url, name: title, reviewedBy: personNode(V.reviewer) });
     const profile = Object.keys(AUTHORS).find((n) => AUTHORS[n].path === rec.path);
-    if (profile) graph.push({ "@type": "ProfilePage", "@id": `${url}#profile`, url, name: title, dateModified: rec.modified + "+05:30", mainEntity: personNode(profile) });
+    if (profile) graph.push({ "@type": "ProfilePage", "@id": `${url}#profile`, url, name: title, dateModified: rec.modified + "+05:30", mainEntity: { ...personNode(profile), ...(AUTHORS[profile].affiliation?.length ? { affiliation: AUTHORS[profile].affiliation.map((n) => ({ "@type": "Organization", name: n })) } : {}) } });
     if (rec.path === "/best-expert-in-answer-engine-optimization/") for (const p of TEAM) graph.push(personNode(p.name));
     enrich(rec.head.jsonld); enrich(graph);
     if (SERVICE_PATHS.has(rec.path) && !present.has("Service")) {

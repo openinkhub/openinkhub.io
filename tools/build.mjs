@@ -912,6 +912,7 @@ function serviceTpl(rec) {
   }
   addWork(); // no FAQ / in-short section: add it at the end
   if (last.length) [out, tail] = [tail, out];
+  out = checkCards(out); tail = checkCards(tail);
   const k = kitFor(rec, body, false);
   const faqs = /asked questions|frequently/i.test(body) || contentHasFaq(body, rec.faqs) ? "" : faqBlock(rec.faqs);
   const crumb = len(rec.title) < 60 ? rec.title : wcut(stripTags(h1), 60);
@@ -1169,6 +1170,22 @@ function listingTpl(rec, posts, label) {
 
 /** Replace <!--hub:NAME--> with a card grid of the guides in content/articles/NAME.json.
  *  Published guides are linked; drafts show "Coming soon" (no link, so search engines never find thin pages). */
+/** SEO checklist table (table.checks: area rows + category rows) → one small card per area, full name as heading */
+const AREA_NAMES = { SEO: "Search Engine Optimization (SEO)", AEO: "Answer Engine Optimization (AEO)", AIO: "Artificial Intelligence Optimization (AIO)", GEO: "Generative Engine Optimization (GEO)",
+  SXO: "Search Experience Optimization (SXO)", Analytical: "Analytical (Analytics &amp; Governance)", "E-E-A-T": "Experience, Expertise, Authoritativeness &amp; Trust <span>(E-E-A-T)</span>" };
+function checkCards(html) {
+  return (html || "").replace(/<div class="c-card prose">\s*<div class="table-wrap"><table class="checks">([\s\S]*?)<\/table><\/div>\s*<\/div>/, (m, t) => {
+    const areas = [];
+    for (const [, cls, name, n] of t.matchAll(/<tr( class="area")?><t[hd][^>]*>([^<]*)<\/t[hd]><t[hd]>(\d+)<\/t[hd]><\/tr>/g)) {
+      if (!cls) areas[areas.length - 1].rows.push([name.replace(/^E-E-A-T Score – /, ""), n]);
+      else if (name !== "Total") areas.push({ name, n, rows: [] });
+    }
+    areas.sort((x, y) => y.rows.length - x.rows.length); // biggest first, so the rows of cards fill the width
+    return `<div class="ck-grid">${areas.map((a) => `<article class="ck-card${a.rows.length > 6 ? " ck-full" : a.rows.length > 1 ? " ck-half" : ""}"><div class="ck-head"><h3>${AREA_NAMES[a.name] || a.name}</h3><p><b>${a.n}</b> checkpoints</p></div>${
+      a.rows.length > 1 ? `<ul>${a.rows.map(([c, n]) => `<li><span>${c}</span><b>${n}</b></li>`).join("")}</ul>` : ""}</article>`).join("")}</div>`;
+  });
+}
+
 function hubGrids(html) {
   return html.replace(/<!--hub:([a-z0-9-]+)(:links)?-->/g, (m, name, links) => { // ":links" = titles only
     const f = path.join(C, "articles", `${name}.json`);
