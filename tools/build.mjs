@@ -1293,7 +1293,7 @@ ${successCta("/")}
   <div class="sec-head sec-head-row"><h2 class="sec-title">Latest insights</h2><a class="link-arrow" href="${E(blogCat)}">All articles${icon("arrow")}</a></div>
   <div class="post-grid">${latest}</div>
 </div></section>
-<section class="section section-alt home-faq"><div class="wrap"><h2 class="sec-title">${E(H.faq.h2)}</h2>${faqItems}</div></section><!--/seo:content-->`) + (() => { const k = kitFor(rec, "", false).replace(" in 2026:", " in 2027:"); return k ? `<section class="section kit"><div class="wrap prose home-kit">${k}</div></section>` : ""; })(), "is-home");
+<section class="section section-alt home-faq"><div class="wrap"><h2 class="sec-title">${E(H.faq.h2)}</h2>${faqItems}</div></section><!--/seo:content-->`) + (() => { const k = kitFor(rec, "", false); return k ? `<section class="section kit"><div class="wrap prose home-kit">${k}</div></section>` : ""; })(), "is-home");
 }
 
 // ---------------------------------------------------------------- output
