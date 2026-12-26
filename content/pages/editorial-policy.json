@@ -1,0 +1,113 @@
+{
+  "url": "https://openinkhub.io/editorial-policy/",
+  "path": "/editorial-policy/",
+  "status": 200,
+  "final_url": "https://openinkhub.io/editorial-policy/",
+  "sitemap": "pages",
+  "lastmod": "2026-12-26T13:10:00+00:00",
+  "h1": "Editorial policy: how we write, check and update our content",
+  "type": "page",
+  "slug": "editorial-policy",
+  "title": "Editorial Policy",
+  "date": "2026-12-26T18:40:00",
+  "modified": "2026-12-26T18:40:00",
+  "excerpt": "How Openink Hub writes, checks, dates and corrects the guides and articles on this website, how we use sources, and how to report a mistake.",
+  "content_source": "eeat",
+  "featured_image": null,
+  "author": "Openink Hub",
+  "categories": [],
+  "tags": [],
+  "faqs": [],
+  "head": {
+    "title": "Editorial Policy: How We Write and Check Content",
+    "meta": [
+      {
+        "attr": "name",
+        "key": "robots",
+        "content": "index, follow, max-image-preview:large"
+      },
+      {
+        "attr": "name",
+        "key": "description",
+        "content": "How Openink Hub writes, checks, dates and corrects the guides and articles on this website, how we use sources, and how to report a mistake."
+      },
+      {
+        "attr": "property",
+        "key": "og:url",
+        "content": "https://openinkhub.io/editorial-policy/"
+      },
+      {
+        "attr": "property",
+        "key": "og:title",
+        "content": "Editorial Policy: How We Write and Check Content"
+      },
+      {
+        "attr": "property",
+        "key": "og:description",
+        "content": "How Openink Hub writes, checks, dates and corrects the guides and articles on this website, how we use sources, and how to report a mistake."
+      },
+      {
+        "attr": "property",
+        "key": "og:type",
+        "content": "website"
+      },
+      {
+        "attr": "property",
+        "key": "og:site_name",
+        "content": "openink Hub"
+      },
+      {
+        "attr": "property",
+        "key": "og:locale",
+        "content": "en_US"
+      },
+      {
+        "attr": "name",
+        "key": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "attr": "name",
+        "key": "twitter:title",
+        "content": "Editorial Policy: How We Write and Check Content"
+      },
+      {
+        "attr": "name",
+        "key": "twitter:description",
+        "content": "How Openink Hub writes, checks, dates and corrects the guides and articles on this website, how we use sources, and how to report a mistake."
+      }
+    ],
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://openinkhub.io/editorial-policy/",
+        "hreflang": null,
+        "type": null,
+        "sizes": null
+      },
+      {
+        "rel": "icon",
+        "href": "https://openinkhub.io/wp-content/uploads/2026/07/openinkhub-favicon-150x150.webp",
+        "hreflang": null,
+        "type": null,
+        "sizes": "32x32"
+      },
+      {
+        "rel": "icon",
+        "href": "https://openinkhub.io/wp-content/uploads/2026/07/openinkhub-favicon.webp",
+        "hreflang": null,
+        "type": null,
+        "sizes": "192x192"
+      },
+      {
+        "rel": "apple-touch-icon",
+        "href": "https://openinkhub.io/wp-content/uploads/2026/07/openinkhub-favicon.webp",
+        "hreflang": null,
+        "type": null,
+        "sizes": null
+      }
+    ],
+    "jsonld": []
+  },
+  "content_html": "<p>About our content</p><h1>Editorial policy: how we write, check and update our content</h1><p>This page explains the rules we follow for the guides, articles and service pages on openinkhub.io.</p>\n<h2>Who publishes this website</h2><p>Openink Hub publishes this website. Our office is at 203, Liya Complex, Main Road, Ranchi, Jharkhand 834001, India. You can meet the team on our <a href=\"/best-expert-in-answer-engine-optimization/#team\">About page</a>. Articles name their author, and the name links to a profile page.</p>\n<h2>What we write about</h2><p>We write about the work we do: SEO, answer engines, AI search, local search, WhatsApp automation and websites. We don't publish medical, legal or investment advice.</p>\n<h2>Sources and figures</h2><ul><li>We prefer first-hand sources, such as Google's own documentation, over second-hand summaries.</li><li>When we quote a figure, we aim to name the source and link to it.</li><li>Search volumes and prices change, so we show the date we checked them where we can.</li><li>Prices listed for other companies come from their own websites.</li></ul>\n<h2>Checks before a page goes live</h2><ul><li>Every internal link is tested.</li><li>City guides and similar pages are compared with each other, so we don't publish copies.</li><li>Titles, headings, structured data and readability are checked on every page.</li></ul>\n<h2>Our own services</h2><p>We sell the services many of these articles discuss, and we link to them. When we compare agencies, our own plans may be in the list. Please read those pages with that in mind.</p><p>We don't promise rankings. Search engines and AI tools decide what they show, and any example result belongs to that project only.</p>\n<h2>Updates and corrections</h2><p>Articles show the date they were published and, when they have changed, the date of the last update. If you find a mistake, email <a href=\"mailto:info@openinkhub.io\">info@openinkhub.io</a> or use our <a href=\"/contact-us/\">contact page</a>. Send the page address and what needs fixing. We will check it and correct the page if it is wrong.</p>"
+}

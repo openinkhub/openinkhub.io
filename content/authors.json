@@ -1,0 +1,16 @@
+{
+  "_note": "Facts shown on author pages, author boxes and in Person schema. Role, experience and photo come from the team list in home.json. Only add education, credentials, awards or profile links (sameAs) that can be checked.",
+  "Hiten Neotia": {
+    "path": "/author/hiten-neotia/",
+    "bio": "Hiten looks after content creation at Openink Hub, and has handled 255 web and blog content pieces.",
+    "knowsAbout": [
+      "SEO",
+      "Answer engine optimization",
+      "Generative engine optimization",
+      "Local SEO",
+      "WhatsApp automation",
+      "Website development"
+    ],
+    "sameAs": []
+  }
+}

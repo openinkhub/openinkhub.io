@@ -444,6 +444,12 @@
       "to": "/seo-company-in-vadodara/",
       "code": 301,
       "why": "crawled, not indexed: rebuilt with new content (2026-12-26)"
+    },
+    {
+      "from": "/author/neotia-hitengmail-com/",
+      "to": "/author/hiten-neotia/",
+      "code": 301,
+      "why": "old WordPress author address; author page rebuilt (2026-12-26)"
     }
   ]
 }

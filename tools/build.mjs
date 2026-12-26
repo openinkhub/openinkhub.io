@@ -273,7 +273,7 @@ const answerBox = (t, kp, p) => {
 // instead where the opening is scene-setting. Legal pages, listings and the 404 page get none.
 const QA_WRITTEN = fs.existsSync(path.join(C, "seo", "direct-answers.json")) ? load(path.join(C, "seo", "direct-answers.json")) : {};
 const QA_TYPES = Object.fromEntries(RECS.map((r) => [r.path, r.type]));
-const QA_SKIP = /^\/(cookie|disclaimer|privacy-policy|refund|terms|shipping|contact-us|404)\/$|^\/(category|tag|page)\//;
+const QA_SKIP = /^\/(cookie|disclaimer|editorial-policy|privacy-policy|refund|terms|shipping|contact-us|404)\/$|^\/(category|tag|page|author)\//;
 const qaWords = (t) => t.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
 function promoteAnswer(html, kp, p) {
   if (html.includes('class="quick-answer"') || QA_SKIP.test(p) || !["post", "guide", "page"].includes(QA_TYPES[p])) return html;
@@ -629,7 +629,7 @@ function splitFaq(html) {
     `<div class="faq-list">${items.map((f) => `<div class="faq-card"><h3>${E(f.q)}</h3><div class="faq-a">${localizeBody(f.a)}</div></div>`).join("")}</div>${after ? `<div class="faq-after">${localizeBody(after)}</div>` : ""}<!--/seo:content--></div></section>`];
 }
 
-const LEGAL = new Set(["privacy-policy", "terms", "refund", "shipping", "disclaimer", "cookie"]);
+const LEGAL = new Set(["privacy-policy", "terms", "refund", "shipping", "disclaimer", "cookie", "editorial-policy", "author/hiten-neotia"]);
 
 // "Articles on this topic" list on hub pages that content-plan posts point to (brief_hub)
 function hubArticles(rec) {
@@ -648,7 +648,7 @@ function teamSection(H) {
   const t = H.team;
   const people = t.people.map((p) => `<figure class="person">
   <img src="${E(rel(p.img))}" alt="${E(p.name)}, ${E(p.role)} at Openink Hub" loading="lazy" width="400" height="279">
-  <figcaption><strong>${E(p.name)}</strong><span>${E(p.role)}</span>
+  <figcaption><strong>${authorOf(p.name) ? `<a rel="author" href="${E(authorOf(p.name).path)}">${E(p.name)}</a>` : E(p.name)}</strong><span>${E(p.role)}</span>
   ${p.experience ? `<ul class="p-meta"><li><b>${E(p.experience)}</b> experience</li><li><b>${E(p.specialization)}</b></li><li>${E(p.highlight)}</li></ul>` : ""}
   </figcaption></figure>`).join("");
   return `<section class="section section-alt" id="team"><div class="wrap">
@@ -964,7 +964,7 @@ function pageTpl(rec) {
   </div>
 </section>
 ${contact}
-<section class="section"><div class="wrap narrow prose"><!--seo:content-->${hubGrids(localizeBody(main))}<!--/seo:content--></div></section>${rec.plan_shared_html ? `<section class="section plan-shared"><div class="wrap narrow prose">${rec.plan_shared_html}</div></section>` : ""}
+<section class="section"><div class="wrap narrow prose"><!--seo:content-->${authorParts(hubGrids(localizeBody(main)))}<!--/seo:content--></div></section>${rec.type === "guide" ? `<section class="section section-tight"><div class="wrap narrow">${authorBox(rec)}</div></section>` : ""}${rec.plan_shared_html ? `<section class="section plan-shared"><div class="wrap narrow prose">${rec.plan_shared_html}</div></section>` : ""}
 ${ownFaq}${kitSection(kitFor(rec, body, legal))}
 ${rec.plan ? `<section class="section section-alt" id="brochure"><div class="wrap narrow">${brochureForm(rec.plan)}</div></section>` : ""}${cityCompare(rec)}${hubArticles(rec)}${rec.plan ? "" : successCta(rec.path, "section section-alt")}${faqs}`, "is-page" + (legal ? " is-legal" : ""));
 }
@@ -1009,6 +1009,30 @@ function related(rec, n = 3) {
 
 const noSize = (u) => u.replace(/-\d+x\d+(?=\.\w+$)/, "");
 
+// Authors (content/authors.json + the team list in home.json): byline link, author box, author page
+const AUTHORS = load(path.join(C, "authors.json"));
+const authorOf = (name) => { const a = AUTHORS[name], t = HOME.team?.people?.find((p) => p.name === name); return a?.path && t ? { ...t, ...a } : null; };
+const byline = (rec) => { const a = authorOf(rec.author); return a ? `<a rel="author" href="${E(a.path)}">${E(a.name)}</a>` : E(rec.author || "Openink Hub"); };
+const updatedOn = (rec) => { const d = fmtDate(rec.date || ""), m = fmtDate(rec.modified || ""); return m && m !== d && rec.modified > rec.date ? `<span>·</span><span>Updated <time datetime="${E(rec.modified)}">${m}</time></span>` : ""; };
+function authorBox(rec) {
+  const a = authorOf(rec.author);
+  if (!a) return "";
+  return `<aside class="author-box" aria-label="About the author"><img src="${E(rel(a.img))}" alt="${E(a.name)}, ${E(a.role)} at Openink Hub" width="400" height="279" loading="lazy">
+  <div><p class="author-name">Written by <a rel="author" href="${E(a.path)}">${E(a.name)}</a>, ${E(a.role)} at Openink Hub</p><p>${E(a.bio)}</p>
+  <p class="author-links"><a href="${E(a.path)}">All articles by this author</a><a href="/our-success-stories/">Our client work</a><a href="/editorial-policy/">Editorial policy</a></p></div></aside>`;
+}
+/** <!--author:profile|topics|posts:Name--> markers on author pages */
+function authorParts(html) {
+  return html.replace(/<!--author:(profile|topics|posts):([^>]+?)-->/g, (m, part, name) => {
+    const a = authorOf(name);
+    if (!a) return "";
+    if (part === "profile") return `<div class="author-box"><img src="${E(rel(a.img))}" alt="${E(a.name)}, ${E(a.role)} at Openink Hub" width="400" height="279"><div><ul class="p-meta"><li><b>Role:</b> ${E(a.role)}, Openink Hub</li><li><b>Experience:</b> ${E(a.experience)}</li><li><b>Focus:</b> ${E(a.specialization)}</li></ul></div></div>`;
+    if (part === "topics") return `<p>Topics: ${a.knowsAbout.map(E).join(", ")}.</p>`;
+    const list = POSTS.filter((p) => p.author === name && !isCityPath(p.path) && !/-in-[a-z-]+\/$/.test(p.path) && !NOINDEX.has(p.path)).sort((x, y) => (y.date || "").localeCompare(x.date || "")).slice(0, 24);
+    return `<ul>${list.map((p) => `<li><a href="${E(p.path)}">${E(stripTags(p.h1 || p.title))}</a></li>`).join("")}</ul>`;
+  });
+}
+
 function postTpl(rec) {
   const [eyebrow, h1, body] = splitH1(rec.content_html || "", rec.h1 || rec.title);
   const h1Txt = stripTags(h1);
@@ -1031,14 +1055,15 @@ function postTpl(rec) {
     ${eyebrow ? `<span class="eyebrow">${E(eyebrow)}</span>` : ""}
     <h1>${h1}</h1>
     <div class="post-meta">
-      <span>By ${E(rec.author || "Openink Hub")}</span><span>·</span>
-      <time datetime="${E(rec.date || "")}">${fmtDate(rec.date || "")}</time><span>·</span>
+      <span>By ${byline(rec)}</span><span>·</span>
+      <time datetime="${E(rec.date || "")}">${fmtDate(rec.date || "")}</time>${updatedOn(rec)}<span>·</span>
       <span>${readMinutes(body)} min read</span>
     </div>
   </div></header>
   <div class="wrap narrow">${fig}<div class="prose"><!--seo:content-->${localizeBody(main)}<!--/seo:content--></div></div>
   ${ownFaq}${kitSection(kitFor(rec, body, false))}
   <div class="wrap">
+  ${authorBox(rec)}
   ${tags ? `<div class="post-tags">${tags}</div>` : ""}
   <aside class="post-cta"><div><h2>Want results like this for your business?</h2>
   <p>Get a free consultation on SEO, AEO, GEO and AI automation from the Openink Hub team.</p></div>

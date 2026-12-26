@@ -25,6 +25,16 @@ const CFG_NAV = JSON.parse(fs.readFileSync(path.join(ROOT, "content", "site-conf
 const SVC_MENU = CFG_NAV.find((n) => n.label === "Services") || {};
 const SERVICE_PATHS = new Set([SVC_MENU.href, ...(SVC_MENU.pages || (SVC_MENU.children || []).map((c) => c.href))].filter((p) => p && p !== "/best-expert-in-answer-engine-optimization/"));
 
+// Authors and team: Person schema (content/authors.json, home.json "team")
+const AUTHORS = JSON.parse(fs.readFileSync(path.join(ROOT, "content", "authors.json"), "utf8"));
+const TEAM = JSON.parse(fs.readFileSync(path.join(ROOT, "content", "home.json"), "utf8")).team?.people || [];
+const personNode = (name) => {
+  const t = TEAM.find((p) => p.name === name), a = AUTHORS[name] || {};
+  if (!t) return null;
+  return { "@type": "Person", ...(a.path ? { "@id": SITE.url + a.path + "#person", url: SITE.url + a.path } : {}), name, jobTitle: t.role, image: new URL(t.img, SITE.url + "/").href,
+    worksFor: { "@id": `${SITE.url}/#organization` }, ...(a.knowsAbout ? { knowsAbout: a.knowsAbout } : {}), ...(a.sameAs?.length ? { sameAs: a.sameAs } : {}) };
+};
+
 const strip = (h) => String(h || "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#x27;|&#039;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
 const clip = (s, n) => { s = strip(s); if (s.length <= n) return s; const cut = s.slice(0, n - 1); return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:—-]+$/, "") + "…"; };
 const meta = (rec, key) => rec.head.meta.find((m) => m.key === key);
@@ -335,9 +345,14 @@ export function fixRecord(rec) {
         if (B.sameAs?.length) n.sameAs = [...new Set([...(n.sameAs || []), ...B.sameAs])];
         if (!n.email && B.email) n.email = B.email;
         if (!n.telephone && B.phone) n.telephone = B.phone;
+        n.publishingPrinciples = `${SITE.url}/editorial-policy/`;
       }
+      if (t.includes("Person") && AUTHORS[n.name]?.path) Object.assign(n, personNode(n.name));
       for (const v of Object.values(n)) if (v && typeof v === "object") enrich(v);
     };
+    const profile = Object.keys(AUTHORS).find((n) => AUTHORS[n].path === rec.path);
+    if (profile) graph.push({ "@type": "ProfilePage", "@id": `${url}#profile`, url, name: title, dateModified: rec.modified + "+05:30", mainEntity: personNode(profile) });
+    if (rec.path === "/best-expert-in-answer-engine-optimization/") for (const p of TEAM) graph.push(personNode(p.name));
     enrich(rec.head.jsonld); enrich(graph);
     if (SERVICE_PATHS.has(rec.path) && !present.has("Service")) {
       graph.push({ "@type": "Service", "@id": `${url}#service`, name: strip(rec.h1 || title), serviceType: strip(title).split(/\s*[|:(]\s*/)[0],
