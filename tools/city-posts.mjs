@@ -234,7 +234,7 @@ const CTA_OPEN = [
   (c) => `Thinking about hiring an SEO agency in ${c}?`,
   (c, s, a) => `Running a business near ${a}? Start with a short chat with an SEO agency in ${c}.`,
 ];
-const CTA_CONTACT = [(c) => `Talk to our team about ${c}`, (c) => `Send us your ${c} website`, (c) => `Ask for a free ${c} search review`,
+const CTA_CONTACT = [(c) => `Talk to our team about ${c}`, (c) => `Send us your ${c} website`, (c) => `Ask about an SEO audit of your ${c} website for ₹2,999 + GST`,
   () => "Message the Openink Hub team", () => "Contact us", (c) => `Tell us about your ${c} market`, () => "Share your goals with us", () => "Get in touch"];
 const CTA_DEMO = [() => "book a free 30-minute demo", () => "pick a slot for a free call", () => "schedule a short video call",
   () => "book a free strategy session", () => "choose a time on our calendar", () => "set up a 30-minute walkthrough",
