@@ -351,7 +351,7 @@ export function fixRecord(rec) {
       for (const [k, v] of Object.entries(n)) if (k !== "affiliation" && v && typeof v === "object") enrich(v); // affiliation: other companies, not ours
     };
     const V = AUTHORS._review;
-    if (V && ["post", "guide"].includes(rec.type) && !V.skip_sources.includes(rec.content_source) && V.reviewer !== rec.author)
+    if (V && ["post", "guide"].includes(rec.type) && !V.skip_sources.includes(rec.content_source) && !(V.skip_paths || []).includes(rec.path) && V.reviewer !== rec.author)
       graph.push({ "@type": "WebPage", "@id": `${url}#reviewed`, url, name: title, reviewedBy: personNode(V.reviewer) });
     const profile = Object.keys(AUTHORS).find((n) => AUTHORS[n].path === rec.path);
     if (profile) graph.push({ "@type": "ProfilePage", "@id": `${url}#profile`, url, name: title, dateModified: rec.modified + "+05:30", mainEntity: { ...personNode(profile), ...(AUTHORS[profile].affiliation?.length ? { affiliation: AUTHORS[profile].affiliation.map((n) => ({ "@type": "Organization", name: n })) } : {}) } });

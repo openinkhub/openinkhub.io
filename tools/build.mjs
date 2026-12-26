@@ -117,7 +117,7 @@ ${pick}
 }
 // markers in page content: <span data-plan="basic">Basic</span> -> link to the plan page; <div data-brochure-form="all|basic|…"></div> -> form
 // <div data-rate-cards="all|basic|…"></div> -> the plan rate cards, a comparison table and the terms, all from ai-seo-plans.json
-// (a plan key marks that plan as the page being read and leaves out the table)
+// (a plan key marks that plan as the page being read and leaves out the table; "cards" shows all plans without the table)
 function rateCards(key) {
   const own = key !== "all", signup = CFG.ai_seo.signup_url;
   const cards = AIP.plans.map((p) => `<div class="rate-card${p.key === key ? " is-current" : ""}"><span class="card-tag">${E(p.key === key ? "This plan" : p.card.tag)}</span><h3>${E(p.name)} AI SEO</h3>
@@ -913,6 +913,15 @@ function serviceTpl(rec) {
   addWork(); // no FAQ / in-short section: add it at the end
   if (last.length) [out, tail] = [tail, out];
   out = checkCards(out); tail = checkCards(tail);
+  // "brochure_last": true in the page record: the brochure section goes to the end of the page; the sections after it swap background
+  let endSec = "";
+  if (rec.brochure_last) {
+    const secs = out.split(/(?=<section\b)/), at = secs.findIndex((x) => /id="brochure"|data-brochure-form/.test(x));
+    if (at >= 0) {
+      endSec = secs.splice(at, 1)[0].replace('class="section section-alt', 'class="section');
+      out = secs.map((x, i) => i < at ? x : /^<section class="section section-alt/.test(x) ? x.replace('class="section section-alt', 'class="section') : x.replace(/^<section class="section(?=[" ])/, '<section class="section section-alt')).join("");
+    }
+  }
   const k = kitFor(rec, body, false);
   const faqs = /asked questions|frequently/i.test(body) || contentHasFaq(body, rec.faqs) ? "" : faqBlock(rec.faqs);
   const crumb = len(rec.title) < 60 ? rec.title : wcut(stripTags(h1), 60);
@@ -932,7 +941,7 @@ function serviceTpl(rec) {
 </section>
 <!--seo:content-->${out}<!--/seo:content-->
 ${kitSection(k)}
-${serviceArticles(rec, rec.path === "/whatsapp-ai-chatbot/" ? 3 : 2)}${faqs}${tail ? `<!--seo:content-->${tail}<!--/seo:content-->` : ""}`, "is-page is-service");
+${serviceArticles(rec, rec.path === "/whatsapp-ai-chatbot/" ? 3 : 2)}${faqs}${tail ? `<!--seo:content-->${tail}<!--/seo:content-->` : ""}${endSec ? `<!--seo:content-->${endSec}<!--/seo:content-->` : ""}`, "is-page is-service");
 }
 
 function pageTpl(rec) {
@@ -1016,7 +1025,7 @@ const AUTHORS = load(path.join(C, "authors.json"));
 const authorOf = (name) => { const a = AUTHORS[name], t = HOME.team?.people?.find((p) => p.name === name); return a?.path && t ? { ...t, ...a } : null; };
 const byline = (rec) => { const a = authorOf(rec.author); return a ? `<a rel="author" href="${E(a.path)}">${E(a.name)}</a>` : E(rec.author || "Openink Hub"); };
 const updatedOn = (rec) => { const d = fmtDate(rec.date || ""), m = fmtDate(rec.modified || ""); return m && m !== d && rec.modified > rec.date ? `<span>·</span><span>Updated <time datetime="${E(rec.modified)}">${m}</time></span>` : ""; };
-const reviewerOf = (rec) => { const v = AUTHORS._review; return v && ["post", "guide"].includes(rec.type) && !v.skip_sources.includes(rec.content_source) && v.reviewer !== rec.author ? authorOf(v.reviewer) : null; };
+const reviewerOf = (rec) => { const v = AUTHORS._review; return v && ["post", "guide"].includes(rec.type) && !v.skip_sources.includes(rec.content_source) && !(v.skip_paths || []).includes(rec.path) && v.reviewer !== rec.author ? authorOf(v.reviewer) : null; };
 const reviewedBy = (rec) => { const r = reviewerOf(rec); return r ? `Reviewed by <a href="${E(r.path)}">${E(r.name)}</a>` : ""; };
 function authorBox(rec) {
   const a = authorOf(rec.author);

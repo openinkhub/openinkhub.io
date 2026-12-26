@@ -43,7 +43,12 @@ const POSTS = [
     title: "WhatsApp Opt-In: How to Get Customer Consent",
     desc: "WhatsApp opt-in made simple: what Meta requires, eight places to collect consent, wording you can copy, record keeping and how to handle opt-outs.",
     keyphrase: "whatsapp opt-in", secondary: ["whatsapp consent", "whatsapp marketing permission", "opt-in message examples"],
-    categories: [cat("whatsapp-automation", "WhatsApp Automation"), BLOG], tags: [] }
+    categories: [cat("whatsapp-automation", "WhatsApp Automation"), BLOG], tags: [] },
+  { slug: "website-optimization", date: "2026-12-26T21:30:00",
+    title: "Website Optimization: What to Fix First",
+    desc: "Website optimization explained: the five parts of the work, what to fix first in eight industries, Google's speed targets and a simple 30-day plan.",
+    keyphrase: "website optimization", secondary: ["website speed", "website optimization by industry", "core web vitals"],
+    categories: [{"name":"SEO","path":"/category/seo-services/"}, BLOG], tags: [] }
 ];
 
 const strip = (h) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
