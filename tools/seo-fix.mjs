@@ -32,7 +32,7 @@ const personNode = (name) => {
   const t = TEAM.find((p) => p.name === name), a = AUTHORS[name] || {};
   if (!t) return null;
   return { "@type": "Person", ...(a.path ? { "@id": SITE.url + a.path + "#person", url: SITE.url + a.path } : {}), name, jobTitle: t.role, image: new URL(t.img, SITE.url + "/").href,
-    worksFor: { "@id": `${SITE.url}/#organization` }, ...(a.knowsAbout ? { knowsAbout: a.knowsAbout } : {}), ...(a.affiliation?.length ? { affiliation: a.affiliation.map((n) => ({ "@type": "Organization", name: n })) } : {}), ...(a.sameAs?.length ? { sameAs: a.sameAs } : {}) };
+    worksFor: { "@id": `${SITE.url}/#organization` }, ...(a.knowsAbout ? { knowsAbout: a.knowsAbout } : {}), ...(a.affiliation?.length ? { affiliation: a.affiliation.map((n) => ({ "@type": "Organization", name: n })) } : {}), ...(t.linkedin || a.sameAs?.length ? { sameAs: [t.linkedin, ...(a.sameAs || [])].filter(Boolean) } : {}) };
 };
 
 const strip = (h) => String(h || "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#x27;|&#039;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();

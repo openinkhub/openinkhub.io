@@ -90,7 +90,8 @@
         "img": "/wp-content/uploads/2026/07/google-my-business.webp",
         "experience": "25+ years",
         "specialization": "Management",
-        "highlight": "Handled 300+ dealer channels"
+        "highlight": "Handled 300+ dealer channels",
+        "linkedin": "https://www.linkedin.com/in/hkneotia/"
       },
       {
         "name": "Tanya Raj",
@@ -98,7 +99,8 @@
         "img": "/wp-content/uploads/2026/07/workflow.webp",
         "experience": "11+ years",
         "specialization": "Digital marketing",
-        "highlight": "Handled ₹5 Cr+ ad budget"
+        "highlight": "Handled ₹5 Cr+ ad budget",
+        "linkedin": "https://www.linkedin.com/in/thetanyaraj/"
       },
       {
         "name": "Yash Manghnani",
@@ -106,7 +108,8 @@
         "img": "/wp-content/uploads/2026/07/workflow-automation.webp",
         "experience": "7+ years",
         "specialization": "Technology",
-        "highlight": "Handled 25+ web projects"
+        "highlight": "Handled 25+ web projects",
+        "linkedin": "https://www.linkedin.com/in/yash-manghnani-4b7582217/"
       },
       {
         "name": "Hiten Neotia",
@@ -114,7 +117,8 @@
         "img": "/wp-content/uploads/2026/07/lead-management.webp",
         "experience": "1+ year",
         "specialization": "Content creation",
-        "highlight": "Handled 255 web and blog content pieces"
+        "highlight": "Handled 255 web and blog content pieces",
+        "linkedin": "https://www.linkedin.com/in/hiten-neotia/"
       }
     ],
     "_note": "Shown on the About Us page (team cards). Not shown on the home page."

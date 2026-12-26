@@ -754,3 +754,5 @@ main:has(.work-more) .wrap.narrow:has(>.c-card.prose>ul:only-child:not(.guide-li
 .author-box .p-meta{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .post-meta a,.person strong a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:560px){.author-box{flex-direction:column;align-items:flex-start}}
+.li-link{display:inline-block;margin-top:8px;padding:4px 0;font-size:14px;font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.author-links .li-link{margin:0;font-size:inherit;font-weight:inherit}

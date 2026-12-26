@@ -644,12 +644,13 @@ function hubArticles(rec) {
 // The page linked as "About Us" in the menu: home-style hero, every H2 section as a card grid (or one card for prose),
 // the team as person cards (data in content/home.json -> team), FAQs as open cards.
 const ABOUT_PATH = (CFG.nav.find((n) => /about/i.test(n.label)) || {}).href || "";
+const linkedIn = (p) => p.linkedin ? `<a class="li-link" href="${E(p.linkedin)}" target="_blank" rel="noopener" aria-label="${E(p.name)} on LinkedIn">LinkedIn profile</a>` : "";
 function teamSection(H) {
   const t = H.team;
   const people = t.people.map((p) => `<figure class="person">
   <img src="${E(rel(p.img))}" alt="${E(p.name)}, ${E(p.role)} at Openink Hub" loading="lazy" width="400" height="279">
   <figcaption><strong>${authorOf(p.name) ? `<a rel="author" href="${E(authorOf(p.name).path)}">${E(p.name)}</a>` : E(p.name)}</strong><span>${E(p.role)}</span>
-  ${p.experience ? `<ul class="p-meta"><li><b>${E(p.experience)}</b> experience</li><li><b>${E(p.specialization)}</b></li><li>${E(p.highlight)}</li></ul>` : ""}
+  ${p.experience ? `<ul class="p-meta"><li><b>${E(p.experience)}</b> experience</li><li><b>${E(p.specialization)}</b></li><li>${E(p.highlight)}</li></ul>` : ""}${linkedIn(p)}
   </figcaption></figure>`).join("");
   return `<section class="section section-alt" id="team"><div class="wrap">
   <div class="sec-head"><span class="eyebrow">Our team</span><h2 class="sec-title">${E(t.h2)}</h2><p>${E(t.intro)}</p></div>
@@ -1021,14 +1022,14 @@ function authorBox(rec) {
   if (!a) return "";
   return `<aside class="author-box" aria-label="About the author"><img src="${E(rel(a.img))}" alt="${E(a.name)}, ${E(a.role)} at Openink Hub" width="400" height="279" loading="lazy">
   <div><p class="author-name">Written by <a rel="author" href="${E(a.path)}">${E(a.name)}</a>, ${E(a.role)} at Openink Hub</p><p>${E(a.bio)}</p>${reviewerOf(rec) ? `<p>${reviewedBy(rec)}, ${E(reviewerOf(rec).role)}.</p>` : ""}
-  <p class="author-links"><a href="${E(a.path)}">All articles by this author</a><a href="/our-success-stories/">Our client work</a><a href="/editorial-policy/">Editorial policy</a></p></div></aside>`;
+  <p class="author-links"><a href="${E(a.path)}">All articles by this author</a>${linkedIn(a)}<a href="/our-success-stories/">Our client work</a><a href="/editorial-policy/">Editorial policy</a></p></div></aside>`;
 }
 /** <!--author:profile|topics|posts:Name--> markers on author pages */
 function authorParts(html) {
   return html.replace(/<!--author:(profile|topics|posts):([^>]+?)-->/g, (m, part, name) => {
     const a = authorOf(name);
     if (!a) return "";
-    if (part === "profile") return `<div class="author-box"><img src="${E(rel(a.img))}" alt="${E(a.name)}, ${E(a.role)} at Openink Hub" width="400" height="279"><div><ul class="p-meta"><li><b>Role:</b> ${E(a.role)}, Openink Hub</li><li><b>Experience:</b> ${E(a.experience)}</li><li><b>Focus:</b> ${E(a.specialization)}</li></ul></div></div>`;
+    if (part === "profile") return `<div class="author-box"><img src="${E(rel(a.img))}" alt="${E(a.name)}, ${E(a.role)} at Openink Hub" width="400" height="279"><div><ul class="p-meta"><li><b>Role:</b> ${E(a.role)}, Openink Hub</li><li><b>Experience:</b> ${E(a.experience)}</li><li><b>Focus:</b> ${E(a.specialization)}</li></ul>${linkedIn(a)}</div></div>`;
     if (part === "topics") return `<p>Topics: ${a.knowsAbout.map(E).join(", ")}.</p>`;
     const list = POSTS.filter((p) => p.author === name && !isCityPath(p.path) && !/-in-[a-z-]+\/$/.test(p.path) && !NOINDEX.has(p.path)).sort((x, y) => (y.date || "").localeCompare(x.date || "")).slice(0, 24);
     return `<ul>${list.map((p) => `<li><a href="${E(p.path)}">${E(stripTags(p.h1 || p.title))}</a></li>`).join("")}</ul>`;
