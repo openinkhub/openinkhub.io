@@ -84,7 +84,8 @@ const planLive = (p) => fs.existsSync(path.join(C, "pages", `${p.slug}.json`));
 const planLink = (p, text) => planLive(p) ? `<a href="/${p.slug}/">${text}</a>` : text;
 const brochureReady = (p) => fs.existsSync(path.join(ROOT, "static", ...p.brochure.split("/").filter(Boolean)));
 let BROCHURE_JS = false;
-// brochures that are not AI SEO plans: <div data-brochure-form="website"></div>; functions/api/brochure.js has the same keys
+// brochures that are not AI SEO plans; functions/api/brochure.js has the same keys.
+// rules.json brochure_pages says which service pages end with the download bar, and with which brochure ("all" = the AI SEO plans)
 const OTHER_BROCHURES = [{ key: "website", name: "Website Development", topic: "website development", brochure: "/brochures/openink-hub-website-development-brochure.pdf" }];
 function brochureForm(key, id = "brochure") {
   const other = OTHER_BROCHURES.find((p) => p.key === key), topic = other ? other.topic : "AI SEO";
@@ -102,20 +103,24 @@ fetch("${E(AIP.brochure_endpoint || "/api/brochure")}",{method:"POST",headers:{"
 if(r.ok){f.classList.add("bf-done");st.innerHTML="Thank you! We have emailed the brochure to "+d.email.replace(/</g,"")+". Check your inbox (and spam folder). You can also download it now: "+links(r)}
 else{st.innerHTML=(r.error||"Something went wrong. Please try again.")+(links(r)?" Download: "+links(r):"");b.disabled=false}},function(){st.textContent="Network error. Please try again.";b.disabled=false})})})();</script>`;
   BROCHURE_JS = true;
-  return `<form class="c-card brochure-form" data-brochure id="${E(id)}-form" novalidate>
-<h3>Download the ${topic} brochure${plans.length > 1 ? "s" : ""}</h3>
-<p>Enter your details and we will email the ${key ? `${other ? topic : `${E(plans[0].name)} plan`} brochure` : "brochures"} to you from info@openinkhub.io.</p>
+  const s = plans.length > 1 ? "s" : "", what = other ? topic : key ? `${E(plans[0].name)} ${topic} plan` : topic;
+  return `<form class="brochure-form" data-brochure id="${E(id)}-form" novalidate>
+<div class="bf-head"><h2>Download the ${what} brochure${s}</h2>
+<p>Scope of work, prices and terms, sent to your email as ${s ? "PDFs" : "a PDF"}.</p></div>
 ${pick}
+<div class="bf-row">
 <div class="field"><label for="${id}-name">Your name</label><input id="${id}-name" name="name" autocomplete="name" required minlength="2" maxlength="80"></div>
 <div class="field"><label for="${id}-email">Email</label><input id="${id}-email" name="email" type="email" autocomplete="email" required maxlength="120"></div>
 <div class="field"><label for="${id}-phone">Phone or WhatsApp</label><input id="${id}-phone" name="phone" type="tel" autocomplete="tel" required minlength="10" maxlength="20"></div>
+<button type="submit" class="btn btn-primary">Email me the brochure${s}</button>
+</div>
 <div class="bf-hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
-<div class="form-actions"><button type="submit" class="btn btn-primary">Email me the brochure${plans.length > 1 ? "s" : ""}${icon("arrow")}</button></div>
 <p class="bf-status" role="status" aria-live="polite"></p>
 <p class="form-note">We use these details only to send the brochure and to follow up about ${topic}. See our <a href="/privacy-policy/">privacy policy</a>.</p>
 </form>${js}`;
 }
-// markers in page content: <span data-plan="basic">Basic</span> -> link to the plan page; <div data-brochure-form="all|basic|…"></div> -> form
+const brochureBar = (key) => { const form = brochureForm(key === "all" ? null : key); return form ? `<section class="section brochure-bar" id="brochure"><div class="wrap">${form}</div></section>` : ""; };
+// markers in page content: <span data-plan="basic">Basic</span> -> link to the plan page
 // <div data-rate-cards="all|basic|…"></div> -> the plan rate cards, a comparison table and the terms, all from ai-seo-plans.json
 // (a plan key marks that plan as the page being read and leaves out the table; "cards" shows all plans without the table)
 function rateCards(key) {
@@ -128,8 +133,7 @@ function rateCards(key) {
 }
 function planMarkers(html) {
   return html.replace(/<span data-plan="([a-z]+)">([\s\S]*?)<\/span>/g, (m, k, t) => { const p = AIP.plans.find((x) => x.key === k); return p ? planLink(p, t) : t; })
-    .replace(/<div data-rate-cards="([a-z]+)"><\/div>/g, (m, k) => rateCards(k))
-    .replace(/<div data-brochure-form="([a-z]+)"><\/div>/g, (m, k) => k === "all" || OTHER_BROCHURES.some((p) => p.key === k) ? `<div id="brochure">${brochureForm(k === "all" ? null : k)}</div>` : brochureForm(k, `brochure-${k}`));
+    .replace(/<div data-rate-cards="([a-z]+)"><\/div>/g, (m, k) => rateCards(k));
 }
 // AI SEO platform (site-config ai_seo). On SEO / AEO / AIO / GEO / audit / on-page SEO pages the sign-up is the CTA:
 // first hero button, first button in the post box and the closing band, and the target of in-content links to the platform.
@@ -913,15 +917,6 @@ function serviceTpl(rec) {
   addWork(); // no FAQ / in-short section: add it at the end
   if (last.length) [out, tail] = [tail, out];
   out = checkCards(out); tail = checkCards(tail);
-  // "brochure_last": true in the page record: the brochure section goes to the end of the page; the sections after it swap background
-  let endSec = "";
-  if (rec.brochure_last) {
-    const secs = out.split(/(?=<section\b)/), at = secs.findIndex((x) => /id="brochure"|data-brochure-form/.test(x));
-    if (at >= 0) {
-      endSec = secs.splice(at, 1)[0].replace('class="section section-alt', 'class="section');
-      out = secs.map((x, i) => i < at ? x : /^<section class="section section-alt/.test(x) ? x.replace('class="section section-alt', 'class="section') : x.replace(/^<section class="section(?=[" ])/, '<section class="section section-alt')).join("");
-    }
-  }
   const k = kitFor(rec, body, false);
   const faqs = /asked questions|frequently/i.test(body) || contentHasFaq(body, rec.faqs) ? "" : faqBlock(rec.faqs);
   const crumb = len(rec.title) < 60 ? rec.title : wcut(stripTags(h1), 60);
@@ -941,7 +936,7 @@ function serviceTpl(rec) {
 </section>
 <!--seo:content-->${out}<!--/seo:content-->
 ${kitSection(k)}
-${serviceArticles(rec, rec.path === "/whatsapp-ai-chatbot/" ? 3 : 2)}${faqs}${tail ? `<!--seo:content-->${tail}<!--/seo:content-->` : ""}${endSec ? `<!--seo:content-->${endSec}<!--/seo:content-->` : ""}`, "is-page is-service");
+${serviceArticles(rec, rec.path === "/whatsapp-ai-chatbot/" ? 3 : 2)}${faqs}${tail ? `<!--seo:content-->${tail}<!--/seo:content-->` : ""}${(RULES.brochure_pages || {})[rec.path] ? brochureBar(RULES.brochure_pages[rec.path]) : ""}`, "is-page is-service");
 }
 
 function pageTpl(rec) {
@@ -977,7 +972,7 @@ function pageTpl(rec) {
 ${contact}
 <section class="section"><div class="wrap narrow prose"><!--seo:content-->${authorParts(hubGrids(localizeBody(main)))}<!--/seo:content--></div></section>${rec.type === "guide" ? `<section class="section section-tight"><div class="wrap narrow">${authorBox(rec)}</div></section>` : ""}${rec.plan_shared_html ? `<section class="section plan-shared"><div class="wrap narrow prose">${rec.plan_shared_html}</div></section>` : ""}
 ${ownFaq}${kitSection(kitFor(rec, body, legal))}
-${rec.plan ? `<section class="section section-alt" id="brochure"><div class="wrap narrow">${brochureForm(rec.plan)}</div></section>` : ""}${cityCompare(rec)}${hubArticles(rec)}${rec.plan ? "" : successCta(rec.path, "section section-alt")}${faqs}`, "is-page" + (legal ? " is-legal" : ""));
+${rec.plan ? brochureBar(rec.plan) : ""}${cityCompare(rec)}${hubArticles(rec)}${rec.plan ? "" : successCta(rec.path, "section section-alt")}${faqs}`, "is-page" + (legal ? " is-legal" : ""));
 }
 
 // "Read industry articles": 1-2 blog posts on each service page, taken from the posts that link to that service

@@ -737,6 +737,21 @@
     "/ai-blog-article-writing/": "/artificial-intelligence-optimization/",
     "/social-media-optimization/": "/best-seo-services-in-india/"
   },
+  "brochure_pages": {
+    "_note": "service page -> brochure shown in the download bar at the end of the page: all (AI SEO plans) or website",
+    "/best-on-page-seo-services/": "all",
+    "/best-seo-services-in-india/": "all",
+    "/best-answer-engine-optimization-services/": "all",
+    "/generative-engine-optimization/": "all",
+    "/artificial-intelligence-optimization/": "all",
+    "/google-my-business/": "all",
+    "/ai-blog-article-writing/": "all",
+    "/high-quality-backlinks/": "all",
+    "/social-media-optimization/": "all",
+    "/report/": "all",
+    "/website-design-agency/": "website",
+    "/up-fsda-pharmacy-website-rule/": "website"
+  },
   "service_article_picks": {
     "_note": "service page -> posts shown under 'Read industry articles' (in this order), instead of the automatic pick",
     "/high-quality-backlinks/": [
