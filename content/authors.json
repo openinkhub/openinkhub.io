@@ -33,7 +33,8 @@
     "_note": "Reviewer named on articles and guides (confirmed by the owner, 2026-12-26). skip_sources: pages published without that review; remove the entry once they have been reviewed. skip_paths: single articles not reviewed yet.",
     "reviewer": "Tanya Raj",
     "skip_sources": [
-      "seo-company-posts"
+      "seo-company-posts",
+      "city-service-posts"
     ],
     "skip_paths": [
       "/website-optimization/",

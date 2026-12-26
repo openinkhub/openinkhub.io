@@ -31,6 +31,7 @@ function nearLink(s) {
   const name = s.replace(/-/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
   if (own.has(s)) return `<a href="/${own.get(s)}/">SEO company in ${name}</a>`;
   const old = `/best-seo-agency-in-${s}/`;
+  if (RETIRED.get(old)?.startsWith("/digital-marketing-")) return `<a href="${RETIRED.get(old)}">Digital marketing in ${name}</a>`;
   if (RETIRED.has(old)) return `<a href="${RETIRED.get(old)}">${name} website development guide</a>`;
   if (!fs.existsSync(path.join(PAGES, `best-seo-agency-in-${s}.json`))) throw new Error(`unknown nearby city ${s}`);
   return `<a href="${old}">${name} SEO guide</a>`;

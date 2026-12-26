@@ -188,7 +188,7 @@ function orderLink(rec, html) {
   const page = (ON.pages || {})[rec.path] || plainText(rec.title || "");
   return html.replace(ORDER, (a) => a.includes("wa.me") ? a : swap(a, page));
 }
-const isCityPath = (p) => /^\/(best-seo-agency|seo-company)-in-/.test(p);
+const isCityPath = (p) => /^\/(best-seo-agency|seo-company|digital-marketing-(?:company|agency)|whatsapp-marketing)-in-/.test(p);
 const CITY_OF = new Map();
 if (fs.existsSync(path.join(C, "city-posts"))) for (const f of fs.readdirSync(path.join(C, "city-posts")).filter((x) => x.endsWith(".json")))
   for (const c of [].concat(load(path.join(C, "city-posts", f)))) CITY_OF.set(`/${c.file}/`, c);

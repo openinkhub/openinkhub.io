@@ -106,9 +106,7 @@ function desc(c, term) {
 
 // hand-set titles where the automatic angle reads poorly (same search phrase the data picks)
 const OVERRIDES = {
-  "best-seo-agency-in-allahabad": `Prayagraj SEO Company: Coaching & Hostels in ${YEAR}`,
   "best-seo-agency-in-bareilly": `Bareilly SEO Company for Crafts & Retail in ${YEAR}`,
-  "best-seo-agency-in-bilaspur": `Bilaspur SEO Company: Legal, Trade & B2B in ${YEAR}`,
   "best-seo-agency-in-chandigarh": `SEO Company in Chandigarh: Tricity & Immigration in ${YEAR}`,
   "best-seo-agency-in-kota": `Top SEO Company in Kota: Coaching & Hostels in ${YEAR}`,
   "best-seo-agency-in-shimla": `Top SEO Agency in Shimla: Hotels & Apples in ${YEAR}`,
