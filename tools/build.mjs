@@ -84,8 +84,11 @@ const planLive = (p) => fs.existsSync(path.join(C, "pages", `${p.slug}.json`));
 const planLink = (p, text) => planLive(p) ? `<a href="/${p.slug}/">${text}</a>` : text;
 const brochureReady = (p) => fs.existsSync(path.join(ROOT, "static", ...p.brochure.split("/").filter(Boolean)));
 let BROCHURE_JS = false;
+// brochures that are not AI SEO plans: <div data-brochure-form="website"></div>; functions/api/brochure.js has the same keys
+const OTHER_BROCHURES = [{ key: "website", name: "Website Development", topic: "website development", brochure: "/brochures/openink-hub-website-development-brochure.pdf" }];
 function brochureForm(key, id = "brochure") {
-  const plans = key ? AIP.plans.filter((p) => p.key === key) : AIP.plans.filter(brochureReady);
+  const other = OTHER_BROCHURES.find((p) => p.key === key), topic = other ? other.topic : "AI SEO";
+  const plans = other ? [other] : key ? AIP.plans.filter((p) => p.key === key) : AIP.plans.filter(brochureReady);
   if (!plans.length || !plans.every(brochureReady)) return "";
   const pick = key ? `<input type="hidden" name="plan" value="${E(key)}">`
     : `<fieldset class="field bf-plans"><legend>Which brochures?</legend>${plans.map((p) => `<label class="bf-check"><input type="checkbox" name="plan" value="${E(p.key)}" checked> ${E(p.name)} (from ${E(p.price)}*)</label>`).join("")}</fieldset>`;
@@ -100,8 +103,8 @@ if(r.ok){f.classList.add("bf-done");st.innerHTML="Thank you! We have emailed the
 else{st.innerHTML=(r.error||"Something went wrong. Please try again.")+(links(r)?" Download: "+links(r):"");b.disabled=false}},function(){st.textContent="Network error. Please try again.";b.disabled=false})})})();</script>`;
   BROCHURE_JS = true;
   return `<form class="c-card brochure-form" data-brochure id="${E(id)}-form" novalidate>
-<h3>Download the AI SEO brochure${plans.length > 1 ? "s" : ""}</h3>
-<p>Enter your details and we will email the ${key ? `${E(plans[0].name)} plan brochure` : "brochures"} to you from info@openinkhub.io.</p>
+<h3>Download the ${topic} brochure${plans.length > 1 ? "s" : ""}</h3>
+<p>Enter your details and we will email the ${key ? `${other ? topic : `${E(plans[0].name)} plan`} brochure` : "brochures"} to you from info@openinkhub.io.</p>
 ${pick}
 <div class="field"><label for="${id}-name">Your name</label><input id="${id}-name" name="name" autocomplete="name" required minlength="2" maxlength="80"></div>
 <div class="field"><label for="${id}-email">Email</label><input id="${id}-email" name="email" type="email" autocomplete="email" required maxlength="120"></div>
@@ -109,7 +112,7 @@ ${pick}
 <div class="bf-hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
 <div class="form-actions"><button type="submit" class="btn btn-primary">Email me the brochure${plans.length > 1 ? "s" : ""}${icon("arrow")}</button></div>
 <p class="bf-status" role="status" aria-live="polite"></p>
-<p class="form-note">We use these details only to send the brochure and to follow up about AI SEO. See our <a href="/privacy-policy/">privacy policy</a>.</p>
+<p class="form-note">We use these details only to send the brochure and to follow up about ${topic}. See our <a href="/privacy-policy/">privacy policy</a>.</p>
 </form>${js}`;
 }
 // markers in page content: <span data-plan="basic">Basic</span> -> link to the plan page; <div data-brochure-form="all|basic|…"></div> -> form
@@ -126,7 +129,7 @@ function rateCards(key) {
 function planMarkers(html) {
   return html.replace(/<span data-plan="([a-z]+)">([\s\S]*?)<\/span>/g, (m, k, t) => { const p = AIP.plans.find((x) => x.key === k); return p ? planLink(p, t) : t; })
     .replace(/<div data-rate-cards="([a-z]+)"><\/div>/g, (m, k) => rateCards(k))
-    .replace(/<div data-brochure-form="([a-z]+)"><\/div>/g, (m, k) => k === "all" ? `<div id="brochure">${brochureForm(null)}</div>` : brochureForm(k, `brochure-${k}`));
+    .replace(/<div data-brochure-form="([a-z]+)"><\/div>/g, (m, k) => k === "all" || OTHER_BROCHURES.some((p) => p.key === k) ? `<div id="brochure">${brochureForm(k === "all" ? null : k)}</div>` : brochureForm(k, `brochure-${k}`));
 }
 // AI SEO platform (site-config ai_seo). On SEO / AEO / AIO / GEO / audit / on-page SEO pages the sign-up is the CTA:
 // first hero button, first button in the post box and the closing band, and the target of in-content links to the platform.
