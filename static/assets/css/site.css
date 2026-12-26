@@ -721,3 +721,14 @@ ul.guide-links,.c-card ul.guide-links,.prose ul.guide-links{list-style:none;marg
 .post .home-faq .sec-title,.is-page .home-faq .sec-title{font-size:clamp(1.6rem,3vw,2.2rem)}
 .faq-after{margin-top:22px}.faq-after p{margin:0 0 .6em}
 .post>.wrap:last-child{padding-block:32px}
+/* single yearly plan card (WhatsApp page) */
+.wrap.narrow:has(.wa-plan){max-width:var(--wrap)}
+.c-card.prose:has(.wa-plan){background:none;border:0;box-shadow:none;padding:0}
+.prose .wa-plan{display:block;margin:0}
+.prose .wa-plan .svc-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 40px;align-items:center;padding:30px 34px;border:2px solid var(--blue)}
+.prose .wa-plan .svc-card h3{margin:0;font-size:1.25rem}
+.prose .wa-plan .svc-card .price{grid-column:1;margin:0}
+.prose .wa-plan .price strong{font-size:38px}
+.prose .wa-plan .svc-card .spec{grid-column:2;grid-row:1/3;margin:0;font-size:16px}
+.prose .wa-plan .svc-card .spec+.btn{grid-column:3;grid-row:1/3;margin:0;align-self:center;padding:14px 28px;font-size:16px}
+@media (max-width:760px){.prose .wa-plan .svc-card{display:flex;align-items:stretch;gap:12px;padding:24px 22px}.prose .wa-plan .svc-card .spec+.btn{align-self:stretch}}
