@@ -61,7 +61,7 @@ async function capture(site) {
     if ((info.text || "").length < 300) { await sleep(8000); info = await read(); }
     await sleep(1500);
     // error / parked / empty / default-install pages are not shown as a "success story"
-    const bad = /(404|not found|502|503|bad gateway|service unavailable|domain .*(for sale|parked|expired)|this site can.t be reached|account suspended|coming soon|under construction|index of \/)/i;
+    const bad = /(\b403\b|forbidden|access denied|too many requests|\b404\b|not found|\b50[0234]\b|bad gateway|service unavailable|domain .*(for sale|parked|expired)|this site can.t be reached|account suspended|coming soon|under construction|index of \/)/i;
     if (!info.text || info.text.length < 40) return { ok: false, why: "blank page", info };
     if (/checking your browser|just a moment/i.test(info.text)) return { ok: false, why: "browser check screen", info };
     if (bad.test(info.title || "") || bad.test(info.text.slice(0, 200))) return { ok: false, why: "error or parked page", info };

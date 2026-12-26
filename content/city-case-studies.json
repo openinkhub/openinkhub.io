@@ -1,6 +1,6 @@
 {
   "_note": "Client case studies on city pages, keyed by page path. Facts (services, screenshot, PageSpeed scores, referring domains) come from the matching work item in content/home.json (by url); only the story text lives here. Rendered by tools/case-studies.mjs into the page content, before the FAQ heading. Only real clients, only facts we can show.",
-  "/best-seo-agency-in-bhubaneswar/": {
+  "/seo-company-in-bhubaneswar/": {
     "url": "https://skyyriderelectric.com/",
     "place": "Bhubaneswar",
     "h2": "Bhubaneswar case study: Skyy Rider Electric",

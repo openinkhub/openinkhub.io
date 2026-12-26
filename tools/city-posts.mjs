@@ -263,6 +263,7 @@ function render(c, img) {
   const near = (c.near || []).map((s) => {
     // a nearby city whose guide was retired (content/seo/retired.json) links to the page it moved to
     const moved = RETIRED.get(`/best-seo-agency-in-${s}/`);
+    if (moved?.startsWith("/seo-company-in-")) return `<a href="${moved}">${E(s.replace(/-/g, " ").replace(/\b\w/g, (m) => m.toUpperCase()))} SEO guide</a>`;
     if (moved) {
       const name = s === "tiruchirappalli" ? "Trichy" : s.replace(/-/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
       return `<a href="${moved}">${E(name)} website development guide</a>`;

@@ -336,6 +336,114 @@
       "to": "/our-success-stories/",
       "code": 301,
       "why": "2026-12-14: old WordPress theme demo post reported as 404 in Search Console; nearest page is our client case studies"
+    },
+    {
+      "from": "/best-seo-agency-in-ahmedabad/",
+      "to": "/seo-company-in-ahmedabad/",
+      "code": 301,
+      "why": "crawled, not indexed: rebuilt with new content (2026-12-26)"
+    },
+    {
+      "from": "/best-seo-agency-in-ambala/",
+      "to": "/seo-company-in-ambala/",
+      "code": 301,
+      "why": "crawled, not indexed: rebuilt with new content (2026-12-26)"
+    },
+    {
+      "from": "/best-seo-agency-in-bhubaneswar/",
+      "to": "/seo-company-in-bhubaneswar/",
+      "code": 301,
+      "why": "crawled, not indexed: rebuilt with new content (2026-12-26)"
+    },
+    {
+      "from": "/best-seo-agency-in-chandigarh/",
+      "to": "/seo-company-in-chandigarh/",
+      "code": 301,
+      "why": "crawled, not indexed: rebuilt with new content (2026-12-26)"
+    },
+    {
+      "from": "/best-seo-agency-in-erode/",
+      "to": "/seo-company-in-erode/",
+      "code": 301,
+      "why": "crawled, not indexed: rebuilt with new content (2026-12-26)"
+    },
+    {
+      "from": "/best-seo-agency-in-faridabad/",
+      "to": "/seo-company-in-faridabad/",
+      "code": 301,
+      "why": "crawled, not indexed: rebuilt with new content (2026-12-26)"
+    },
+    {
+      "from": "/best-seo-agency-in-hisar/",
+      "to": "/seo-company-in-hisar/",
+      "code": 301,
+      "why": "crawled, not indexed: rebuilt with new content (2026-12-26)"
+    },
+    {
+      "from": "/best-seo-agency-in-jabalpur/",
+      "to": "/seo-company-in-jabalpur/",
+      "code": 301,
+      "why": "crawled, not indexed: rebuilt with new content (2026-12-26)"
+    },
+    {
+      "from": "/best-seo-agency-in-jalandhar/",
+      "to": "/seo-company-in-jalandhar/",
+      "code": 301,
+      "why": "crawled, not indexed: rebuilt with new content (2026-12-26)"
+    },
+    {
+      "from": "/best-seo-agency-in-kanpur/",
+      "to": "/seo-company-in-kanpur/",
+      "code": 301,
+      "why": "crawled, not indexed: rebuilt with new content (2026-12-26)"
+    },
+    {
+      "from": "/best-seo-agency-in-nashik/",
+      "to": "/seo-company-in-nashik/",
+      "code": 301,
+      "why": "crawled, not indexed: rebuilt with new content (2026-12-26)"
+    },
+    {
+      "from": "/best-seo-agency-in-panchkula/",
+      "to": "/seo-company-in-panchkula/",
+      "code": 301,
+      "why": "crawled, not indexed: rebuilt with new content (2026-12-26)"
+    },
+    {
+      "from": "/best-seo-agency-in-patna/",
+      "to": "/seo-company-in-patna/",
+      "code": 301,
+      "why": "crawled, not indexed: rebuilt with new content (2026-12-26)"
+    },
+    {
+      "from": "/best-seo-agency-in-rajkot/",
+      "to": "/seo-company-in-rajkot/",
+      "code": 301,
+      "why": "crawled, not indexed: rebuilt with new content (2026-12-26)"
+    },
+    {
+      "from": "/best-seo-agency-in-thane/",
+      "to": "/seo-company-in-thane/",
+      "code": 301,
+      "why": "crawled, not indexed: rebuilt with new content (2026-12-26)"
+    },
+    {
+      "from": "/best-seo-agency-in-thanjavur/",
+      "to": "/seo-company-in-thanjavur/",
+      "code": 301,
+      "why": "crawled, not indexed: rebuilt with new content (2026-12-26)"
+    },
+    {
+      "from": "/best-seo-agency-in-udaipur/",
+      "to": "/seo-company-in-udaipur/",
+      "code": 301,
+      "why": "crawled, not indexed: rebuilt with new content (2026-12-26)"
+    },
+    {
+      "from": "/best-seo-agency-in-vadodara/",
+      "to": "/seo-company-in-vadodara/",
+      "code": 301,
+      "why": "crawled, not indexed: rebuilt with new content (2026-12-26)"
     }
   ]
 }

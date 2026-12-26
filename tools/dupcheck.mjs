@@ -14,7 +14,7 @@ const PAGES = path.join(ROOT, "content", "pages");
 const limit = Number(process.argv[2]) || 0;
 const recs = fs.readdirSync(PAGES).filter((n) => n.endsWith(".json"))
   .map((n) => JSON.parse(fs.readFileSync(path.join(PAGES, n), "utf8")))
-  .filter((r) => r.content_source === "city-posts");
+  .filter((r) => ["city-posts", "seo-company-posts"].includes(r.content_source));
 
 const words = (h) => h.replace(/<[^>]+>/g, " ").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter(Boolean);
 const shingles = (w) => { const s = new Set(); for (let i = 0; i + 8 <= w.length; i++) s.add(w.slice(i, i + 8).join(" ")); return s; };

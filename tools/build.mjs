@@ -184,14 +184,15 @@ function orderLink(rec, html) {
   const page = (ON.pages || {})[rec.path] || plainText(rec.title || "");
   return html.replace(ORDER, (a) => a.includes("wa.me") ? a : swap(a, page));
 }
+const isCityPath = (p) => /^\/(best-seo-agency|seo-company)-in-/.test(p);
 const CITY_OF = new Map();
 if (fs.existsSync(path.join(C, "city-posts"))) for (const f of fs.readdirSync(path.join(C, "city-posts")).filter((x) => x.endsWith(".json")))
   for (const c of [].concat(load(path.join(C, "city-posts", f)))) CITY_OF.set(`/${c.file}/`, c);
 function cityCompare(rec) {
   if (!CMP) return "";
-  const slug = (/^\/best-seo-agency-in-([a-z-]+)\/$/.exec(rec.path) || [])[1];
+  const slug = (/^\/(?:best-seo-agency|seo-company)-in-([a-z-]+)\/$/.exec(rec.path) || [])[1];
   if (!slug) return "";
-  const c = CITY_OF.get(rec.path);
+  const c = CITY_OF.get(rec.path) || (rec.state && { city: rec.citylabel, state: rec.state });
   const local = CMP.cities && CMP.cities[rec.path];
   const key = CMP.metros[slug] ? slug : c && CMP.state_metro[c.state];
   const m = local && local.length >= 2 && c ? { city: c.city, agencies: local, here: true } : key && CMP.metros[key];
@@ -594,7 +595,7 @@ const NO_KIT = new Set(["ai-tools", "up-fsda-pharmacy-website-rule"]); // every 
 // already has its own steps, sources and examples. Blog posts and guides use the blog title year (2027).
 const TY = RULES.titleYear || {};
 const kitFor = (rec, body, legal) => {
-  if (!RULES.autofix.topicKits || legal || NO_KIT.has(rec.path.replace(/^\/+|\/+$/g, "")) || rec.content_source === "city-posts" || /^\/(best-)?seo-agency-in-/.test(rec.path)) return "";
+  if (!RULES.autofix.topicKits || legal || NO_KIT.has(rec.path.replace(/^\/+|\/+$/g, "")) || rec.content_source === "city-posts" || /^\/(best-)?seo-(agency|company)-in-/.test(rec.path)) return "";
   const blog = TY.blogYear && (TY.blogTypes || ["post", "guide"]).includes(rec.type);
   return kitHtml(rec, body, { ...KITS, year: blog ? TY.blogYear : TY.year || KITS.year });
 };
@@ -979,8 +980,8 @@ function serviceArticles(rec, n = 2) {
   let pool = fixed ? fixed.map((u) => POSTS.find((p) => p.path === u)).filter(Boolean) : forSvc(rec.path);
   if (!pool.length && SA[rec.path]) pool = forSvc(SA[rec.path]);
   if (!pool.length) return "";
-  if (!fixed) pool.sort((a, b) => (a.path.includes("best-seo-agency-in-") - b.path.includes("best-seo-agency-in-")) || (b.date || "").localeCompare(a.date || ""));
-  const city = (p) => p.path.includes("best-seo-agency-in-");
+  if (!fixed) pool.sort((a, b) => (isCityPath(a.path) - isCityPath(b.path)) || (b.date || "").localeCompare(a.date || ""));
+  const city = (p) => isCityPath(p.path);
   const picks = [...pool.filter((p) => !city(p) && !ART_USED.has(p.path)), ...pool.filter((p) => !city(p) && ART_USED.has(p.path)), ...pool.filter(city)].slice(0, fixed ? fixed.length : n); // a fixed list is shown in full
   picks.forEach((p) => ART_USED.add(p.path));
   const cat = (picks[0].categories || []).find((c) => c.path !== "/category/best-seo-content-agency/") || picks[0].categories?.[0];
@@ -1000,7 +1001,7 @@ function related(rec, n = 3) {
     if (near.length >= n) return near.slice(0, n);
   }
   // prefer non-city articles, oldest first (matches the original ordering)
-  pool.sort((a, b) => (a.path.includes("best-seo-agency-in-") - b.path.includes("best-seo-agency-in-")) ||
+  pool.sort((a, b) => (isCityPath(a.path) - isCityPath(b.path)) ||
     (a.date || "").localeCompare(b.date || ""));
   return pool.length ? pool.slice(0, n) : POSTS.filter((p) => p.path !== rec.path).slice(0, n);
 }
@@ -1288,7 +1289,7 @@ function homeTpl(rec) {
   const sol = H.solutions.links.map((l) => `<a class="sol-link" href="${E(l.href)}">${E(l.label)}${icon("arrow")}</a>`).join("");
   const faqItems = RULES.autofix.plainFaq ? `<div class="faq-list">${H.faq.items.map((f) => `<div class="faq-card"><h3>${E(f.q)}</h3><div class="faq-a"><p>${f.a}</p></div></div>`).join("")}</div>`
     : H.faq.items.map((f) => `<details class="faq"><summary>${E(f.q)}</summary><div class="faq-a"><p>${f.a}</p></div></details>`).join("");
-  const latest = POSTS.filter((p) => !p.path.includes("best-seo-agency-in-")).slice(0, 3).map(postCard).join("");
+  const latest = POSTS.filter((p) => !isCityPath(p.path)).slice(0, 3).map(postCard).join("");
   const blogCat = CATS.find((c) => c.slug === "best-seo-content-agency")?.path || "/";
   return document_(rec, (RULES.autofix.linkText ? (h) => fixLinks(h, titleOf) : (h) => h)(`<!--seo:content--><section class="hero">
   <div class="hero-bg" aria-hidden="true"></div>

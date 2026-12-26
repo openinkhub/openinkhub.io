@@ -61,6 +61,9 @@ const PLAIN = [
 const TARGET = /optimi[sz]|generativ|artificial intelligence|utili[sz]|additionally|approximately|demonstrat|facilitat|functionalit|methodolog|comprehensive|significantly|consequently|numerous|sophisticated|optimal|maximi[sz]|minimi[sz]|eliminat|seamless|leverag|enhanc|opportunit|immediately|frequently|necessary|primarily|currently|previously|effectively|personali[sz]|revolutioni|innovative|individuals|communicate|various|manpower|chairman|mankind|man-hours|AI assistants|digital|information|manufacturer|important|accurate|documentation|certifications/i;
 const caseLike = (src, rep) => (ACR.has(rep.split(/[\s-]/)[0]) || !/^[A-Z]/.test(src) ? rep : rep.charAt(0).toUpperCase() + rep.slice(1));
 
+/** Posts whose wording is edited by hand: no automatic word swaps or sentence splits. */
+const HAND_WRITTEN = new Set(["seo-company-posts"]);
+
 /** Simplify one plain-text string, keeping protected phrases (keyphrases) unchanged. */
 export function simplifyText(text, protect = []) {
   if (!TARGET.test(text)) return text;
@@ -75,7 +78,8 @@ export function simplifyText(text, protect = []) {
   for (const [re, rep] of PLAIN) t = t.replace(re, (m, ...g) => caseLike(m, typeof rep === "function" ? rep(m, ...g) : rep));
   t = t.replace(/\b([A-Z]{2,4})\s*\(\1\)/g, "$1")          // "AEO (AEO)"
     .replace(/\bAI(?:\s+AI)+\b/g, "AI")                     // "AI AI"
-    .replace(/\ban (AI|AEO|AIO)\b/g, "an $1").replace(/\ba (AEO|AIO)\b/g, "an $1");
+    .replace(/\ban (AI|AEO|AIO)\b/g, "an $1").replace(/\ba (AEO|AIO)\b/g, "an $1")
+    .replace(/\b([Aa])n (?=(?:tuned|correct|maker|key|better|best|big|full|chance|quick|main|need|clear|simple|smooth|many|now)\b)/g, "$1 "); // "an accurate" -> "a correct"
   return t.replace(/\u0001(\d+)\u0001/g, (_, i) => keep[+i]);
 }
 
@@ -87,7 +91,7 @@ export function simplifyHtml(html, protect = []) {
 }
 
 export function simpleWords(rec, fixes, cfg = {}) {
-  if (cfg.enabled === false) return;
+  if (cfg.enabled === false || HAND_WRITTEN.has(rec.content_source)) return;
   const protect = [rec.keyphrase, ...(rec.keyphrase_secondary || []), ...(cfg.keep || [])].filter(Boolean);
   const before = rec.content_html;
   rec.content_html = simplifyHtml(rec.content_html, protect);
@@ -111,12 +115,13 @@ export function simpleWords(rec, fixes, cfg = {}) {
  *  or ", and <new subject>". Both halves must keep at least 7 words. Applied to <p> and <li> text. */
 const SUBJ = "we|you|it|they|this|that|these|those|our|your|their|the|a|an|many|most|each|every|search|google|customers|users|businesses|companies|ai|people|teams|buyers|visitors|clients";
 export function shortSentences(rec, fixes, maxWords = 22) {
+  if (HAND_WRITTEN.has(rec.content_source)) return;
   let n = 0;
   const wc = (s) => wordsIn(s);
   const cap = (s) => s.replace(/^(\s*(?:<[^>]+>\s*)*)([a-z])/, (m, pre, ch) => pre + ch.toUpperCase());
   const splitOne = (sent) => {
     if (wc(sent) <= maxWords) return [sent];
-    const re = new RegExp(`(;\\s+|\\s+[—–]\\s+|,\\s+but\\s+|,\\s+so\\s+|,\\s+while\\s+|,\\s+which\\s+(?=(?:is|are|helps|help|means|makes|gives|lets|keeps|saves|turns|builds|brings|improves|reduces)\\b)|,\\s+and\\s+(?=(?:${SUBJ})\\b))`, "gi");
+    const re = new RegExp(`((?<!&#?\\w{1,8});\\s+|\\s+[—–]\\s+|,\\s+but\\s+|,\\s+so\\s+|,\\s+while\\s+|,\\s+which\\s+(?=(?:is|are|helps|help|means|makes|gives|lets|keeps|saves|turns|builds|brings|improves|reduces)\\b)|,\\s+and\\s+(?=(?:${SUBJ})\\b))`, "gi");
     const cands = [];
     for (const m of sent.matchAll(re)) {
       const before = sent.slice(0, m.index);
