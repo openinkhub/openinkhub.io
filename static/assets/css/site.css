@@ -696,3 +696,11 @@ main :is(p, li, td, dd, small, blockquote) a:not([class]):hover{text-decoration-
 .prose .web-rates .price strong{font:800 28px/1.1 var(--f-head);color:var(--ink)}
 .prose .web-rates .svc-card .spec{font-size:14.5px;margin-bottom:8px}
 .prose .web-rates .svc-card .spec+.btn{margin-top:auto}
+
+/* ---- home page: FAQ and guide cards use the full page width ---- */
+.home-faq{padding-block:64px}.home-faq .faq-list{grid-template-columns:repeat(3,1fr)}.home-faq .faq-card:first-child{grid-column:1/-1}
+.home-kit{max-width:var(--wrap);display:grid;grid-template-columns:1fr 1fr;gap:22px;padding-top:64px}
+.home-kit .c-card{margin:0;padding:24px 26px;min-width:0}.home-kit .c-card h2{font-size:1.4rem;margin:0 0 14px}
+.home-kit ol.steps{gap:8px;margin:0}.home-kit ol.steps li{padding-block:10px;font-size:15.5px}
+@media (max-width:900px){.home-faq .faq-list,.home-kit{grid-template-columns:1fr}}
+.sol-link:last-child:nth-child(odd),.home-kit .stat-grid li:last-child:nth-child(odd){grid-column:1/-1}

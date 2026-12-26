@@ -62,8 +62,8 @@
     ]
   },
   "era": {
-    "h2": "2026: the tipping point of the modern AI era",
-    "intro": "Search has already split in two — the results page, and the answer an AI assistant gives instead of it. 2026 is the year that second path stopped being optional.",
+    "h2": "2027: the tipping point of the modern AI era",
+    "intro": "Search has already split in two — the results page, and the answer an AI assistant gives instead of it. 2027 is the year that second path stops being optional.",
     "items": [
       {
         "title": "AI Search Has Crossed the Threshold",
@@ -77,28 +77,8 @@
         "title": "Early Movers Compound the Advantage",
         "text": "As a result, brands optimizing for AI search now build authority and citation history that's far harder for competitors to catch up on later."
       }
-    ]
-  },
-  "mission": {
-    "h2": "Building the Future of Marketing Automation",
-    "paras": [
-      "To give startups and small firms big-company SEO, AEO, GEO and AIO on one AI platform. So every business can be found, trusted and chosen on Google and in AI search, without a dozen separate tools.",
-      "We're not just building a product — we're defining the standard for intelligent SME business processes worldwide. Ultimately, we want every business to have smart, low-cost automation and to be easy to find in every search and AI tool."
     ],
-    "items": [
-      {
-        "title": "Proven Team",
-        "text": "Experts in design, development, and AI search, building the Openink ecosystem since the company was founded in April 2026."
-      },
-      {
-        "title": "Scalable Technology",
-        "text": "A proprietary engine built to grow with every client's ambitions."
-      },
-      {
-        "title": "Massive Market",
-        "text": "400 million SMEs worldwide seeking automation that actually works."
-      }
-    ]
+    "tagline": "Automate. Engage. Optimize."
   },
   "team": {
     "h2": "Meet the Experts Driving Your Digital Growth",
@@ -141,11 +121,12 @@
   },
   "platform": {
     "h2": "Complete AI Solutions for Digital Growth",
-    "text": "Achieve sustainable digital growth with a complete suite of AI-powered business solutions. Automate marketing, customer chats, leads, hiring and daily work from one smart platform. It covers SEO, WhatsApp, Google Business Profile, workflows, AI chatbots, HRMS, ATS, social media, blogs and brand audits.",
+    "text": "Achieve sustainable digital growth with a complete suite of AI-powered business solutions. Automate marketing, customer chats, leads, hiring and daily work from one smart platform. It covers WhatsApp automation, website development, AI SEO, social media and AI tools.",
     "cta": {
       "label": "Explore the Platform",
       "href": "/best-seo-services-in-india/"
-    }
+    },
+    "tagline": "Automate. Engage. Optimize."
   },
   "testimonials": {
     "h2": "People That Trust Us",
@@ -230,64 +211,28 @@
     ]
   },
   "solutions": {
-    "h2": "Automate. Engage. Optimize.",
+    "h2": "Our five services",
     "text": "Openink Hub is an AI-powered growth engine and all-in-one automation platform built for startups and SMEs. In addition, it joins full search work with business automation, so brands can grow on Google and in AI tools.",
     "links": [
       {
-        "label": "WhatsApp AI Automation",
+        "label": "WhatsApp Automation",
         "href": "/whatsapp-ai-chatbot/"
       },
       {
-        "label": "Search Engine Optimization",
+        "label": "Website Development",
+        "href": "/website-design-agency/"
+      },
+      {
+        "label": "AI SEO",
         "href": "/best-on-page-seo-services/"
-      },
-      {
-        "label": "Google Business Profile Optimization",
-        "href": "/google-my-business/"
-      },
-      {
-        "label": "AI Voice Agent",
-        "href": "/ai-voice-agent/"
-      },
-      {
-        "label": "Human Resource Management Software",
-        "href": "/human-resources-management/"
-      },
-      {
-        "label": "Enterprise Brand AI SEO Audit",
-        "href": "/best-seo-audit-tools/"
       },
       {
         "label": "Social Media Optimization",
         "href": "/social-media-optimization/"
       },
       {
-        "label": "Application Tracking System",
-        "href": "/application-tracking-system/"
-      },
-      {
-        "label": "Artificial Intelligence Optimization",
-        "href": "/artificial-intelligence-optimization/"
-      },
-      {
-        "label": "Answer Engine Optimization",
-        "href": "/best-answer-engine-optimization-services/"
-      },
-      {
-        "label": "Generative Engine Optimization",
-        "href": "/generative-engine-optimization/"
-      },
-      {
-        "label": "AI Blog Post",
-        "href": "/best-ai-writing-tools-for-bloggers/"
-      },
-      {
-        "label": "High Authority Backlinks",
-        "href": "/high-quality-backlinks/"
-      },
-      {
-        "label": "Website Development",
-        "href": "/website-design-agency/"
+        "label": "AI Tools",
+        "href": "/ai-tools/"
       }
     ]
   },

@@ -1228,7 +1228,7 @@ q.addEventListener("input",f);c.addEventListener("change",f);})();</script>`, "i
 function homeTpl(rec) {
   // plain words on the home page too (home.json is not a page record), keeping the home keyphrase
   if (RULES.autofix.simpleWords && !HOME._simple) {
-    const keep = [rec.keyphrase, ...(rec.keyphrase_secondary || [])].filter(Boolean);
+    const keep = [rec.keyphrase, ...(rec.keyphrase_secondary || []), "Automate. Engage. Optimize.", "Social Media Optimization"].filter(Boolean);
     const walk = (o) => { for (const [k, v] of Object.entries(o)) { if (k === "_note" || /^(href|url|link|src|path|icon|img|image)$/i.test(k)) continue; if (typeof v === "string") { if (!/^(\/|https?:|#|mailto:|tel:)/.test(v)) o[k] = simplifyHtml(v, keep); } else if (v && typeof v === "object") walk(v); } };
     walk(HOME); HOME._simple = true;
   }
@@ -1238,7 +1238,6 @@ function homeTpl(rec) {
   const services = H.services.items.map((s) => `<article class="svc-card"><div class="svc-ico">${icon(s.icon)}</div><h3>${E(s.title)}</h3>
 <p>${E(s.text)}</p><a class="link-arrow" href="${E(s.href)}">${E(s.cta)}${icon("arrow")}</a></article>`).join("");
   const era = H.era.items.map((x, i) => `<div class="era-item"><span class="num">0${i + 1}</span><h3>${E(x.title)}</h3><p>${E(x.text)}</p></div>`).join("");
-  const missionItems = H.mission.items.map((x) => `<li>${icon("check")}<div><strong>${E(x.title)}</strong><span>${E(x.text)}</span></div></li>`).join("");
   const testi = H.testimonials.items.map((t) => `<figure class="quote"><blockquote>“${E(t.quote)}”</blockquote><figcaption>` +
     `<img src="${E(t.img)}" alt="${E(t.name)}" loading="lazy" width="48" height="48"><strong>${E(t.name)}</strong></figcaption></figure>`).join("");
   const wa = H.whatsapp.items.map((x) => `<div class="wa-item">${icon("check")}<div><h3>${E(x.title)}</h3><p>${E(x.text)}</p></div></div>`).join("");
@@ -1273,15 +1272,11 @@ function homeTpl(rec) {
 ${workSection(H.work || {}, H.work?.items)}
 ${successCta("/")}
 <section class="section section-dark"><div class="wrap">
-  <div class="sec-head"><span class="eyebrow eyebrow-light">The Tipping Point of the Modern AI Era</span><h2 class="sec-title">${E(H.era.h2)}</h2><p>${E(H.era.intro)}</p></div>
+  <div class="sec-head"><span class="eyebrow eyebrow-light">${E(H.era.tagline)}</span><h2 class="sec-title">${E(H.era.h2)}</h2><p>${E(H.era.intro)}</p></div>
   <div class="era-grid">${era}</div>
 </div></section>
-<section class="section"><div class="wrap split">
-  <div><h2 class="sec-title">${E(H.mission.h2)}</h2>${H.mission.paras.map((p) => `<p>${E(p)}</p>`).join("")}</div>
-  <ul class="check-list">${missionItems}</ul>
-</div></section>
 <section class="section"><div class="wrap platform">
-  <div><h2 class="sec-title">${E(H.platform.h2)}</h2><p>${E(H.platform.text)}</p>
+  <div><span class="eyebrow">${E(H.platform.tagline)}</span><h2 class="sec-title">${E(H.platform.h2)}</h2><p>${E(H.platform.text)}</p>
   <a class="btn btn-primary" href="${E(H.platform.cta.href)}">${E(H.platform.cta.label)}${icon("arrow")}</a></div>
   <div class="sol-grid"><h3>${E(H.solutions.h2)}</h3><p>${E(H.solutions.text)}</p><div class="sol-links">${sol}</div></div>
 </div></section>
@@ -1298,7 +1293,7 @@ ${successCta("/")}
   <div class="sec-head sec-head-row"><h2 class="sec-title">Latest insights</h2><a class="link-arrow" href="${E(blogCat)}">All articles${icon("arrow")}</a></div>
   <div class="post-grid">${latest}</div>
 </div></section>
-<section class="section section-alt"><div class="wrap narrow"><h2 class="sec-title">${E(H.faq.h2)}</h2>${faqItems}</div></section><!--/seo:content-->`) + (() => { const k = kitFor(rec, "", false); return k ? `<section class="section kit"><div class="wrap narrow prose">${k}</div></section>` : ""; })(), "is-home");
+<section class="section section-alt home-faq"><div class="wrap"><h2 class="sec-title">${E(H.faq.h2)}</h2>${faqItems}</div></section><!--/seo:content-->`) + (() => { const k = kitFor(rec, "", false).replace(" in 2026:", " in 2027:"); return k ? `<section class="section kit"><div class="wrap prose home-kit">${k}</div></section>` : ""; })(), "is-home");
 }
 
 // ---------------------------------------------------------------- output
