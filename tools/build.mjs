@@ -879,7 +879,8 @@ function serviceTpl(rec) {
   for (const [n, s] of ordered.entries()) {
     if (after && n && ordered[n - 1].title.includes(after)) addWork();
     if (last.length && s === last[0]) { addWork(); tail = out; out = ""; }
-    if (/^in short|asked questions|^faq|frequently|^related services/i.test(s.title)) addWork();
+    // ("Related services" placed in the middle of a page does not pull the client work up with it)
+    if (/^in short|asked questions|^faq|frequently/i.test(s.title) || (/^related services/i.test(s.title) && !ordered.slice(n + 1).some((q) => /asked questions|^faq|frequently/i.test(q.title)))) addWork();
     const cls = secOpen();
     const head = (ld = "") => `<div class="sec-head">${s.eyebrow ? `<span class="eyebrow">${E(s.eyebrow)}</span>` : ""}<h2 class="sec-title">${E(s.title)}</h2>${ld ? `<div class="sec-lead">${ld}</div>` : ""}</div>`;
     if (/asked questions|^faq|frequently/i.test(s.title)) {
@@ -1506,7 +1507,7 @@ function addRelatedLinks() {
     const slug = r.path.replace(/^\/+|\/+$/g, "");
     if (r.type !== "page" || !slug || LEGAL.has(slug) || NO_COVER.has(slug)) continue;
     const have = new Set([...(r.content_html || "").matchAll(/href="(\/[^"#?]*)"/g)].map((m) => m[1]));
-    if (have.size >= min) continue;
+    if (have.size >= min || /<h2[^>]*>Related services<\/h2>/i.test(r.content_html || "")) continue;
     const mine = new Set(stripTags(`${r.title} ${r.h1}`).toLowerCase().split(/\W+/));
     const picks = RELATED_POOL.filter((x) => x.path !== r.path && !have.has(x.path))
       .map((x) => ({ x, s: [...x.words].filter((w) => w.length > 2 && mine.has(w)).length }))
