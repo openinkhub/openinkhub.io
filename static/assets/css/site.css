@@ -688,3 +688,11 @@ main :is(p, li, td, dd, small, blockquote) a:not([class]):hover{text-decoration-
 .prose .rate-ctas a.btn{margin:0;white-space:normal;text-align:center;justify-content:center}
 .c-card.prose:has(.rate-cards),.c-card.prose:has(#brochure){background:none;border:0;box-shadow:none;padding:0}
 @media (min-width:1120px){.prose .rate-cards{margin-inline:calc((100% - 1040px)/2);grid-template-columns:repeat(3,1fr)}}
+/* website development rate cards */
+.prose .web-rates{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.prose .web-rates .svc-card p{flex:0 0 auto;margin-bottom:10px}
+.prose .web-rates .price span{font:500 15px var(--f-body,inherit);color:var(--muted,inherit)}
+.prose .web-rates .svc-card .btn{margin-top:auto;align-self:stretch;justify-content:center}
+.prose .web-rates .price strong{font:800 28px/1.1 var(--f-head);color:var(--ink)}
+.prose .web-rates .svc-card .spec{font-size:14.5px;margin-bottom:8px}
+.prose .web-rates .svc-card .spec+.btn{margin-top:auto}
