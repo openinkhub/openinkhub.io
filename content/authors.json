@@ -12,5 +12,20 @@
       "Website development"
     ],
     "sameAs": []
+  },
+  "Tanya Raj": {
+    "path": "/author/tanya-raj/",
+    "bio": "Tanya leads marketing at Openink Hub and has 11+ years of experience in digital marketing.",
+    "knowsAbout": [
+      "Digital marketing"
+    ],
+    "sameAs": []
+  },
+  "_review": {
+    "_note": "Reviewer named on articles and guides (confirmed by the owner, 2026-12-26). skip_sources: pages published without that review; remove the entry once they have been reviewed.",
+    "reviewer": "Tanya Raj",
+    "skip_sources": [
+      "seo-company-posts"
+    ]
   }
 }

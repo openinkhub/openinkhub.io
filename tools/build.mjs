@@ -629,7 +629,7 @@ function splitFaq(html) {
     `<div class="faq-list">${items.map((f) => `<div class="faq-card"><h3>${E(f.q)}</h3><div class="faq-a">${localizeBody(f.a)}</div></div>`).join("")}</div>${after ? `<div class="faq-after">${localizeBody(after)}</div>` : ""}<!--/seo:content--></div></section>`];
 }
 
-const LEGAL = new Set(["privacy-policy", "terms", "refund", "shipping", "disclaimer", "cookie", "editorial-policy", "author/hiten-neotia"]);
+const LEGAL = new Set(["privacy-policy", "terms", "refund", "shipping", "disclaimer", "cookie", "editorial-policy", "author/hiten-neotia", "author/tanya-raj"]);
 
 // "Articles on this topic" list on hub pages that content-plan posts point to (brief_hub)
 function hubArticles(rec) {
@@ -1014,11 +1014,13 @@ const AUTHORS = load(path.join(C, "authors.json"));
 const authorOf = (name) => { const a = AUTHORS[name], t = HOME.team?.people?.find((p) => p.name === name); return a?.path && t ? { ...t, ...a } : null; };
 const byline = (rec) => { const a = authorOf(rec.author); return a ? `<a rel="author" href="${E(a.path)}">${E(a.name)}</a>` : E(rec.author || "Openink Hub"); };
 const updatedOn = (rec) => { const d = fmtDate(rec.date || ""), m = fmtDate(rec.modified || ""); return m && m !== d && rec.modified > rec.date ? `<span>·</span><span>Updated <time datetime="${E(rec.modified)}">${m}</time></span>` : ""; };
+const reviewerOf = (rec) => { const v = AUTHORS._review; return v && ["post", "guide"].includes(rec.type) && !v.skip_sources.includes(rec.content_source) && v.reviewer !== rec.author ? authorOf(v.reviewer) : null; };
+const reviewedBy = (rec) => { const r = reviewerOf(rec); return r ? `Reviewed by <a href="${E(r.path)}">${E(r.name)}</a>` : ""; };
 function authorBox(rec) {
   const a = authorOf(rec.author);
   if (!a) return "";
   return `<aside class="author-box" aria-label="About the author"><img src="${E(rel(a.img))}" alt="${E(a.name)}, ${E(a.role)} at Openink Hub" width="400" height="279" loading="lazy">
-  <div><p class="author-name">Written by <a rel="author" href="${E(a.path)}">${E(a.name)}</a>, ${E(a.role)} at Openink Hub</p><p>${E(a.bio)}</p>
+  <div><p class="author-name">Written by <a rel="author" href="${E(a.path)}">${E(a.name)}</a>, ${E(a.role)} at Openink Hub</p><p>${E(a.bio)}</p>${reviewerOf(rec) ? `<p>${reviewedBy(rec)}, ${E(reviewerOf(rec).role)}.</p>` : ""}
   <p class="author-links"><a href="${E(a.path)}">All articles by this author</a><a href="/our-success-stories/">Our client work</a><a href="/editorial-policy/">Editorial policy</a></p></div></aside>`;
 }
 /** <!--author:profile|topics|posts:Name--> markers on author pages */
@@ -1055,7 +1057,7 @@ function postTpl(rec) {
     ${eyebrow ? `<span class="eyebrow">${E(eyebrow)}</span>` : ""}
     <h1>${h1}</h1>
     <div class="post-meta">
-      <span>By ${byline(rec)}</span><span>·</span>
+      <span>By ${byline(rec)}</span><span>·</span>${reviewerOf(rec) ? `<span>${reviewedBy(rec)}</span><span>·</span>` : ""}
       <time datetime="${E(rec.date || "")}">${fmtDate(rec.date || "")}</time>${updatedOn(rec)}<span>·</span>
       <span>${readMinutes(body)} min read</span>
     </div>

@@ -350,6 +350,9 @@ export function fixRecord(rec) {
       if (t.includes("Person") && AUTHORS[n.name]?.path) Object.assign(n, personNode(n.name));
       for (const v of Object.values(n)) if (v && typeof v === "object") enrich(v);
     };
+    const V = AUTHORS._review;
+    if (V && ["post", "guide"].includes(rec.type) && !V.skip_sources.includes(rec.content_source) && V.reviewer !== rec.author)
+      graph.push({ "@type": "WebPage", "@id": `${url}#reviewed`, url, name: title, reviewedBy: personNode(V.reviewer) });
     const profile = Object.keys(AUTHORS).find((n) => AUTHORS[n].path === rec.path);
     if (profile) graph.push({ "@type": "ProfilePage", "@id": `${url}#profile`, url, name: title, dateModified: rec.modified + "+05:30", mainEntity: personNode(profile) });
     if (rec.path === "/best-expert-in-answer-engine-optimization/") for (const p of TEAM) graph.push(personNode(p.name));
