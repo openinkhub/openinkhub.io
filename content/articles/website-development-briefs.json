@@ -1748,23 +1748,23 @@
       "status": "published",
       "slug": "website-maintenance-cost",
       "seo_title": "Website Maintenance Cost in India in 2027",
-      "description": "Website maintenance cost in India: monthly and yearly plans, what they include, and how much to budget for updates, backups, security and hosting.",
+      "description": "Website maintenance cost in India: monthly and yearly price ranges, what pushes the price up, costs billed separately and questions to ask first.",
       "faqs": [
         [
           "How much does website maintenance cost in India?",
-          "Usually ₹1,500 to ₹25,000 a month, depending on the size of the site and the services included."
+          "Most plans cost between ₹1,500 and ₹25,000 a month. Openink Hub charges ₹12,000 a year + GST for the technical foundation of an existing website."
         ],
         [
-          "What does a maintenance plan include?",
-          "Updates, backups, security monitoring, uptime checks, small content changes and performance fixes."
+          "Is it cheaper to pay monthly or yearly?",
+          "A yearly fee is often cheaper and easier to plan, but its scope is usually fixed. A monthly plan suits sites that need regular changes."
         ],
         [
-          "Can I maintain my website myself?",
-          "Simple sites, yes, if you update plugins and keep backups. Business-critical sites are safer with a plan."
+          "Does the maintenance price include hosting and domain?",
+          "Often not. Ask for hosting, domain renewal and paid licences to be listed separately in the quote."
         ],
         [
-          "Is hosting part of maintenance?",
-          "Not always. Check whether the plan includes hosting, or if it is billed separately."
+          "Why do online stores pay more?",
+          "Payments, stock and orders must work all day, so stores need more testing and faster support."
         ]
       ]
     },
@@ -4577,23 +4577,23 @@
       "slug": "website-maintenance-checklist",
       "keyphrase": "website maintenance checklist",
       "seo_title": "Website Maintenance Checklist for 2027",
-      "description": "A practical website maintenance checklist: what to update weekly, monthly, quarterly and yearly, plus costs, DIY tasks and common mistakes.",
+      "description": "A website maintenance checklist you can use today: weekly, monthly, quarterly and yearly tasks, a safe order for updates and extra checks for stores.",
       "faqs": [
         [
-          "What should be in a website maintenance checklist?",
-          "Software updates, backups, security scans, uptime checks, speed tests, broken link checks, form tests, content reviews, SEO checks and renewals."
+          "What should be on a website maintenance checklist?",
+          "Backups, form tests, security updates, broken links, Search Console errors, content corrections, user accounts and yearly renewals. Give each task a date and an owner."
         ],
         [
           "How often should a website be updated?",
-          "Security updates as soon as they are released, plugins and themes at least monthly, and content whenever information changes or at least every quarter."
+          "Install security updates as soon as they are released. Update other plugins and themes once a month, after a test on a staging copy."
         ],
         [
-          "How much does website maintenance cost?",
-          "In India, plans typically range from about ₹1,500 to ₹25,000 a month, depending on the site's size, platform and support needs."
+          "Which tasks can I do without a developer?",
+          "You can test forms, read reports, correct text, remove old users and keep the log. Ask a developer for help with updates, restores and server settings."
         ],
         [
-          "What tasks can I do myself?",
-          "Content edits, checking forms, reviewing analytics and checking for broken pages are easy. Updates, security and backups are safer with an expert."
+          "How do I know a backup really works?",
+          "Restore it on a staging copy once a quarter. If the pages, images and forms all work there, the backup is good."
         ]
       ]
     },
@@ -4727,23 +4727,23 @@
       "slug": "website-hosting-vs-maintenance",
       "keyphrase": "website hosting vs maintenance",
       "seo_title": "Website Hosting vs Maintenance: The Difference in 2027",
-      "description": "Website hosting vs maintenance explained: what each covers, what each costs in India, why most businesses need both and how to split the work.",
+      "description": "Website hosting vs maintenance: what each one means, who fixes which problem, how managed hosting fits in and what to agree before you sign.",
       "faqs": [
         [
           "What is the difference between hosting and maintenance?",
-          "Hosting is the server space and network your website runs on. Maintenance is the ongoing care: updates, security, backups, fixes, speed and support."
+          "Hosting is the server that keeps your site online. Maintenance is the care of the website itself, such as updates, backups and repairs."
         ],
         [
-          "What does hosting cover?",
-          "Server resources, storage, bandwidth, uptime, basic security at the server level and often email and SSL certificates."
+          "Do I need maintenance if I have managed hosting?",
+          "Usually yes. Managed hosting may update the CMS, but most hosts do not repair your design, forms or custom code."
         ],
         [
-          "What does maintenance cover?",
-          "Updating the CMS, plugins and themes, security monitoring, backups, bug fixes, speed tuning, content edits and support when something breaks."
+          "Who should own the hosting account?",
+          "Your business should. Give your agency or developer their own login, and remove it when the work ends."
         ],
         [
-          "Do I need both?",
-          "Yes. Hosting keeps the site online, and maintenance keeps it safe, fast and working. Many businesses buy them from different providers."
+          "Is website maintenance the same as development?",
+          "No. Maintenance keeps an existing site working. Development adds new pages, features or a new design."
         ]
       ]
     },

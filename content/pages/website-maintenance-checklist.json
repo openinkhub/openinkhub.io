@@ -9,9 +9,9 @@
   "title": "Website Maintenance Checklist for 2027",
   "h1": "Website Maintenance Checklist: What Should Be Updated Regularly?",
   "date": "2026-10-27T10:00:00",
-  "modified": "2026-11-26T16:34:05",
+  "modified": "2026-12-26T14:43:05",
   "author": "Hiten Neotia",
-  "excerpt": "A practical website maintenance checklist: what to update weekly, monthly, quarterly and yearly, plus costs, DIY tasks and common mistakes.",
+  "excerpt": "A website maintenance checklist you can use today: weekly, monthly, quarterly and yearly tasks, a safe order for updates and extra checks for stores.",
   "keyphrase_override": "website maintenance checklist",
   "keyphrase_secondary_override": [
     "website maintenance",
@@ -33,20 +33,20 @@
   "tags": [],
   "faqs": [
     {
-      "q": "What should be in a website maintenance checklist?",
-      "a": "<p>Software updates, backups, security scans, uptime checks, speed tests, broken link checks, form tests, content reviews, SEO checks and renewals.</p>"
+      "q": "What should be on a website maintenance checklist?",
+      "a": "<p>Backups, form tests, security updates, broken links, Search Console errors, content corrections, user accounts and yearly renewals. Give each task a date and an owner.</p>"
     },
     {
       "q": "How often should a website be updated?",
-      "a": "<p>Security updates as soon as they are released, plugins and themes at least monthly, and content whenever information changes or at least every quarter.</p>"
+      "a": "<p>Install security updates as soon as they are released. Update other plugins and themes once a month, after a test on a staging copy.</p>"
     },
     {
-      "q": "How much does website maintenance cost?",
-      "a": "<p>In India, plans typically range from about ₹1,500 to ₹25,000 a month, depending on the site's size, platform and support needs.</p>"
+      "q": "Which tasks can I do without a developer?",
+      "a": "<p>You can test forms, read reports, correct text, remove old users and keep the log. Ask a developer for help with updates, restores and server settings.</p>"
     },
     {
-      "q": "What tasks can I do myself?",
-      "a": "<p>Content edits, checking forms, reviewing analytics and checking for broken pages are easy. Updates, security and backups are safer with an expert.</p>"
+      "q": "How do I know a backup really works?",
+      "a": "<p>Restore it on a staging copy once a quarter. If the pages, images and forms all work there, the backup is good.</p>"
     }
   ],
   "featured_image": {
@@ -56,7 +56,7 @@
     "height": 630
   },
   "content_source": "brief-posts",
-  "content_html": "<h1>Website Maintenance Checklist: What Should Be Updated Regularly?</h1>\n<figure><img src=\"https://openinkhub.io/images/articles/website-maintenance-checklist.svg\" alt=\"Website Maintenance Checklist for 2027\" width=\"1200\" height=\"630\"></figure>\n<p>A website maintenance checklist keeps your site secure, fast and accurate without last-minute emergencies. The essentials are software updates, backups, security scans, uptime monitoring, speed checks, broken link and form tests, content reviews, SEO checks and renewals of your domain, hosting and certificates. Some tasks need doing weekly, others monthly, quarterly or once a year. Below is a practical schedule you can follow yourself or hand to a maintenance partner.</p>\r\n\r\n<h2>Weekly tasks</h2>\r\n<ul>\r\n<li>Check that the site loads and key pages work.</li>\r\n<li>Confirm automatic backups ran successfully.</li>\r\n<li>Apply security updates for the CMS, themes and plugins.</li>\r\n<li>Review security alerts, failed logins and malware scan results.</li>\r\n<li>Test the main contact or enquiry form.</li>\r\n<li>Moderate comments and clear form spam.</li>\r\n</ul>\r\n\r\n<h2>Monthly tasks</h2>\r\n<ul>\r\n<li>Update all plugins, themes and extensions after testing on staging.</li>\r\n<li>Run a speed test on top pages and check Core Web Vitals.</li>\r\n<li>Scan for broken links and fix them.</li>\r\n<li>Review Google Search Console for errors and indexing issues.</li>\r\n<li>Check analytics for unusual drops in traffic or conversions.</li>\r\n<li>Remove unused plugins, users and old drafts.</li>\r\n<li>Test a backup restore on a staging copy every few months.</li>\r\n</ul>\r\n\r\n<h2>Quarterly tasks</h2>\r\n<ul>\r\n<li>Refresh key content: prices, team, services, contact details.</li>\r\n<li>Update older blog posts with new information and internal links.</li>\r\n<li>Review SEO titles and descriptions on important pages.</li>\r\n<li>Test the site on several phones and browsers.</li>\r\n<li>Check accessibility basics: alt text, contrast, keyboard use.</li>\r\n<li>Review user accounts and access levels.</li>\r\n</ul>\r\n\r\n<h2>Yearly tasks</h2>\r\n<ul>\r\n<li>Renew the domain, hosting, SSL certificate and premium licences.</li>\r\n<li>Review hosting performance and plan upgrades.</li>\r\n<li>Audit the whole site's design, structure and goals.</li>\r\n<li>Update legal pages such as privacy and terms.</li>\r\n<li>Decide whether a refresh or redesign is due; see <a href=\"/website-redesign-cost/\">website redesign cost</a>.</li>\r\n</ul>\r\n\r\n<h2>The website maintenance checklist at a glance</h2>\r\n<table>\r\n<thead><tr><th>Area</th><th>How often</th></tr></thead>\r\n<tbody>\r\n<tr><td>Security updates</td><td>As soon as released</td></tr>\r\n<tr><td>Backups</td><td>Daily, checked weekly</td></tr>\r\n<tr><td>Plugin and theme updates</td><td>Monthly</td></tr>\r\n<tr><td>Speed and SEO checks</td><td>Monthly</td></tr>\r\n<tr><td>Content refresh</td><td>Quarterly</td></tr>\r\n<tr><td>Renewals and full review</td><td>Yearly</td></tr>\r\n</tbody>\r\n</table>\r\n\r\n<h2>What maintenance costs</h2>\r\n<p>In India, maintenance plans typically range from about ₹1,500 to ₹25,000 a month, depending on the platform, size and support level. Our detailed <a href=\"/website-maintenance-cost/\">website maintenance cost</a> guide breaks down what each tier includes.</p>\r\n\r\n<h2>What you can do yourself</h2>\r\n<p>Content updates, form tests, reading analytics and spotting broken pages are easy for most teams. Updates, backups, security and speed work are safer with an expert, because a bad update can break a site. WordPress's own <a href=\"https://wordpress.org/documentation/article/updating-wordpress/\" target=\"_blank\" rel=\"noopener\">update guide</a> explains why testing and backups come first.</p>\r\n\r\n<h2>Common maintenance mistakes</h2>\r\n<p>First, updating everything on the live site without a backup. Next, backups that were never tested. Then, ignoring Search Console warnings. After that, letting the domain expire because the renewal email went to an old address. Finally, never removing old plugins and admin accounts.</p>\r\n\r\n<h2>Keeping a maintenance log</h2>\r\n<p>Finally, record every update, fix and check in a simple log. For example, note the date, what changed and who did it. As a result, when something breaks, you can quickly see what changed last, and handing the website to a new team becomes much easier.</p>\r\n\r\n<h2>Getting help</h2>\r\n<p>Openink Hub's <a href=\"/website-maintenance-redesign/\">website maintenance and redesign</a> team follows this website maintenance checklist for WordPress, Shopify and custom sites across India. Related reading: <a href=\"/business-website-security/\">business website security</a>.</p>\r\n<h2>Frequently asked questions</h2><h3>What should be in a website maintenance checklist?</h3><p>Software updates, backups, security scans, uptime checks, speed tests, broken link checks, form tests, content reviews, SEO checks and renewals.</p><h3>How often should a website be updated?</h3><p>Security updates as soon as they are released, plugins and themes at least monthly, and content whenever information changes or at least every quarter.</p><h3>How much does website maintenance cost?</h3><p>In India, plans typically range from about ₹1,500 to ₹25,000 a month, depending on the site's size, platform and support needs.</p><h3>What tasks can I do myself?</h3><p>Content edits, checking forms, reviewing analytics and checking for broken pages are easy. Updates, security and backups are safer with an expert.</p>",
+  "content_html": "<h1>Website Maintenance Checklist: What Should Be Updated Regularly?</h1>\n<figure><img src=\"https://openinkhub.io/images/articles/website-maintenance-checklist.svg\" alt=\"Website Maintenance Checklist for 2027\" width=\"1200\" height=\"630\"></figure>\n<p>A website maintenance checklist tells you which task to do and when. Check backups and forms every week, update plugins and scan for broken links every month, refresh content every quarter, and renew your domain and hosting every year. Below is the full schedule, with a way to check that each task is really done. You can print it, or hand it to whoever looks after your site.</p>\n\n<h2>The website maintenance checklist at a glance</h2>\n<table>\n<thead><tr><th>When</th><th>Main tasks</th><th>Time for a small site</th></tr></thead>\n<tbody>\n<tr><td>Weekly</td><td>Backups, forms, security updates</td><td>About 20 minutes</td></tr>\n<tr><td>Monthly</td><td>Plugin updates, links, Search Console</td><td>One to two hours</td></tr>\n<tr><td>Quarterly</td><td>Content, devices, user accounts</td><td>Half a day</td></tr>\n<tr><td>Yearly</td><td>Renewals, legal pages, full review</td><td>One day</td></tr>\n</tbody>\n</table>\n<p>These times are our estimates. A large store or a custom portal needs longer.</p>\n\n<h2>Weekly tasks</h2>\n<ul>\n<li>Open the home page and your three busiest pages on a phone.</li>\n<li>Send a test message through the main enquiry form, and confirm that it arrives.</li>\n<li>Look at the date and size of the latest backup.</li>\n<li>Install security updates for the CMS, themes and plugins.</li>\n<li>Read the security alerts and the list of failed logins.</li>\n<li>Clear spam comments and spam form entries.</li>\n</ul>\n\n<h2>Monthly tasks</h2>\n<ul>\n<li>Update all other plugins and themes on a staging copy, then on the live site.</li>\n<li>Scan for broken links and missing images.</li>\n<li>Open Google Search Console and read any new error.</li>\n<li>Compare visits and enquiries with the month before.</li>\n<li>Delete plugins and themes that nobody uses.</li>\n</ul>\n\n<h2>Quarterly tasks</h2>\n<ul>\n<li>Correct prices, opening hours, team names and phone numbers.</li>\n<li>Restore one backup on a staging copy, to prove that it works.</li>\n<li>Test the site on an Android phone, an iPhone and two desktop browsers.</li>\n<li>Remove the accounts of people who have left.</li>\n<li>Change shared passwords and check that two-step login is on.</li>\n</ul>\n\n<h2>Yearly tasks</h2>\n<ul>\n<li>Renew the domain, hosting, SSL certificate and paid licences.</li>\n<li>Confirm that renewal emails go to an address someone reads.</li>\n<li>Review the privacy policy and terms.</li>\n<li>Check that the PHP and database versions are still supported.</li>\n<li>Decide whether the site needs a redesign.</li>\n</ul>\n\n<h2>The safe order for updates</h2>\n<p>Most update problems come from skipping a step. Follow this order each time:</p>\n<ol>\n<li>Take a fresh backup.</li>\n<li>Update the staging copy first.</li>\n<li>Test the menu, forms, login and checkout.</li>\n<li>Update the live site at a quiet hour.</li>\n<li>Test the same four things again.</li>\n</ol>\n<p>WordPress explains the same idea in its <a href=\"https://wordpress.org/documentation/article/updating-wordpress/\" target=\"_blank\" rel=\"noopener\">update guide</a>. For storage and restore steps, see our <a href=\"/website-backup-and-recovery/\">website backup and recovery</a> guide.</p>\n\n<h2>Extra checks for online stores</h2>\n<p>A store has more that can go wrong. So add these to your weekly list:</p>\n<ul>\n<li>Place a test order and refund it.</li>\n<li>Confirm that order emails and WhatsApp messages are sent.</li>\n<li>Check that stock counts match your records.</li>\n<li>Look for failed payments in the gateway report.</li>\n</ul>\n\n<h2>Keep a simple log</h2>\n<p>Write one line for every task: the date, what you did, and who did it. When something breaks, the log shows what changed last. It also makes it easier to hand the site to a new team.</p>\n\n<h2>Use the checklist with your team</h2>\n<p>Put the four lists in your calendar as repeating tasks, each with one owner. If you would like someone else to follow this website maintenance checklist for you, our <a href=\"/website-design-agency/\">website development team</a> also looks after existing websites.</p>\n<h2>Frequently asked questions</h2><h3>What should be on a website maintenance checklist?</h3><p>Backups, form tests, security updates, broken links, Search Console errors, content corrections, user accounts and yearly renewals. Give each task a date and an owner.</p><h3>How often should a website be updated?</h3><p>Install security updates as soon as they are released. Update other plugins and themes once a month, after a test on a staging copy.</p><h3>Which tasks can I do without a developer?</h3><p>You can test forms, read reports, correct text, remove old users and keep the log. Ask a developer for help with updates, restores and server settings.</p><h3>How do I know a backup really works?</h3><p>Restore it on a staging copy once a quarter. If the pages, images and forms all work there, the backup is good.</p>",
   "head": {
     "title": "Website Maintenance Checklist for 2027",
     "lang": "en-US",
@@ -75,7 +75,7 @@
       {
         "attr": "name",
         "key": "description",
-        "content": "A practical website maintenance checklist: what to update weekly, monthly, quarterly and yearly, plus costs, DIY tasks and common mistakes."
+        "content": "A website maintenance checklist you can use today: weekly, monthly, quarterly and yearly tasks, a safe order for updates and extra checks for stores."
       },
       {
         "attr": "property",
@@ -85,7 +85,7 @@
       {
         "attr": "property",
         "key": "og:description",
-        "content": "A practical website maintenance checklist: what to update weekly, monthly, quarterly and yearly, plus costs, DIY tasks and common mistakes."
+        "content": "A website maintenance checklist you can use today: weekly, monthly, quarterly and yearly tasks, a safe order for updates and extra checks for stores."
       },
       {
         "attr": "property",
@@ -126,11 +126,11 @@
             "@type": "BlogPosting",
             "@id": "https://openinkhub.io/website-maintenance-checklist/#article",
             "headline": "Website Maintenance Checklist for 2027",
-            "description": "A practical website maintenance checklist: what to update weekly, monthly, quarterly and yearly, plus costs, DIY tasks and common mistakes.",
+            "description": "A website maintenance checklist you can use today: weekly, monthly, quarterly and yearly tasks, a safe order for updates and extra checks for stores.",
             "url": "https://openinkhub.io/website-maintenance-checklist/",
             "image": "https://openinkhub.io/wp-content/uploads/2026/07/business-process-optimization-1.webp",
             "datePublished": "2026-10-27T10:00:00+05:30",
-            "dateModified": "2026-11-26T16:34:05+05:30",
+            "dateModified": "2026-12-26T14:43:05+05:30",
             "keywords": "website maintenance checklist, website maintenance, website updates, website security updates, website backup schedule, website maintenance best practices",
             "author": {
               "@type": "Person",

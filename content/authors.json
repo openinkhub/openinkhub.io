@@ -37,7 +37,10 @@
     ],
     "skip_paths": [
       "/website-optimization/",
-      "/whatsapp-opt-in/"
+      "/whatsapp-opt-in/",
+      "/website-maintenance-checklist/",
+      "/website-maintenance-cost/",
+      "/website-hosting-vs-maintenance/"
     ]
   }
 }

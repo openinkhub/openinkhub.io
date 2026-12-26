@@ -9,9 +9,9 @@
   "title": "Website Hosting vs Maintenance: The Difference in 2027",
   "h1": "Website Hosting vs Website Maintenance: What's the Difference?",
   "date": "2026-10-30T10:00:00",
-  "modified": "2026-11-26T16:34:05",
+  "modified": "2026-12-26T14:43:05",
   "author": "Hiten Neotia",
-  "excerpt": "Website hosting vs maintenance explained: what each covers, what each costs in India, why most businesses need both and how to split the work.",
+  "excerpt": "Website hosting vs maintenance: what each one means, who fixes which problem, how managed hosting fits in and what to agree before you sign.",
   "keyphrase_override": "website hosting vs maintenance",
   "keyphrase_secondary_override": [
     "website hosting explained",
@@ -33,19 +33,19 @@
   "faqs": [
     {
       "q": "What is the difference between hosting and maintenance?",
-      "a": "<p>Hosting is the server space and network your website runs on. Maintenance is the ongoing care: updates, security, backups, fixes, speed and support.</p>"
+      "a": "<p>Hosting is the server that keeps your site online. Maintenance is the care of the website itself, such as updates, backups and repairs.</p>"
     },
     {
-      "q": "What does hosting cover?",
-      "a": "<p>Server resources, storage, bandwidth, uptime, basic security at the server level and often email and SSL certificates.</p>"
+      "q": "Do I need maintenance if I have managed hosting?",
+      "a": "<p>Usually yes. Managed hosting may update the CMS, but most hosts do not repair your design, forms or custom code.</p>"
     },
     {
-      "q": "What does maintenance cover?",
-      "a": "<p>Updating the CMS, plugins and themes, security monitoring, backups, bug fixes, speed tuning, content edits and support when something breaks.</p>"
+      "q": "Who should own the hosting account?",
+      "a": "<p>Your business should. Give your agency or developer their own login, and remove it when the work ends.</p>"
     },
     {
-      "q": "Do I need both?",
-      "a": "<p>Yes. Hosting keeps the site online, and maintenance keeps it safe, fast and working. Many businesses buy them from different providers.</p>"
+      "q": "Is website maintenance the same as development?",
+      "a": "<p>No. Maintenance keeps an existing site working. Development adds new pages, features or a new design.</p>"
     }
   ],
   "featured_image": {
@@ -55,7 +55,7 @@
     "height": 630
   },
   "content_source": "brief-posts",
-  "content_html": "<h1>Website Hosting vs Website Maintenance: What's the Difference?</h1>\n<figure><img src=\"https://openinkhub.io/images/articles/website-hosting-vs-maintenance.svg\" alt=\"Website Hosting vs Maintenance: The Difference in 2027\" width=\"1200\" height=\"630\"></figure>\n<p>Website hosting vs maintenance is a common point of confusion. Hosting is the infrastructure: the server, storage and network that keep your website online. Maintenance is the ongoing care: updating the CMS and plugins, security monitoring, backups, fixing problems, speed tuning and support. Hosting is like renting a shop; maintenance is keeping the shop clean, safe and stocked. Most businesses need both, and they are often bought from different providers.</p>\r\n\r\n<h2>Website hosting vs maintenance at a glance</h2>\r\n<table>\r\n<thead><tr><th></th><th>Hosting</th><th>Maintenance</th></tr></thead>\r\n<tbody>\r\n<tr><td>What it is</td><td>Server space and network</td><td>Ongoing care of the website itself</td></tr>\r\n<tr><td>Who provides it</td><td>Hosting company or cloud provider</td><td>Agency, developer or in-house team</td></tr>\r\n<tr><td>Typical tasks</td><td>Uptime, server security, storage, bandwidth</td><td>Updates, backups, fixes, speed, content edits</td></tr>\r\n<tr><td>If it fails</td><td>The site goes offline</td><td>The site becomes slow, broken or hacked</td></tr>\r\n<tr><td>Billing</td><td>Monthly or yearly plan</td><td>Monthly retainer or per task</td></tr>\r\n</tbody>\r\n</table>\r\n\r\n<h2>What hosting covers</h2>\r\n<ul>\r\n<li>Server resources: CPU, memory and storage.</li>\r\n<li>Network, bandwidth and uptime.</li>\r\n<li>Server-level security and firewalls.</li>\r\n<li>Often SSL certificates, email and basic backups.</li>\r\n<li>Control panel access and technical support for the server.</li>\r\n</ul>\r\n<p>Hosting does not usually include updating WordPress plugins, fixing a broken contact form or improving page speed.</p>\r\n\r\n<h2>What maintenance covers</h2>\r\n<ul>\r\n<li>CMS, theme and plugin updates, tested first.</li>\r\n<li>Security monitoring and malware scans.</li>\r\n<li>Off-site backups and restore tests.</li>\r\n<li>Bug fixes and small content changes.</li>\r\n<li>Speed checks and Core Web Vitals improvements.</li>\r\n<li>SEO health checks in Search Console.</li>\r\n</ul>\r\n\r\n<h2>Costs in India</h2>\r\n<p>Shared hosting for a small website can cost a few thousand rupees a year, while VPS and cloud hosting for busy sites cost more each month. Maintenance plans typically range from about ₹1,500 to ₹25,000 a month, depending on the platform and support level. Our <a href=\"/website-maintenance-cost/\">website maintenance cost</a> guide explains each tier.</p>\r\n\r\n<h2>Do you need both?</h2>\r\n<p>Yes. Hosting without maintenance leaves the site exposed to outdated software and slow decline. Maintenance without good hosting is limited by a slow or unreliable server. Some managed hosts include basic maintenance tasks, such as automatic updates, but they rarely fix site-specific problems. Therefore, write down exactly who handles what.</p>\r\n\r\n<h2>Choosing the right setup</h2>\r\n<p>For WordPress, managed WordPress hosting plus a maintenance plan works well. For Next.js and other modern sites, a platform such as Vercel handles much of the hosting side; see <a href=\"/vercel-vs-traditional-hosting/\">Vercel vs traditional hosting</a>. Google's <a href=\"https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors\" target=\"_blank\" rel=\"noopener\">crawl error guide</a> shows why server reliability also matters for SEO.</p>\r\n\r\n<h2>Common mistakes</h2>\r\n<p>First, assuming the host updates your plugins. Next, buying the cheapest hosting for a busy store. Then, keeping hosting and domain accounts in a freelancer's name. Finally, having no one clearly responsible when the site breaks.</p>\r\n\r\n<h2>A simple responsibility list</h2>\r\n<p>To avoid confusion, write a short list of who handles each task. For example, the host handles server uptime, server security and hardware. The maintenance partner handles CMS and plugin updates, backups, fixes and speed. Your team handles content and offers. In addition, record who renews the domain and SSL certificate each year. As a result, when something goes wrong, everyone knows who to call, and website hosting vs maintenance stops being a grey area.</p>\r\n\r\n<h2>Getting help</h2>\r\n<p>Openink Hub's <a href=\"/website-maintenance-redesign/\">website maintenance and redesign</a> team helps businesses across India choose hosting and manage maintenance in one clear plan. Related reading: our <a href=\"/website-maintenance-checklist/\">website maintenance checklist</a>.</p>\r\n<h2>Frequently asked questions</h2><h3>What is the difference between hosting and maintenance?</h3><p>Hosting is the server space and network your website runs on. Maintenance is the ongoing care: updates, security, backups, fixes, speed and support.</p><h3>What does hosting cover?</h3><p>Server resources, storage, bandwidth, uptime, basic security at the server level and often email and SSL certificates.</p><h3>What does maintenance cover?</h3><p>Updating the CMS, plugins and themes, security monitoring, backups, bug fixes, speed tuning, content edits and support when something breaks.</p><h3>Do I need both?</h3><p>Yes. Hosting keeps the site online, and maintenance keeps it safe, fast and working. Many businesses buy them from different providers.</p>",
+  "content_html": "<h1>Website Hosting vs Website Maintenance: What's the Difference?</h1>\n<figure><img src=\"https://openinkhub.io/images/articles/website-hosting-vs-maintenance.svg\" alt=\"Website Hosting vs Maintenance: The Difference in 2027\" width=\"1200\" height=\"630\"></figure>\n<p>Website hosting vs maintenance comes down to one difference. Hosting is the server that keeps your website online. Maintenance is the regular care that keeps the website itself working. Think of a shop: hosting is the rent, and maintenance is the cleaning and repairs. You need both, and they often come from two different companies.</p>\n\n<h2>Website hosting vs maintenance at a glance</h2>\n<table>\n<thead><tr><th></th><th>Hosting</th><th>Maintenance</th></tr></thead>\n<tbody>\n<tr><td>What it is</td><td>Space and power on a server</td><td>Care of the website on that server</td></tr>\n<tr><td>Who provides it</td><td>A hosting or cloud company</td><td>An agency, developer or your own team</td></tr>\n<tr><td>If it stops</td><td>The site goes offline</td><td>The site slowly becomes unsafe or breaks</td></tr>\n<tr><td>Who to call</td><td>The host's support desk</td><td>Your maintenance contact</td></tr>\n</tbody>\n</table>\n\n<h2>What is website maintenance?</h2>\n<p>Website maintenance is the ongoing work that keeps a finished website safe and working as it did on launch day. It has three parts:</p>\n<ul>\n<li><strong>Protect:</strong> updates, security checks and backups.</li>\n<li><strong>Repair:</strong> fixing forms, links and pages that stop working.</li>\n<li><strong>Keep current:</strong> correcting old details, such as prices and phone numbers.</li>\n</ul>\n<p>It does not include new features or a new design. Those are development projects.</p>\n\n<h2>What does a hosting company do?</h2>\n<p>A host looks after the machine. That means power, network, storage and the server's own software. Many hosts add an SSL certificate, email and a daily copy of your files. However, a standard host will not repair a broken contact form or a plugin conflict.</p>\n\n<h2>Who should fix it? Common problems</h2>\n<table>\n<thead><tr><th>Problem</th><th>Call first</th></tr></thead>\n<tbody>\n<tr><td>The whole site is offline</td><td>Host</td></tr>\n<tr><td>One page shows an error after an update</td><td>Maintenance</td></tr>\n<tr><td>The disk is full</td><td>Host, then maintenance to clean up</td></tr>\n<tr><td>The contact form sends no email</td><td>Maintenance</td></tr>\n<tr><td>The browser says \"Not secure\"</td><td>Whoever manages the SSL certificate</td></tr>\n<tr><td>Strange links appear on your pages</td><td>Maintenance, and tell the host too</td></tr>\n<tr><td>The domain has expired</td><td>The domain registrar</td></tr>\n</tbody>\n</table>\n<p>Server trouble can also stop Google from reading your pages. Its <a href=\"https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors\" target=\"_blank\" rel=\"noopener\">crawl error guide</a> explains how to spot this.</p>\n\n<h2>What about managed hosting?</h2>\n<p>Managed hosting sits between the two. The host also updates the CMS and may restore a backup for you. That helps, but it stops at your site's own design and code. So ask the host one question: \"If an update breaks my site, will you fix it?\" If the answer is no, you still need maintenance.</p>\n<p>Modern platforms change the split again. Our guide to <a href=\"/vercel-vs-traditional-hosting/\">Vercel vs traditional hosting</a> shows what they take over.</p>\n\n<h2>One company or two?</h2>\n<p>With one company, you make one call and nobody can blame the other side. With two, you can change either without touching the other. Both can work. What matters is that you own the accounts.</p>\n\n<h2>Agree who does what</h2>\n<p>Before you sign, write a name beside each of these lines:</p>\n<ol>\n<li>Domain and SSL renewal</li>\n<li>Server problems</li>\n<li>CMS and plugin updates</li>\n<li>Backups, and restoring them</li>\n<li>Text and image changes</li>\n<li>Emergency contact at night and on holidays</li>\n</ol>\n<p>Keep the domain, hosting and admin logins in your business's name, not a freelancer's.</p>\n\n<h2>Where to go next</h2>\n<p>Now that website hosting vs maintenance is clear, use the <a href=\"/website-maintenance-checklist/\">maintenance checklist</a> for the tasks and the <a href=\"/website-maintenance-cost/\">maintenance cost guide</a> for prices. If your site works well but brings few enquiries, you need <a href=\"/website-optimization/\">website optimization</a> instead.</p>\n<h2>Frequently asked questions</h2><h3>What is the difference between hosting and maintenance?</h3><p>Hosting is the server that keeps your site online. Maintenance is the care of the website itself, such as updates, backups and repairs.</p><h3>Do I need maintenance if I have managed hosting?</h3><p>Usually yes. Managed hosting may update the CMS, but most hosts do not repair your design, forms or custom code.</p><h3>Who should own the hosting account?</h3><p>Your business should. Give your agency or developer their own login, and remove it when the work ends.</p><h3>Is website maintenance the same as development?</h3><p>No. Maintenance keeps an existing site working. Development adds new pages, features or a new design.</p>",
   "head": {
     "title": "Website Hosting vs Maintenance: The Difference in 2027",
     "lang": "en-US",
@@ -74,7 +74,7 @@
       {
         "attr": "name",
         "key": "description",
-        "content": "Website hosting vs maintenance explained: what each covers, what each costs in India, why most businesses need both and how to split the work."
+        "content": "Website hosting vs maintenance: what each one means, who fixes which problem, how managed hosting fits in and what to agree before you sign."
       },
       {
         "attr": "property",
@@ -84,7 +84,7 @@
       {
         "attr": "property",
         "key": "og:description",
-        "content": "Website hosting vs maintenance explained: what each covers, what each costs in India, why most businesses need both and how to split the work."
+        "content": "Website hosting vs maintenance: what each one means, who fixes which problem, how managed hosting fits in and what to agree before you sign."
       },
       {
         "attr": "property",
@@ -125,11 +125,11 @@
             "@type": "BlogPosting",
             "@id": "https://openinkhub.io/website-hosting-vs-maintenance/#article",
             "headline": "Website Hosting vs Maintenance: The Difference in 2027",
-            "description": "Website hosting vs maintenance explained: what each covers, what each costs in India, why most businesses need both and how to split the work.",
+            "description": "Website hosting vs maintenance: what each one means, who fixes which problem, how managed hosting fits in and what to agree before you sign.",
             "url": "https://openinkhub.io/website-hosting-vs-maintenance/",
             "image": "https://openinkhub.io/wp-content/uploads/2026/07/business-process-optimization-1.webp",
             "datePublished": "2026-10-30T10:00:00+05:30",
-            "dateModified": "2026-11-26T16:34:05+05:30",
+            "dateModified": "2026-12-26T14:43:05+05:30",
             "keywords": "website hosting vs maintenance, website hosting explained, website maintenance explained, hosting cost, maintenance cost",
             "author": {
               "@type": "Person",
