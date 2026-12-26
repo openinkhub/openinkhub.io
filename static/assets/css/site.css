@@ -777,3 +777,11 @@ main:has(.work-more) .wrap.narrow:has(>.c-card.prose>ul:only-child:not(.guide-li
 
 .brochure-form .btn{justify-content:center}
 @media (max-width:640px){.brochure-form .bf-plans legend{float:none;margin-bottom:6px}}
+
+/* main Services page: two paragraphs across the page, all service prices */
+.wrap.narrow:has(>.c-card .two-paras){max-width:var(--wrap)}
+.two-paras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 36px}.two-paras p{margin:0}
+@media (max-width:800px){.two-paras{grid-template-columns:minmax(0,1fr)}}
+.c-card.prose:has(.all-rates){background:none;border:0;box-shadow:none;padding:0}
+.wrap.narrow:has(>.c-card .all-rates){max-width:var(--wrap)}
+@media (min-width:1000px){.prose .all-rates{grid-template-columns:repeat(3,minmax(0,1fr))}}
