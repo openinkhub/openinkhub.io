@@ -5,6 +5,9 @@
  *
  *   node tools/seo-company-posts.mjs      (then npm test)
  *
+ * "slug" in the first line keeps an existing address; its title, description and publish date are then kept too,
+ * unless "title" / "desc" are given.
+ *
  * First line of each file: <!--{"city","title","desc","near":[city slugs],"see":[href, text]}-->
  */
 import fs from "node:fs";
@@ -22,11 +25,11 @@ const strip = (h) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 const template = JSON.parse(fs.readFileSync(path.join(PAGES, "website-development-process.json"), "utf8"));
 const RETIRED = new Map(JSON.parse(fs.readFileSync(path.join(ROOT, "content", "seo", "retired.json"), "utf8")).redirects.map((r) => [r.from, r.to]));
 const files = fs.readdirSync(SRC).filter((f) => f.endsWith(".html"));
-const own = new Set(files.map((f) => f.replace(".html", "")));
+const own = new Map(files.map((f) => [f.replace(".html", ""), JSON.parse(/^<!--([\s\S]*?)-->/.exec(fs.readFileSync(path.join(SRC, f), "utf8"))[1]).slug || `seo-company-in-${f.replace(".html", "")}`]));
 
 function nearLink(s) {
   const name = s.replace(/-/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
-  if (own.has(s)) return `<a href="/seo-company-in-${s}/">SEO company in ${name}</a>`;
+  if (own.has(s)) return `<a href="/${own.get(s)}/">SEO company in ${name}</a>`;
   const old = `/best-seo-agency-in-${s}/`;
   if (RETIRED.has(old)) return `<a href="${RETIRED.get(old)}">${name} website development guide</a>`;
   if (!fs.existsSync(path.join(PAGES, `best-seo-agency-in-${s}.json`))) throw new Error(`unknown nearby city ${s}`);
@@ -37,7 +40,11 @@ for (const f of files) {
   const raw = fs.readFileSync(path.join(SRC, f), "utf8");
   const m = /^<!--([\s\S]*?)-->\s*/.exec(raw);
   const p = JSON.parse(m[1]);
-  const slug = `seo-company-in-${f.replace(".html", "")}`;
+  const slug = own.get(f.replace(".html", ""));
+  const file = path.join(PAGES, `${slug}.json`);
+  const prev = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;
+  p.title ||= prev.title;
+  p.desc ||= prev.head.meta.find((x) => x.key === "description").content;
   let html = raw.slice(m[0].length).trim();
   const h1 = strip(/<h1>([\s\S]*?)<\/h1>/.exec(html)[1]);
   const url = `${BASE}/${slug}/`;
@@ -47,13 +54,12 @@ for (const f of files) {
   html = html.replace("<h2>Frequently asked questions</h2>", links + "<h2>Frequently asked questions</h2>");
   const faqs = [...html.split("<h2>Frequently asked questions</h2>")[1].matchAll(/<h3>([\s\S]*?)<\/h3>\s*(<p>[\s\S]*?<\/p>)/g)].map((x) => ({ q: strip(x[1]), a: x[2] }));
   const firstP = strip(/<p>([\s\S]*?)<\/p>/.exec(html)[1]);
-  const file = path.join(PAGES, `${slug}.json`);
-  const prev = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;
   const head = JSON.parse(JSON.stringify(template.head));
   head.title = p.title;
   head.meta = head.meta.filter((x) => /^(robots|googlebot|bingbot)$/.test(x.key));
   head.meta.push({ attr: "name", key: "description", content: p.desc }, { attr: "property", key: "og:url", content: url },
     { attr: "property", key: "og:type", content: "article" }, { attr: "name", key: "twitter:card", content: "summary_large_image" });
+  if (slug.startsWith("best-seo-agency")) head.meta.find((x) => x.key === "robots").content = "index,follow"; // as on the live page (tools/verify.mjs)
   head.links = [{ rel: "canonical", href: url, hreflang: null, type: null, sizes: null }];
   head.jsonld = [];
   const same = prev && prev.content_html === html && prev.title === p.title;
