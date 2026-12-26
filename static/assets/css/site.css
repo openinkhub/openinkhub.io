@@ -732,3 +732,11 @@ ul.guide-links,.c-card ul.guide-links,.prose ul.guide-links{list-style:none;marg
 .prose .wa-plan .svc-card .spec{grid-column:2;grid-row:1/3;margin:0;font-size:16px}
 .prose .wa-plan .svc-card .spec+.btn{grid-column:3;grid-row:1/3;margin:0;align-self:center;padding:14px 28px;font-size:16px}
 @media (max-width:760px){.prose .wa-plan .svc-card{display:flex;align-items:stretch;gap:12px;padding:24px 22px}.prose .wa-plan .svc-card .spec+.btn{align-self:stretch}}
+.work-more{margin:18px 0 0;text-align:center}.work-more a{font-weight:700;color:var(--blue)}
+/* website development page: 6-card sections as 3 x 2, industries as a compact grid */
+main:has(.work-more) .hero-copy .lead{margin-top:16px}
+main:has(.work-more) .c-card.prose>ul:only-child:not(.guide-links){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+main:has(.work-more) .c-card.prose>ul:only-child:not(.guide-links)>li{margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:15px}
+main:has(.work-more) .c-card.prose>ul:only-child:not(.guide-links)>li::before{display:none}
+main:has(.work-more) .wrap.narrow:has(>.c-card.prose>ul:only-child:not(.guide-links)){max-width:var(--wrap)}
+@media (min-width:1000px){main:has(.work-more) .svc-grid.svc-cards-auto{grid-template-columns:repeat(3,minmax(0,1fr))}main:has(.work-more) .c-card.prose>ul:only-child:not(.guide-links){grid-template-columns:repeat(5,minmax(0,1fr))}}

@@ -21,14 +21,6 @@
       "to": "<p>In an increasingly digital world"
     }
   ],
-  "/website-design-agency/": [
-    {
-      "note": "Text-only 'Coming soon' grid replaced by the generated website-development guides grid",
-      "from": "<p>\n01Website Design",
-      "to": "<p>Get started</p>",
-      "replace": "<!--hub:website-development-->"
-    }
-  ],
   "/best-seo-agency-in-delhi/": [
     {
       "note": "uniqueness: shared service descriptions -> compact service links",

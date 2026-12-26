@@ -864,7 +864,7 @@ function serviceTpl(rec) {
   const quick = /<p>\s*<strong>Quick answer:<\/strong>([\s\S]*?)<\/p>/.exec(body);
   if (quick) body = body.replace(quick[0], "");
   const { heroCtas, heroStats, preRest, sections } = splitService(body);
-  let alt = false, out = "";
+  let alt = false, out = "", tail = "";
   const secOpen = () => ((alt = !alt) ? "section" : "section section-alt");
   if (heroStats.length >= 2) { out += `<section class="section section-tight"><div class="wrap"><ul class="about-stats figures">${heroStats.map((s) => `<li><b>${E(s.value)}</b><span>${E(s.label)}</span></li>`).join("")}</ul></div></section>`; alt = false; }
   const preHtml = preRest.map((b) => b.html).join("");
@@ -872,7 +872,12 @@ function serviceTpl(rec) {
   // recent client work (home.json work.pages) goes before the "In short" / FAQ / related services block
   let workDone = !HOME.work?.pages?.[rec.path] && !SS?.cta?.pages?.[rec.path];
   const addWork = () => { if (!workDone) { out += (HOME.work?.pages?.[rec.path] ? workForPage(rec.path, secOpen()) : "") + (SS?.cta?.pages?.[rec.path] ? successCta(rec.path, secOpen()) : ""); workDone = true; } };
-  for (const s of sections) {
+  // pages that place their work section themselves (home.json work.pages[path].after) also end with related services + the contact section
+  const after = HOME.work?.pages?.[rec.path]?.after, last = after ? sections.filter((s) => /^(related services|ready to)/i.test(s.title)).sort((x, y) => /^ready/i.test(x.title) - /^ready/i.test(y.title)) : [];
+  const ordered = [...sections.filter((s) => !last.includes(s)), ...last];
+  for (const [n, s] of ordered.entries()) {
+    if (after && n && ordered[n - 1].title.includes(after)) addWork();
+    if (last.length && s === last[0]) { addWork(); tail = out; out = ""; }
     if (/^in short|asked questions|^faq|frequently|^related services/i.test(s.title)) addWork();
     const cls = secOpen();
     const head = (ld = "") => `<div class="sec-head">${s.eyebrow ? `<span class="eyebrow">${E(s.eyebrow)}</span>` : ""}<h2 class="sec-title">${E(s.title)}</h2>${ld ? `<div class="sec-lead">${ld}</div>` : ""}</div>`;
@@ -899,10 +904,11 @@ function serviceTpl(rec) {
     }
     const r = renderBlocks(s.blocks, { icon });
     if (isWaPage(rec)) r.parts = r.parts.replace('class="about-metrics svc-metrics"', 'class="about-metrics svc-metrics one-card"'); // all figures in one card
-    const narrow = !/svc-grid|about-stats|about-metrics|guide-grid|svc-cards/.test(r.parts) && !(isWaPage(rec) ? /<table|guide-grid|guide-links/ : /<table/).test(r.parts + r.introCard);
+    const narrow = !/svc-grid|about-stats|about-metrics|guide-grid|svc-cards/.test(r.parts) && !(isWaPage(rec) || after ? /<table|guide-grid|guide-links/ : /<table/).test(r.parts + r.introCard);
     out += `<section class="${cls}"><div class="wrap${narrow ? " narrow" : ""}">${head(r.lead)}${r.introCard}${r.parts}</div></section>`;
   }
   addWork(); // no FAQ / in-short section: add it at the end
+  if (last.length) [out, tail] = [tail, out];
   const k = kitFor(rec, body, false);
   const faqs = /asked questions|frequently/i.test(body) || contentHasFaq(body, rec.faqs) ? "" : faqBlock(rec.faqs);
   const crumb = len(rec.title) < 60 ? rec.title : wcut(stripTags(h1), 60);
@@ -922,7 +928,7 @@ function serviceTpl(rec) {
 </section>
 <!--seo:content-->${out}<!--/seo:content-->
 ${kitSection(k)}
-${serviceArticles(rec, rec.path === "/whatsapp-ai-chatbot/" ? 3 : 2)}${faqs}`, "is-page is-service");
+${serviceArticles(rec, rec.path === "/whatsapp-ai-chatbot/" ? 3 : 2)}${faqs}${tail ? `<!--seo:content-->${tail}<!--/seo:content-->` : ""}`, "is-page is-service");
 }
 
 function pageTpl(rec) {
@@ -1188,6 +1194,7 @@ function workSection(W, items) {
     <a class="link-arrow" href="${E(w.url)}" target="_blank" rel="noopener">Visit ${E(w.url.replace(/^https?:\/\/(www\.)?|\/$/g, ""))}${icon("arrow")}</a></div>
   </article>`).join("")}</div>
   ${items.some((w) => w.pagespeed) ? `<p class="work-note">Scores: ${E(HOME.work.scores_note || "Google PageSpeed Insights")}.</p>` : ""}
+  ${W.more ? `<p class="work-more">${E(W.more.text)} <a href="${E(W.more.href)}">${E(W.more.label)}</a></p>` : ""}
   ${W.cta ? `<div class="work-cta"><a class="btn btn-primary" href="${E(W.cta.href)}">${E(W.cta.label)}${icon("arrow")}</a></div>` : ""}
 </div></section>`;
 }

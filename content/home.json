@@ -359,6 +359,12 @@
         "cta": {
           "label": "Get a quote for your website",
           "href": "/contact-us/"
+        },
+        "after": "Pricing",
+        "more": {
+          "text": "These are three of the 150+ websites we have built on WordPress, Node.js and Next.js.",
+          "label": "See our success stories",
+          "href": "/our-success-stories/"
         }
       },
       "/best-seo-services-in-india/": {
