@@ -1,0 +1,150 @@
+{
+  "url": "https://openinkhub.io/whatsapp-for-local-services/",
+  "path": "/whatsapp-for-local-services/",
+  "status": 200,
+  "type": "guide",
+  "guide": true,
+  "draft": false,
+  "status_published": true,
+  "hub": "/whatsapp-ai-chatbot/",
+  "whatsapp_guide": true,
+  "card_title": "Local Services",
+  "card_text": "Enquiries, bookings and reminders for salons, repairs and home services.",
+  "n": "12",
+  "title": "WhatsApp for Local Services & Repairs",
+  "h1": "WhatsApp for local services: enquiries, bookings and reminders",
+  "date": "2026-12-26T11:02:28",
+  "modified": "2026-12-26T11:02:28",
+  "author": "Hiten Neotia",
+  "excerpt": "How salons, repair shops, plumbers, cleaners and tutors use WhatsApp to catch enquiries, give estimates, book visits and win repeat work.",
+  "keyphrase_override": "whatsapp for local services",
+  "keyphrase_secondary_override": [
+    "whatsapp for small business",
+    "whatsapp booking for salons",
+    "whatsapp for home services"
+  ],
+  "categories": [
+    {
+      "name": "WhatsApp Automation",
+      "path": "/category/whatsapp-automation/"
+    }
+  ],
+  "tags": [],
+  "faqs": [
+    {
+      "q": "Which local businesses can use WhatsApp?",
+      "a": "<p>Any business that takes enquiries or bookings can, including salons, repair shops, electricians, plumbers, cleaners, tutors and gyms.</p>"
+    },
+    {
+      "q": "Can WhatsApp reply when I am busy on a job?",
+      "a": "<p>Yes. The Business App can send an away message, and a chatbot on the API can ask questions, collect photos and offer time slots.</p>"
+    },
+    {
+      "q": "Is WhatsApp Business free for a small shop?",
+      "a": "<p>The WhatsApp Business App is free. The API has message charges from Meta, and your provider may add a platform fee.</p>"
+    }
+  ],
+  "featured_image": null,
+  "content_html": "<h1>WhatsApp for local services: enquiries, bookings and reminders</h1>\n<p>WhatsApp for local services helps salons, repair shops, electricians, plumbers, cleaners, tutors and gyms turn enquiries into booked jobs. Customers describe the work, send a photo, pick a time and get updates in one chat. For an owner who is often on a job and cannot answer the phone, an instant reply can save work that would otherwise go to the next name on the list.</p>\n\n<h2>Catching enquiries while you work</h2>\n<p>An electrician on a ladder cannot take calls. Even so, the person with a dead switchboard wants an answer now. A WhatsApp bot can reply within seconds and collect the basics:</p>\n<ul>\n<li>What do you need help with?</li>\n<li>Which area are you in?</li>\n<li>Is it urgent, or can it wait a day or two?</li>\n<li>Can you send a photo or a short video?</li>\n</ul>\n<p>By the time you check your phone, the job is already described. If it is outside your area, the bot can say so politely and save everyone's time.</p>\n\n<h2>Photos make better estimates</h2>\n<p>A picture of a leaking pipe or a cracked phone screen often tells you more than a long call. With it, you can give a price range, bring the right parts and avoid a wasted visit. Be clear that the final price depends on inspection. Then keep the estimate in the chat, where both sides can look back at it.</p>\n\n<h2>Bookings and visit reminders</h2>\n<p>Salons, tutors and gyms work by appointment, while repair teams work in time windows. Both fit the same simple pattern:</p>\n<ol>\n<li>The customer chooses a service.</li>\n<li>They pick a free slot or window.</li>\n<li>They receive a confirmation with the name of the person coming, or your address.</li>\n<li>A reminder goes out before the visit, with a button to change the time.</li>\n</ol>\n<p>Our <a href=\"/whatsapp-chatbot-flow-builder/\">chatbot flow builder</a> guide shows how to design these steps without code.</p>\n\n<h2>Status updates, bills and payment</h2>\n<p>Customers mostly call to ask \"Is it ready?\" or \"Where is your technician?\" Answer before they ask. A repair shop can send \"Your washing machine is ready for pickup\", and a cleaning team can share its arrival time. When the work is done, send the bill, a payment link and any warranty terms in the same chat.</p>\n\n<h2>Repeat work through the year</h2>\n<p>Many local jobs come round again. An AC needs servicing before summer, a water purifier needs new filters and a haircut lasts a few weeks. Save the date of each job in your <a href=\"/whatsapp-crm-integration/\">CRM</a>, then send a reminder at the right time to customers who agreed to hear from you. A useful reminder feels like service, while random offers feel like spam.</p>\n\n<h2>Being found, then being chosen</h2>\n<p>People usually find a local business on Google Maps first. So add your WhatsApp link to your profile, website and shop board, and ask for a review after each job. Our <a href=\"/google-my-business/\">Google Business Profile service</a> covers the search side, and WhatsApp handles the conversation that follows.</p>\n\n<h2>App or API: which one do you need?</h2>\n<p>If you work alone and get a few chats a day, the free WhatsApp Business App may be enough. When several people need to reply, or enquiries arrive faster than you can answer, the API makes more sense. Our comparison of the <a href=\"/whatsapp-business-app-vs-api/\">Business App and the API</a> will help you decide.</p>\n\n<h2>First steps with WhatsApp for local services</h2>\n<p>Start with an instant reply and the four questions above. Next, add bookings and reminders, then yearly service messages. We set up the flows, templates and CRM link through our <a href=\"/whatsapp-ai-chatbot/\">WhatsApp AI chatbot and automation service</a>.</p>\n<h2>Frequently asked questions</h2><h3>Which local businesses can use WhatsApp?</h3><p>Any business that takes enquiries or bookings can, including salons, repair shops, electricians, plumbers, cleaners, tutors and gyms.</p><h3>Can WhatsApp reply when I am busy on a job?</h3><p>Yes. The Business App can send an away message, and a chatbot on the API can ask questions, collect photos and offer time slots.</p><h3>Is WhatsApp Business free for a small shop?</h3><p>The WhatsApp Business App is free. The API has message charges from Meta, and your provider may add a platform fee.</p>",
+  "content_source": "articles",
+  "head": {
+    "title": "WhatsApp for Local Services & Repairs | openink Hub",
+    "lang": "en-US",
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "@id": "https://openinkhub.io/whatsapp-for-local-services/#article",
+            "headline": "WhatsApp for Local Services & Repairs",
+            "description": "How salons, repair shops, plumbers, cleaners and tutors use WhatsApp to catch enquiries, give estimates, book visits and win repeat work.",
+            "url": "https://openinkhub.io/whatsapp-for-local-services/",
+            "datePublished": "2026-12-26T11:02:28+05:30",
+            "dateModified": "2026-12-26T11:02:28+05:30",
+            "author": {
+              "@type": "Person",
+              "name": "Hiten Neotia"
+            },
+            "publisher": {
+              "@id": "https://openinkhub.io/#organization"
+            },
+            "image": "https://openinkhub.io/wp-content/uploads/2026/07/business-process-optimization-1.webp"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://openinkhub.io/whatsapp-for-local-services/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://openinkhub.io/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "WhatsApp AI Chatbot",
+                "item": "https://openinkhub.io/whatsapp-ai-chatbot/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Local Services",
+                "item": "https://openinkhub.io/whatsapp-for-local-services/"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://openinkhub.io/whatsapp-for-local-services/"
+      }
+    ],
+    "meta": [
+      {
+        "attr": "name",
+        "key": "robots",
+        "content": "index, follow, max-image-preview:large"
+      },
+      {
+        "attr": "name",
+        "key": "description",
+        "content": "How salons, repair shops, plumbers, cleaners and tutors use WhatsApp to catch enquiries, give estimates, book visits and win repeat work."
+      },
+      {
+        "attr": "property",
+        "key": "og:title",
+        "content": "WhatsApp for Local Services & Repairs"
+      },
+      {
+        "attr": "property",
+        "key": "og:description",
+        "content": "How salons, repair shops, plumbers, cleaners and tutors use WhatsApp to catch enquiries, give estimates, book visits and win repeat work."
+      },
+      {
+        "attr": "property",
+        "key": "og:type",
+        "content": "article"
+      },
+      {
+        "attr": "property",
+        "key": "og:url",
+        "content": "https://openinkhub.io/whatsapp-for-local-services/"
+      },
+      {
+        "attr": "property",
+        "key": "og:image",
+        "content": "https://openinkhub.io/wp-content/uploads/2026/07/business-process-optimization-1.webp"
+      },
+      {
+        "attr": "name",
+        "key": "twitter:card",
+        "content": "summary_large_image"
+      }
+    ]
+  }
+}

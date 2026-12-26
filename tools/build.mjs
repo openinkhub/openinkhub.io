@@ -916,7 +916,7 @@ function pageTpl(rec) {
   const crumb = len(rec.title) < 60 ? rec.title : wcut(h1Txt, 60);
   return document_(rec, `<section class="page-hero${legal ? " page-hero-sm" : ""}">
   <div class="wrap ${heroImg ? "hero-split" : ""}">
-    <div>${breadcrumb(rec.hub ? [["Website Design & Development", rec.hub], [rec.card_title || crumb, null]] : [[crumb, null]])}
+    <div>${breadcrumb(rec.hub ? [[rec.whatsapp_guide ? "WhatsApp AI Chatbot" : "Website Design & Development", rec.hub], [rec.card_title || crumb, null]] : [[crumb, null]])}
     ${eyebrow ? `<span class="eyebrow">${E(eyebrow)}</span>` : ""}
     <h1>${h1}</h1>${lead ? `<!--seo:content-->${lead}<!--/seo:content-->` : ""}
     ${legal ? "" : rec.plan ? `<div class="hero-ctas"><a class="btn btn-primary" href="#brochure">Download the brochure</a><a class="btn btn-ghost" href="/contact-us/">Contact Us</a></div>` : `<div class="hero-ctas"><a class="btn btn-primary" href="${E(CFG.contact.demo_url)}" target="_blank" rel="noopener">Schedule a Free Demo</a><a class="btn btn-ghost" href="/contact-us/">Contact Us</a></div>`}

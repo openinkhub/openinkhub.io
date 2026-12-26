@@ -391,6 +391,82 @@
           "Most charge a setup fee and a monthly retainer, and pass Meta's message charges through at cost."
         ]
       ]
+    },
+    {
+      "n": "11",
+      "slug": "whatsapp-for-restaurants",
+      "status": "published",
+      "card_title": "Restaurants & Cafes",
+      "card_text": "Menus, table bookings, direct orders and repeat-visit offers.",
+      "title": "WhatsApp for Restaurants: Bookings & Orders",
+      "h1": "WhatsApp for restaurants: menus, bookings and orders",
+      "description": "How restaurants, cafes and cloud kitchens use WhatsApp to share menus, take table bookings and direct orders, collect feedback and bring diners back.",
+      "keyphrase": "whatsapp for restaurants",
+      "secondary": [
+        "whatsapp ordering for restaurants",
+        "restaurant whatsapp chatbot",
+        "whatsapp menu"
+      ],
+      "outline": [
+        "Sharing the menu",
+        "Table bookings",
+        "Direct orders",
+        "Repeat visits",
+        "Feedback",
+        "FAQs"
+      ],
+      "faqs": [
+        [
+          "Can customers order food on WhatsApp?",
+          "Yes. They can choose dishes from a menu or catalog, share their address and pay through a link, all from the chat."
+        ],
+        [
+          "Do restaurants need the WhatsApp Business API?",
+          "A small cafe can start with the free WhatsApp Business App. The API suits restaurants that want a chatbot, several staff on one number or booking software connected."
+        ],
+        [
+          "How do I put my restaurant menu on WhatsApp?",
+          "Add your dishes to a WhatsApp catalog, or set an automatic reply that sends a menu PDF or link. A QR code on each table can open the chat."
+        ]
+      ]
+    },
+    {
+      "n": "12",
+      "slug": "whatsapp-for-local-services",
+      "status": "published",
+      "card_title": "Local Services",
+      "card_text": "Enquiries, bookings and reminders for salons, repairs and home services.",
+      "title": "WhatsApp for Local Services & Repairs",
+      "h1": "WhatsApp for local services: enquiries, bookings and reminders",
+      "description": "How salons, repair shops, plumbers, cleaners and tutors use WhatsApp to catch enquiries, give estimates, book visits and win repeat work.",
+      "keyphrase": "whatsapp for local services",
+      "secondary": [
+        "whatsapp for small business",
+        "whatsapp booking for salons",
+        "whatsapp for home services"
+      ],
+      "outline": [
+        "Catching enquiries",
+        "Photo estimates",
+        "Bookings",
+        "Status updates",
+        "Repeat work",
+        "FAQs"
+      ],
+      "faqs": [
+        [
+          "Which local businesses can use WhatsApp?",
+          "Any business that takes enquiries or bookings can, including salons, repair shops, electricians, plumbers, cleaners, tutors and gyms."
+        ],
+        [
+          "Can WhatsApp reply when I am busy on a job?",
+          "Yes. The Business App can send an away message, and a chatbot on the API can ask questions, collect photos and offer time slots."
+        ],
+        [
+          "Is WhatsApp Business free for a small shop?",
+          "The WhatsApp Business App is free. The API has message charges from Meta, and your provider may add a platform fee."
+        ]
+      ]
     }
   ]
 }

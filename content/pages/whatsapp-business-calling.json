@@ -9,7 +9,7 @@
   "hub": "/whatsapp-ai-chatbot/",
   "whatsapp_guide": true,
   "card_title": "WhatsApp Voice Calling",
-  "card_text": "Voice calls inside the same WhatsApp chat, routed to your team.",
+  "card_text": "Inbound and outbound calls in the same chat, with voice menus, routing and recording.",
   "n": "07",
   "title": "WhatsApp Business Calling: Voice in Chat",
   "h1": "WhatsApp business calling: adding voice to your WhatsApp support",

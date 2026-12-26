@@ -1,0 +1,150 @@
+{
+  "url": "https://openinkhub.io/whatsapp-for-restaurants/",
+  "path": "/whatsapp-for-restaurants/",
+  "status": 200,
+  "type": "guide",
+  "guide": true,
+  "draft": false,
+  "status_published": true,
+  "hub": "/whatsapp-ai-chatbot/",
+  "whatsapp_guide": true,
+  "card_title": "Restaurants & Cafes",
+  "card_text": "Menus, table bookings, direct orders and repeat-visit offers.",
+  "n": "11",
+  "title": "WhatsApp for Restaurants: Bookings & Orders",
+  "h1": "WhatsApp for restaurants: menus, bookings and orders",
+  "date": "2026-12-26T11:02:28",
+  "modified": "2026-12-26T11:02:28",
+  "author": "Hiten Neotia",
+  "excerpt": "How restaurants, cafes and cloud kitchens use WhatsApp to share menus, take table bookings and direct orders, collect feedback and bring diners back.",
+  "keyphrase_override": "whatsapp for restaurants",
+  "keyphrase_secondary_override": [
+    "whatsapp ordering for restaurants",
+    "restaurant whatsapp chatbot",
+    "whatsapp menu"
+  ],
+  "categories": [
+    {
+      "name": "WhatsApp Automation",
+      "path": "/category/whatsapp-automation/"
+    }
+  ],
+  "tags": [],
+  "faqs": [
+    {
+      "q": "Can customers order food on WhatsApp?",
+      "a": "<p>Yes. They can choose dishes from a menu or catalog, share their address and pay through a link, all from the chat.</p>"
+    },
+    {
+      "q": "Do restaurants need the WhatsApp Business API?",
+      "a": "<p>A small cafe can start with the free WhatsApp Business App. The API suits restaurants that want a chatbot, several staff on one number or booking software connected.</p>"
+    },
+    {
+      "q": "How do I put my restaurant menu on WhatsApp?",
+      "a": "<p>Add your dishes to a WhatsApp catalog, or set an automatic reply that sends a menu PDF or link. A QR code on each table can open the chat.</p>"
+    }
+  ],
+  "featured_image": null,
+  "content_html": "<h1>WhatsApp for restaurants: menus, bookings and orders</h1>\n<p>WhatsApp for restaurants puts the menu, table bookings, orders and offers in the app your diners already use. A guest scans a QR code or taps a link, sees today's menu, books a table or places an order, and gets a confirmation in the same chat. Meanwhile, your staff spend less time on the phone during the dinner rush.</p>\n\n<h2>Sharing the menu on WhatsApp</h2>\n<p>Most first messages to a restaurant ask for one thing: the menu. So make that reply automatic. When someone says \"menu\", the chatbot can send a PDF, a link, or a product catalog with photos and prices. Keep it current, because an old price list causes arguments at the counter. Buttons such as \"Veg\", \"Non-veg\" and \"Today's special\" help people find a dish quickly. Our guide to the <a href=\"/whatsapp-catalog/\">WhatsApp catalog</a> explains how to set up items, photos and carts.</p>\n\n<h2>Taking table bookings</h2>\n<p>A booking flow needs only a few questions:</p>\n<ol>\n<li>Which date and time?</li>\n<li>How many guests?</li>\n<li>Indoor, outdoor or family section?</li>\n<li>Is it a birthday or another special occasion?</li>\n</ol>\n<p>The guest then receives a confirmation with your address and map link. Later, a short reminder with \"Coming\" and \"Cancel\" buttons tells you which tables will be free. Large parties are different. For a group of twenty, let the bot pass the chat to your manager, who can discuss a set menu and an advance.</p>\n\n<h2>Direct orders and delivery updates</h2>\n<p>Orders that come straight to you do not carry a food delivery app's commission. On WhatsApp, a regular customer can pick dishes, share a location and pay through a link. After that, simple updates keep them informed: order accepted, being cooked, out for delivery. Before you start, decide your delivery area, minimum order and last order time, and let the bot state them clearly. Delivery apps still bring new customers, so many kitchens use both.</p>\n\n<h2>Bringing diners back</h2>\n<p>Repeat guests keep a restaurant going. With their permission, you can send:</p>\n<ul>\n<li><strong>Weekday offers:</strong> a lunch combo for people who work nearby.</li>\n<li><strong>Festival menus:</strong> a Diwali sweet box or an Eid special, with a pre-order button.</li>\n<li><strong>Birthday treats:</strong> a free dessert during the birthday week.</li>\n<li><strong>New dishes:</strong> one good photo and one line of text.</li>\n</ul>\n<p>Two or three messages a month is plenty for most places. See our <a href=\"/whatsapp-broadcast-messaging/\">broadcast messaging</a> guide for opt-in and template rules.</p>\n\n<h2>Feedback before it becomes a bad review</h2>\n<p>An hour or two after the meal, ask one question: \"How was your food today?\" If the reply is unhappy, alert the manager at once, so the problem can be put right the same evening. Also share your Google review link with every guest, not only the happy ones, because Google does not allow businesses to ask selectively for good reviews.</p>\n\n<h2>Cafes, cloud kitchens and multiple outlets</h2>\n<p>A cafe may only need a menu and pre-orders for pickup. A cloud kitchen, on the other hand, depends on order flow and delivery updates. If you run several outlets, ask for the customer's area first, then send the chat to the nearest branch through a <a href=\"/whatsapp-team-inbox/\">shared team inbox</a>.</p>\n\n<h2>Getting started with WhatsApp for restaurants</h2>\n<p>Begin with the menu reply and table bookings, and print a QR code for tables, bills and takeaway bags. Once those run smoothly, add ordering, then offers. We build the chatbot, catalog and message templates through our <a href=\"/whatsapp-ai-chatbot/\">WhatsApp AI chatbot and automation service</a>.</p>\n<h2>Frequently asked questions</h2><h3>Can customers order food on WhatsApp?</h3><p>Yes. They can choose dishes from a menu or catalog, share their address and pay through a link, all from the chat.</p><h3>Do restaurants need the WhatsApp Business API?</h3><p>A small cafe can start with the free WhatsApp Business App. The API suits restaurants that want a chatbot, several staff on one number or booking software connected.</p><h3>How do I put my restaurant menu on WhatsApp?</h3><p>Add your dishes to a WhatsApp catalog, or set an automatic reply that sends a menu PDF or link. A QR code on each table can open the chat.</p>",
+  "content_source": "articles",
+  "head": {
+    "title": "WhatsApp for Restaurants: Bookings & Orders | openink Hub",
+    "lang": "en-US",
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "@id": "https://openinkhub.io/whatsapp-for-restaurants/#article",
+            "headline": "WhatsApp for Restaurants: Bookings & Orders",
+            "description": "How restaurants, cafes and cloud kitchens use WhatsApp to share menus, take table bookings and direct orders, collect feedback and bring diners back.",
+            "url": "https://openinkhub.io/whatsapp-for-restaurants/",
+            "datePublished": "2026-12-26T11:02:28+05:30",
+            "dateModified": "2026-12-26T11:02:28+05:30",
+            "author": {
+              "@type": "Person",
+              "name": "Hiten Neotia"
+            },
+            "publisher": {
+              "@id": "https://openinkhub.io/#organization"
+            },
+            "image": "https://openinkhub.io/wp-content/uploads/2026/07/business-process-optimization-1.webp"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://openinkhub.io/whatsapp-for-restaurants/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://openinkhub.io/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "WhatsApp AI Chatbot",
+                "item": "https://openinkhub.io/whatsapp-ai-chatbot/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Restaurants & Cafes",
+                "item": "https://openinkhub.io/whatsapp-for-restaurants/"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://openinkhub.io/whatsapp-for-restaurants/"
+      }
+    ],
+    "meta": [
+      {
+        "attr": "name",
+        "key": "robots",
+        "content": "index, follow, max-image-preview:large"
+      },
+      {
+        "attr": "name",
+        "key": "description",
+        "content": "How restaurants, cafes and cloud kitchens use WhatsApp to share menus, take table bookings and direct orders, collect feedback and bring diners back."
+      },
+      {
+        "attr": "property",
+        "key": "og:title",
+        "content": "WhatsApp for Restaurants: Bookings & Orders"
+      },
+      {
+        "attr": "property",
+        "key": "og:description",
+        "content": "How restaurants, cafes and cloud kitchens use WhatsApp to share menus, take table bookings and direct orders, collect feedback and bring diners back."
+      },
+      {
+        "attr": "property",
+        "key": "og:type",
+        "content": "article"
+      },
+      {
+        "attr": "property",
+        "key": "og:url",
+        "content": "https://openinkhub.io/whatsapp-for-restaurants/"
+      },
+      {
+        "attr": "property",
+        "key": "og:image",
+        "content": "https://openinkhub.io/wp-content/uploads/2026/07/business-process-optimization-1.webp"
+      },
+      {
+        "attr": "name",
+        "key": "twitter:card",
+        "content": "summary_large_image"
+      }
+    ]
+  }
+}
