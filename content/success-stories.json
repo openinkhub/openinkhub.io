@@ -1,16 +1,16 @@
 {
-  "_note": "Our Success Stories page (/our-success-stories/) and the CTA band on the home page and matching service pages. Rendered by successTpl / successCta in tools/build.mjs. sites: 3 client websites, then the 135 WordPress websites from Blogsite_Industry_Domain_Keyword_Mapping_135_Sites.xlsx (sheet Website Editorial Strategy). Each card links its URL with a keyword anchor (URLs are never shown) and says what the site is built with (built). Screenshots: node tools/shoot-sites.mjs.",
+  "_note": "Our Success Stories page (/our-success-stories/) and the CTA band on the home page and matching service pages. Rendered by successTpl / successCta in tools/build.mjs. sites: 3 client websites, then the 135 WordPress websites from Blogsite_Industry_Domain_Keyword_Mapping_135_Sites.xlsx (sheet Website Editorial Strategy), then 14 more of the 150-site list (added 2026-12-26). Each card links its URL with a keyword anchor (URLs are never shown) and says what the site is built with (built). Screenshots: node tools/shoot-sites.mjs.",
   "path": "/our-success-stories/",
   "eyebrow": "Our Success Stories",
   "h1": "Our Success Stories: 150+ Websites Built and Ranked",
-  "lead": "These success stories show how Openink Hub has built 150+ websites on WordPress, Node.js and Next.js. They range from client business sites to 136 WordPress websites, each mapped to its own target keyword. We plan each site around a target keyword, build it for speed, and connect it to the tools that help it rank.",
+  "lead": "These success stories show how Openink Hub has built 150+ websites on WordPress, Node.js and Next.js. They range from client business sites to 150 WordPress websites, each mapped to its own target keyword. We plan each site around a target keyword, build it for speed, and connect it to the tools that help it rank.",
   "stats": [
     {
       "value": "150+",
       "label": "Websites built"
     },
     {
-      "value": "136",
+      "value": "150",
       "label": "WordPress websites mapped to keywords"
     },
     {
@@ -75,14 +75,14 @@
   },
   "network": {
     "eyebrow": "WordPress-built websites",
-    "h2": "138 websites we built on WordPress and more, each mapped to a target keyword",
-    "intro": "136 of these websites run on WordPress, and two client sites use a custom PHP build and React. Each one has its own focus, audience and primary keyword. Every card links to the site through its target keyword, so you can see the topic it is built to rank for.",
+    "h2": "152 websites we built on WordPress and more, each mapped to a target keyword",
+    "intro": "150 of these websites run on WordPress, and two client sites use a custom PHP build and React. Each one has its own focus, audience and primary keyword. Every card links to the site through its target keyword, so you can see the topic it is built to rank for.",
     "note": "Use the search box to find a site by keyword, industry or audience."
   },
   "cta": {
     "eyebrow": "Our Success Stories",
     "h2": "150+ websites built on WordPress, Node.js and Next.js",
-    "text": "See our three featured client builds and 138 websites we built on WordPress and more, each mapped to a target keyword and built to rank.",
+    "text": "See our three featured client builds and 152 websites we built on WordPress and more, each mapped to a target keyword and built to rank.",
     "label": "See our success stories",
     "pages": {
       "/": {
@@ -1788,6 +1788,174 @@
       "category": "Commerce & Consumer Insights",
       "positioning": "Commerce, products and consumer decision-making",
       "audience": "Consumers, retailers, entrepreneurs, business professionals",
+      "built": "WordPress"
+    },
+    {
+      "name": "Hiten Neotia",
+      "edition": "Main site",
+      "url": "https://hitenneotia.online/",
+      "keyword": "IT and AI technology explained",
+      "anchor": "IT, advanced technology and AI explained",
+      "theme": "AI & Advanced Technology",
+      "category": "AI & Emerging Technology",
+      "positioning": "Explainers and analysis on IT, advanced technology and AI",
+      "audience": "Founders, developers, IT teams",
+      "built": "WordPress"
+    },
+    {
+      "name": "World Buzz Online",
+      "edition": "Main site",
+      "url": "https://worldbuzz.online/",
+      "keyword": "Worldwide current affairs",
+      "anchor": "Worldwide current affairs",
+      "theme": "World News",
+      "category": "Industry News & Developments",
+      "positioning": "World news, geopolitics and the global economy, clearly explained",
+      "audience": "General readers, professionals",
+      "built": "WordPress"
+    },
+    {
+      "name": "Openink Hub",
+      "edition": "Web edition",
+      "url": "https://web.openinkhub.io/",
+      "keyword": "Business knowledge for startups",
+      "anchor": "Business knowledge for startups and MSMEs",
+      "theme": "Knowledge & Business Education",
+      "category": "Business Knowledge & Explainers",
+      "positioning": "Foundational business knowledge in simple words",
+      "audience": "B2B businesses, startups, MSMEs",
+      "built": "WordPress"
+    },
+    {
+      "name": "ePaniPuriCart",
+      "edition": "Web edition",
+      "url": "https://web.epanipuricart.com/",
+      "keyword": "Food franchise business",
+      "anchor": "Starting and running a food franchise",
+      "theme": "Food & Franchise",
+      "category": "Food & Franchise",
+      "positioning": "Guides to food franchises, carts, kiosks and quick-service formats",
+      "audience": "Franchise owners, food entrepreneurs",
+      "built": "WordPress"
+    },
+    {
+      "name": "CrazyShots",
+      "edition": "App edition",
+      "url": "https://app.crazyshots.in/",
+      "keyword": "Consumer durables startups in India",
+      "anchor": "Consumer durables and startups in India",
+      "theme": "Consumer Technology",
+      "category": "Commerce & Consumer Insights",
+      "positioning": "Startup stories and buying trends in consumer durables",
+      "audience": "Startup founders, consumer brands",
+      "built": "WordPress"
+    },
+    {
+      "name": "Hiten Neotia",
+      "edition": "App edition",
+      "url": "https://app.hitenneotia.online/",
+      "keyword": "Software, cloud and cybersecurity",
+      "anchor": "Software, cloud and cybersecurity notes",
+      "theme": "Software & Security",
+      "category": "Technology & Innovation",
+      "positioning": "Engineering notes on software, cloud, cybersecurity and regulated tech",
+      "audience": "Developers, IT teams, CTOs",
+      "built": "WordPress"
+    },
+    {
+      "name": "World Buzz Online",
+      "edition": "App edition",
+      "url": "https://app.worldbuzz.online/",
+      "keyword": "Current affairs explained",
+      "anchor": "Current affairs explained",
+      "theme": "World News",
+      "category": "Editorial Stories & Explainers",
+      "positioning": "Short briefings on trade, elections, world organisations and global health",
+      "audience": "General readers, students",
+      "built": "WordPress"
+    },
+    {
+      "name": "Openink Hub",
+      "edition": "App edition",
+      "url": "https://app.openinkhub.io/",
+      "keyword": "AI agents and automation",
+      "anchor": "AI agents and automation engineering",
+      "theme": "AI & Automation",
+      "category": "AI & Emerging Technology",
+      "positioning": "Guides to building AI agents, voice and chat automation",
+      "audience": "Developers, product teams",
+      "built": "WordPress"
+    },
+    {
+      "name": "ePaniPuriCart",
+      "edition": "App edition",
+      "url": "https://app.epanipuricart.com/",
+      "keyword": "Food technology",
+      "anchor": "Food technology for kitchens and carts",
+      "theme": "Food Technology",
+      "category": "Food & Franchise",
+      "positioning": "Ordering, POS, kitchen automation, food safety and vending",
+      "audience": "Cloud kitchens, cart owners",
+      "built": "WordPress"
+    },
+    {
+      "name": "CrazyShots",
+      "edition": "Site edition",
+      "url": "https://site.crazyshots.in/",
+      "keyword": "FMCG business in India",
+      "anchor": "FMCG business in India",
+      "theme": "FMCG",
+      "category": "Commerce & Consumer Insights",
+      "positioning": "News, analysis and route-to-market playbooks for FMCG",
+      "audience": "FMCG founders, distributors, retailers",
+      "built": "WordPress"
+    },
+    {
+      "name": "Hiten Neotia",
+      "edition": "Site edition",
+      "url": "https://site.hitenneotia.online/",
+      "keyword": "AI tools for business",
+      "anchor": "AI tools and automation for business",
+      "theme": "AI & Automation",
+      "category": "AI & Emerging Technology",
+      "positioning": "Practical guides to AI tools, automation and AI search",
+      "audience": "Business owners, marketers, MSMEs",
+      "built": "WordPress"
+    },
+    {
+      "name": "World Buzz Online",
+      "edition": "Site edition",
+      "url": "https://site.worldbuzz.online/",
+      "keyword": "World news by region",
+      "anchor": "World news by region",
+      "theme": "World News",
+      "category": "Industry News & Developments",
+      "positioning": "Current affairs from Asia-Pacific, South Asia, Europe, the Americas and Africa",
+      "audience": "General readers, professionals",
+      "built": "WordPress"
+    },
+    {
+      "name": "Openink Hub",
+      "edition": "Site edition",
+      "url": "https://site.openinkhub.io/",
+      "keyword": "AI-ready websites",
+      "anchor": "AI-ready websites and digital platforms",
+      "theme": "Web Technology",
+      "category": "Technology & Innovation",
+      "positioning": "Guides to AI search, performance, structured data, security and web apps",
+      "audience": "Business owners, web teams",
+      "built": "WordPress"
+    },
+    {
+      "name": "ePaniPuriCart",
+      "edition": "Site edition",
+      "url": "https://site.epanipuricart.com/",
+      "keyword": "Food-tech startups",
+      "anchor": "Food innovation and food-tech startups",
+      "theme": "Food Technology",
+      "category": "Food & Franchise",
+      "positioning": "Food science, packaging and street-food innovation",
+      "audience": "Food founders, product teams",
       "built": "WordPress"
     }
   ]

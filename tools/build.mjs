@@ -1234,7 +1234,7 @@ function successTpl(rec) {
   const cards = S.sites.map((s) => `<article class="ss-card" data-cat="${E(s.category)}">
     ${ssShot(s)}
     <div class="ss-card-top"><span class="tag">${E(s.category)}</span><span class="ss-built">${E(s.built || "WordPress")}</span></div>
-    <h3>${E(s.name)} <small class="ss-ed">${E(s.edition)}</small></h3><p>${E(s.positioning)}. For ${E(s.audience.toLowerCase())}.</p>
+    <h3>${E(s.name)} <small class="ss-ed">${E(s.edition)}</small></h3><p>${E(s.positioning)}. For ${E(s.audience.replace(/\b[A-Z][a-z]+(?![A-Z])\b/g, (w) => w.toLowerCase()))}.</p>
     <p class="ss-kw"><span>Target keyword</span>${ssLink(s, false)}</p></article>`).join("");
   return document_(rec, `<section class="hero hero-about hero-service">
   <div class="hero-bg" aria-hidden="true"></div>
