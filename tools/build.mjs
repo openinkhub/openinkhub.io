@@ -19,7 +19,7 @@ import { kitHtml, cardify, cardLists, faqPlain, openDetails, fixLinks } from "./
 import { simplifyHtml } from "./content-rules.mjs";
 import { splitService, renderBlocks, ctaRow } from "./service-layout.mjs";
 import { addCaseStudy } from "./case-studies.mjs";
-import { GOOGLE_CLIENT_ID } from "../functions/_lib/google-client.js";
+import { GOOGLE_CLIENT_ID, GOOGLE_BOX } from "../functions/_lib/google-client.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const C = path.join(ROOT, "content");
@@ -490,7 +490,7 @@ const SERVICE_PAGES = new Set([...CFG.nav.flatMap((n) => (n.children ? [n.href, 
 const COOKIE_BOX = true; // shown on service pages; wording approved by the owner 2026-12-29 (static/assets/js/lead.js, ask() and callback())
 const leadMode = (p) => (p === "/" ? "home" : SERVICE_PAGES.has(p) ? (COOKIE_BOX ? "service" : "") : p === "/cookie/" ? "policy" : "");
 const leadTag = (p) => (leadMode(p) ? `
-<script src="/assets/js/lead.js?v=${VERSION}" defer data-lead="${leadMode(p)}"${p === "/" && GOOGLE_CLIENT_ID ? ` data-client="${E(GOOGLE_CLIENT_ID)}"` : ""}></script>` : "");
+<script src="/assets/js/lead.js?v=${VERSION}" defer data-lead="${leadMode(p)}"${p === "/" && GOOGLE_BOX && GOOGLE_CLIENT_ID ? ` data-client="${E(GOOGLE_CLIENT_ID)}"` : ""}></script>` : "");
 
 const document_ = (rec, body, bodyClass = "") => `<!DOCTYPE html>
 <html lang="en-IN">
