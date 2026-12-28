@@ -487,7 +487,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 // and ad cookies stay off until the visitor accepts; "Reject" switches them off on every page.
 const SERVICE_PAGES = new Set([...CFG.nav.flatMap((n) => (n.children ? [n.href, ...(n.pages || [])] : [])), ...Object.keys(RULES.brochure_pages || {}), ...AIP.plans.map((p) => `/${p.slug}/`)]
   .filter((p) => p.startsWith("/") && !p.startsWith("/category/")));
-const COOKIE_BOX = false; // 2026-12-29: waiting for the owner to approve the wording (static/assets/js/lead.js, ask() and callback()); true = shown on service pages
+const COOKIE_BOX = true; // shown on service pages; wording approved by the owner 2026-12-29 (static/assets/js/lead.js, ask() and callback())
 const leadMode = (p) => (p === "/" ? "home" : SERVICE_PAGES.has(p) ? (COOKIE_BOX ? "service" : "") : p === "/cookie/" ? "policy" : "");
 const leadTag = (p) => (leadMode(p) ? `
 <script src="/assets/js/lead.js?v=${VERSION}" defer data-lead="${leadMode(p)}"${p === "/" && GOOGLE_CLIENT_ID ? ` data-client="${E(GOOGLE_CLIENT_ID)}"` : ""}></script>` : "");

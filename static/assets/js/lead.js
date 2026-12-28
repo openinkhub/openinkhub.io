@@ -81,13 +81,13 @@
     note(); callback();
   }
   function ask() {
-    show('<p class="lead-title">Your cookie choice</p><p>With your permission, we remember which pages you visit and how you found us, and use analytics and advertising cookies. If you contact us, we see those visit details too. <a href="/cookie/">Cookie policy</a></p><div class="lead-btns"><button type="button" class="btn btn-primary btn-sm" data-yes>Accept</button><button type="button" class="btn btn-ghost btn-sm" data-no>Reject</button></div>', "Cookie choice");
+    show('<p class="lead-title">We use cookies</p><p>We use cookies to remember your visit, measure our website and show relevant ads. If you contact us, we also see the pages you visited. <a href="/cookie/">Cookie policy</a></p><div class="lead-btns"><button type="button" class="btn btn-primary btn-sm" data-yes>Accept</button><button type="button" class="btn btn-ghost btn-sm" data-no>Reject</button></div>', "Cookie choice");
     on("[data-yes]", function () { choose("yes"); });
     on("[data-no]", function () { choose("no"); });
   }
   function callback() {
     if (mode !== "service" || get("oih_name") || recent()) { hide(); return; }
-    show('<p class="lead-title">Want us to call you?</p><p>This is optional. We use these details only to contact you about our services. <a href="/privacy-policy/">Privacy policy</a></p><form novalidate><label>Your name<input name="name" autocomplete="name" maxlength="80" required></label><label>WhatsApp number<input name="phone" type="tel" autocomplete="tel" maxlength="20" required></label><input class="lead-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="lead-status" role="status"></p><div class="lead-btns"><button class="btn btn-primary btn-sm">Call me back</button><button type="button" class="btn btn-ghost btn-sm" data-skip>No thanks</button></div></form>', "Call-back request");
+    show('<p class="lead-title">Talk to our team</p><p>Share your name and WhatsApp number and we will contact you about our services. This is optional. <a href="/privacy-policy/">Privacy policy</a></p><form novalidate><label>Your name<input name="name" autocomplete="name" maxlength="80" required></label><label>WhatsApp number<input name="phone" type="tel" autocomplete="tel" maxlength="20" required></label><input class="lead-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="lead-status" role="status"></p><div class="lead-btns"><button class="btn btn-primary btn-sm">Contact me</button><button type="button" class="btn btn-ghost btn-sm" data-skip>No thanks</button></div></form>', "Call-back request");
     on("[data-skip]", function () { later(); hide(); });
     box.querySelector("form").addEventListener("submit", function (e) {
       e.preventDefault();
