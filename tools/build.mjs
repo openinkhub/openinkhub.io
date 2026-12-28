@@ -19,6 +19,7 @@ import { kitHtml, cardify, cardLists, faqPlain, openDetails, fixLinks } from "./
 import { simplifyHtml } from "./content-rules.mjs";
 import { splitService, renderBlocks, ctaRow } from "./service-layout.mjs";
 import { addCaseStudy } from "./case-studies.mjs";
+import { GOOGLE_CLIENT_ID } from "../functions/_lib/google-client.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const C = path.join(ROOT, "content");
@@ -463,12 +464,14 @@ const ADSENSE = /^ca-pub-\d{16}$/.test(CFG.analytics?.adsense || "") ? CFG.analy
 const tagsHead = (GTM || GA4 || ADSENSE) ? `${ADSENSE ? `<meta name="google-adsense-account" content="${ADSENSE}">
 ` : ""}<script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+var oihC=(/(?:^|; )oih_consent=(yes|no)/.exec(document.cookie)||[])[1],oihOff=oihC==='no'||(!oihC&&/*ask*/false);
+if(oihOff)gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
 (function(w,d){function add(src,x){var j=d.createElement('script');j.async=true;j.src=src;if(x)j.crossOrigin='anonymous';d.head.appendChild(j)}
 var fp=[].concat(w.google_tags_first_party||[]).map(String);function cf(id){return fp.indexOf(id)>-1}
 ${GA4 ? `if(!cf('${GA4}')){gtag('js',new Date());gtag('config','${GA4}');}` : ""}${GTM ? `if(!cf('${GTM}'))dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});` : ""}
 function tags(){${GTM ? `if(!cf('${GTM}'))add('https://www.googletagmanager.com/gtm.js?id=${GTM}');` : ""}${GA4 ? `if(!fp.length)add('https://www.googletagmanager.com/gtag/js?id=${GA4}');` : ""}}
 if(d.readyState==='complete')tags();else w.addEventListener('load',function(){setTimeout(tags,0)});
-${ADSENSE ? `var ads=false,ev=['scroll','pointerdown','keydown','touchstart'];function adsense(){if(ads)return;ads=true;ev.forEach(function(e){w.removeEventListener(e,adsense)});add('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE}',1)}
+${ADSENSE ? `var ads=false,ev=['scroll','pointerdown','keydown','touchstart'];function adsense(){if(ads||oihOff)return;ads=true;ev.forEach(function(e){w.removeEventListener(e,adsense)});add('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE}',1)}
 ev.forEach(function(e){w.addEventListener(e,adsense,{passive:true,once:true})});` : ""}
 })(window,document);
 </script>
@@ -479,10 +482,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 ` : "";
 
+// Leads by permission (static/assets/js/lead.js + functions/api/lead.js): Google sign-in on the home page (only once
+// functions/_lib/google-client.js has a client ID), cookie choice and call-back form on service pages. On service pages analytics
+// and ad cookies stay off until the visitor accepts; "Reject" switches them off on every page.
+const SERVICE_PAGES = new Set([...CFG.nav.flatMap((n) => (n.children ? [n.href, ...(n.pages || [])] : [])), ...Object.keys(RULES.brochure_pages || {}), ...AIP.plans.map((p) => `/${p.slug}/`)]
+  .filter((p) => p.startsWith("/") && !p.startsWith("/category/")));
+const leadMode = (p) => (p === "/" ? "home" : SERVICE_PAGES.has(p) ? "service" : p === "/cookie/" ? "policy" : "");
+const leadTag = (p) => (leadMode(p) ? `
+<script src="/assets/js/lead.js?v=${VERSION}" defer data-lead="${leadMode(p)}"${p === "/" && GOOGLE_CLIENT_ID ? ` data-client="${E(GOOGLE_CLIENT_ID)}"` : ""}></script>` : "");
+
 const document_ = (rec, body, bodyClass = "") => `<!DOCTYPE html>
 <html lang="en-IN">
 <head>
-${headHtml(rec, tagsHead)}
+${headHtml(rec, leadMode(rec.path) === "service" ? tagsHead.replace("/*ask*/false", "true") : tagsHead.replace("/*ask*/", ""))}
 </head>
 <body class="${bodyClass}">
 ${gtmBody}
@@ -490,7 +502,7 @@ ${header(rec.path)}
 <main id="main">
 ${body}
 </main>
-${footer()}
+${footer()}${leadTag(rec.path)}
 </body>
 </html>
 `;
@@ -599,7 +611,7 @@ const NO_KIT = new Set(["ai-tools", "up-fsda-pharmacy-website-rule"]); // every 
 // already has its own steps, sources and examples. Blog posts and guides use the blog title year (2027).
 const TY = RULES.titleYear || {};
 const kitFor = (rec, body, legal) => {
-  if (!RULES.autofix.topicKits || legal || NO_KIT.has(rec.path.replace(/^\/+|\/+$/g, "")) || rec.content_source === "city-posts" || /^\/(best-)?seo-(agency|company)-in-/.test(rec.path)) return "";
+  if (!RULES.autofix.topicKits || legal || NO_KIT.has(rec.path.replace(/^\/+|\/+$/g, "")) || ["city-posts", "city-service-posts"].includes(rec.content_source) || /^\/(best-)?seo-(agency|company)-in-/.test(rec.path)) return "";
   const blog = TY.blogYear && (TY.blogTypes || ["post", "guide"]).includes(rec.type);
   return kitHtml(rec, body, { ...KITS, year: blog ? TY.blogYear : TY.year || KITS.year });
 };

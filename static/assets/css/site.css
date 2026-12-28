@@ -776,6 +776,23 @@ main:has(.work-more) .wrap.narrow:has(>.c-card.prose>ul:only-child:not(.guide-li
 .svc-link .svc-price{font:800 20px var(--f-head);color:var(--blue);margin:0 0 8px}
 
 .brochure-form .btn{justify-content:center}
+
+/* welcome, cookie choice and call-back box (assets/js/lead.js): bottom left, clear of the WhatsApp button */
+.lead-box{position:fixed;left:20px;bottom:20px;z-index:45;width:360px;max-width:calc(100vw - 40px);max-height:calc(100vh - 40px);overflow:auto;box-sizing:border-box;display:grid;gap:10px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:0 18px 50px -12px rgba(15,27,45,.35);font-size:15px;color:var(--slate)}
+.lead-box p{margin:0}
+.lead-box .lead-title{font:800 18px var(--f-head);color:var(--ink);padding-right:28px}
+.lead-box a{color:var(--blue);text-decoration:underline}
+.lead-box form{display:grid;gap:10px}
+.lead-box label{display:grid;gap:4px;font:600 14px var(--f-head);color:var(--ink)}
+.lead-box input{font:inherit;font-weight:400;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius-sm);width:100%;box-sizing:border-box}
+.lead-box input:focus{outline:2px solid var(--blue);outline-offset:1px}
+.lead-box .lead-hp{position:absolute;left:-9999px;width:1px}
+.lead-box .lead-status:empty{display:none}
+.lead-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lead-btns .btn{justify-content:center}
+.lead-g{min-height:44px}
+.lead-x{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;background:none;font-size:22px;line-height:1;color:var(--slate);cursor:pointer}
+@media (max-width:640px){.lead-box{left:12px;right:12px;bottom:88px;width:auto;max-width:none;max-height:calc(100vh - 110px);padding:16px}}
 @media (max-width:640px){.brochure-form .bf-plans legend{float:none;margin-bottom:6px}}
 
 /* main Services page: two paragraphs across the page, all service prices */
