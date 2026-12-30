@@ -16,6 +16,7 @@ import { fileURLToPath } from "node:url";
 import { fixRecord, fixHtml, listingLabel, RULES, SQUIRRLY, COPY_MISSES } from "./seo-fix.mjs";
 import { makeCover, makeArticleCover, coverFigure } from "./covers.mjs";
 import { kitHtml, cardify, cardLists, faqPlain, openDetails, fixLinks } from "./layout.mjs";
+import { polishHtml, toMarkdown } from "./polish.mjs";
 import { simplifyHtml } from "./content-rules.mjs";
 import { splitService, renderBlocks, ctaRow } from "./service-layout.mjs";
 import { addCaseStudy } from "./case-studies.mjs";
@@ -420,7 +421,7 @@ function footer() {
   const social = (RULES.business?.sameAs || []).map((u) => { const k = Object.keys(SOC).find((d) => u.includes(d)); return k ? `<li><a href="${E(u)}" target="_blank" rel="noopener" aria-label="Openink Hub on ${SOC[k][1]}">${icon(SOC[k][0])}</a></li>` : ""; }).join("");
   const cols = CFG.footer.columns.map((col) =>
     `<div><h3>${E(col.title)}</h3><ul>${col.links.map((l) => `<li><a href="${E(l.href)}"${/^https?:/.test(l.href) ? " target=\"_blank\" rel=\"noopener\"" : ""}>${E(l.label)}</a></li>`).join("")}</ul></div>`).join("");
-  return `<section class="cta-band">
+  return `<section class="cta-band" aria-label="Book a free demo">
   <div class="wrap cta-inner">
     <div><h2>Ready to be found on Google <em>and</em> in AI answers?</h2>
     <p>Talk to the Openink Hub team about SEO, AEO, GEO, AIO and automation for your business.</p></div>
@@ -448,7 +449,7 @@ function footer() {
     <span class="legal"><a href="/best-expert-in-answer-engine-optimization/">About Us</a> · <a href="/contact-us/">Contact Us</a> · ${CFG.footer.legal.map((l) => `<a href="${E(l.href)}">${E(l.label)}</a>`).join(" · ")}</span>
   </div></div>
 </footer>
-<a class="wa-float" href="${E(c.whatsapp)}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${icon("wa")}</a>
+<aside aria-label="WhatsApp chat"><a class="wa-float" href="${E(c.whatsapp)}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${icon("wa")}</a></aside>
 <script src="/assets/js/site.js?v=${VERSION}" defer></script>`;
 }
 
@@ -466,7 +467,7 @@ const ADSENSE = /^ca-pub-\d{16}$/.test(CFG.analytics?.adsense || "") ? CFG.analy
 const tagsHead = (GTM || GA4 || ADSENSE) ? `${ADSENSE ? `<meta name="google-adsense-account" content="${ADSENSE}">
 ` : ""}<script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-var oihC=(/(?:^|; )oih_consent=(yes|no)/.exec(document.cookie)||[])[1],oihOff=oihC==='no'||(!oihC&&/*ask*/false);
+var oihC=(/(?:^|; )oih_consent=(yes|no)/.exec(document.cookie)||[])[1],oihOff=oihC!=='yes';
 if(oihOff)gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
 (function(w,d){function add(src,x){var j=d.createElement('script');j.async=true;j.src=src;if(x)j.crossOrigin='anonymous';d.head.appendChild(j)}
 var fp=[].concat(w.google_tags_first_party||[]).map(String);function cf(id){return fp.indexOf(id)>-1}
@@ -478,29 +479,24 @@ ev.forEach(function(e){w.addEventListener(e,adsense,{passive:true,once:true})});
 })(window,document);
 </script>
 ` : "";
-const gtmBody = GTM ? `<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM}"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
-` : "";
+// No <noscript> Tag Manager frame: a visitor without JavaScript cannot be asked for cookie consent.
 
 // Leads by permission (static/assets/js/lead.js + functions/api/lead.js): Google sign-in on the home page (only once
-// functions/_lib/google-client.js has a client ID), cookie choice and call-back form on service pages. On service pages analytics
-// and ad cookies stay off until the visitor accepts; "Reject" switches them off on every page.
+// functions/_lib/google-client.js has a client ID), cookie choice on every page, call-back form on service pages. Analytics
+// and ad cookies stay off everywhere until the visitor accepts.
 const SERVICE_PAGES = new Set([...CFG.nav.flatMap((n) => (n.children ? [n.href, ...(n.pages || [])] : [])), ...Object.keys(RULES.brochure_pages || {}), ...AIP.plans.map((p) => `/${p.slug}/`)]
   .filter((p) => p.startsWith("/") && !p.startsWith("/category/")));
-const COOKIE_BOX = true; // shown on service pages; wording approved by the owner 2026-12-29 (static/assets/js/lead.js, ask() and callback())
-const leadMode = (p) => (p === "/" ? "home" : SERVICE_PAGES.has(p) ? (COOKIE_BOX ? "service" : "") : p === "/cookie/" ? "policy" : "");
+const COOKIE_BOX = true; // call-back form after "Accept" on service pages; wording approved by the owner 2026-12-29 (static/assets/js/lead.js, ask() and callback())
+const leadMode = (p) => (p === "/" ? "home" : SERVICE_PAGES.has(p) && COOKIE_BOX ? "service" : "page");
 const leadTag = (p) => (leadMode(p) ? `
 <script src="/assets/js/lead.js?v=${VERSION}" defer data-lead="${leadMode(p)}"${p === "/" && GOOGLE_BOX && GOOGLE_CLIENT_ID ? ` data-client="${E(GOOGLE_CLIENT_ID)}"` : ""}></script>` : "");
 
 const document_ = (rec, body, bodyClass = "") => `<!DOCTYPE html>
 <html lang="en-IN">
 <head>
-${headHtml(rec, leadMode(rec.path) === "service" ? tagsHead.replace("/*ask*/false", "true") : tagsHead.replace("/*ask*/", ""))}
+${headHtml(rec, tagsHead)}
 </head>
 <body class="${bodyClass}">
-${gtmBody}
 ${header(rec.path)}
 <main id="main">
 ${body}
@@ -663,7 +659,7 @@ function hubArticles(rec) {
 // The page linked as "About Us" in the menu: home-style hero, every H2 section as a card grid (or one card for prose),
 // the team as person cards (data in content/home.json -> team), FAQs as open cards.
 const ABOUT_PATH = (CFG.nav.find((n) => /about/i.test(n.label)) || {}).href || "";
-const linkedIn = (p) => p.linkedin ? `<a class="li-link" href="${E(p.linkedin)}" target="_blank" rel="noopener" aria-label="${E(p.name)} on LinkedIn">LinkedIn profile</a>` : "";
+const linkedIn = (p) => p.linkedin ? `<a class="li-link" href="${E(p.linkedin)}" target="_blank" rel="noopener" aria-label="LinkedIn profile of ${E(p.name)}">LinkedIn profile</a>` : "";
 function teamSection(H) {
   const t = H.team;
   const people = t.people.map((p) => `<figure class="person">
@@ -1413,10 +1409,17 @@ function write(p, text) {
   if (target.endsWith(".html")) {
     text = directAnswers(text, KP[p], p);
     const fx = fixHtml(text, DIST, (/<title>([^<]*)<\/title>/.exec(text) || [])[1] || "");
-    text = fx.html;
+    text = polishHtml(fx.html, { path: p, type: QA_TYPES[p], firstHeadings: RULES.first_headings });
     if (fx.fixes.length) HTML_FIXES[p] = [...new Set(fx.fixes)].map((f) => `${f}:${fx.fixes.filter((x) => x === f).length}`);
   }
   fs.writeFileSync(target, text, "utf8");
+}
+
+/** The page's own main image (cover or photo), for the image part of the sitemap. */
+function imageOf(r) {
+  const src = (r.featured_image || r._card || r._cover)?.src || (r.type === "home" ? HOME.hero?.image?.src : /<img\b[^>]*\ssrc="([^"]+)"/.exec(r.content_html || "")?.[1]);
+  const u = src ? rel(src).split("?")[0] : "";
+  return u.startsWith("/") && fs.existsSync(path.join(DIST, ...u.split("/").filter(Boolean))) ? `<image:image><image:loc>${E(BASE + u)}</image:loc></image:image>` : "";
 }
 
 function sitemaps() {
@@ -1441,9 +1444,9 @@ function sitemaps() {
     const rows = [...(groups[name] || [])].sort((a, b) => (Date.parse(lastmodOf(b)) || 0) - (Date.parse(lastmodOf(a)) || 0));
     const urls = rows.map((r) => {
       const lm = lastmodOf(r) ? `<lastmod>${E(lastmodOf(r))}</lastmod>` : "";
-      return `<url><loc>${E(r.path !== "/" ? r.url : BASE + "/")}</loc>${lm}</url>\n`;
+      return `<url><loc>${E(r.path !== "/" ? r.url : BASE + "/")}</loc>${lm}${imageOf(r)}</url>\n`;
     }).join("");
-    write(`/sitemap-${name}.xml`, '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n");
+    write(`/sitemap-${name}.xml`, '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + urls + "</urlset>\n");
     // empty sitemaps (e.g. archives, now retired) stay reachable but are not listed, so Search Console reports no empty file
     if (rows.length) { idx.push(`<sitemap><loc>${BASE}/sitemap-${name}.xml</loc><lastmod>${stamp}</lastmod></sitemap>`); listed.push(name); }
   }
@@ -1455,7 +1458,7 @@ function sitemaps() {
 }
 
 function notFound() {
-  const rec = { path: "/404", head: { title: "Page not found | openink Hub", lang: "en-US", links: [], jsonld: [],
+  const rec = { path: "/404", head: { title: "Page not found | Openink Hub", lang: "en-US", links: [], jsonld: [],
     meta: [{ attr: "name", key: "robots", content: "noindex,follow" }] } };
   const latest = POSTS.slice(0, 3).map(postCard).join("");
   write("/404.html", document_(rec, `<section class="page-hero"><div class="wrap narrow center">
@@ -1478,7 +1481,11 @@ function seoFiles() {
   if (RULES.autofix.securityHeaders) {
     write("/_headers", [
       "/*", "  X-Content-Type-Options: nosniff", "  Referrer-Policy: strict-origin-when-cross-origin",
-      "  X-Frame-Options: SAMEORIGIN", "  Permissions-Policy: camera=(), microphone=(), geolocation=()", "",
+      "  X-Frame-Options: SAMEORIGIN", "  Permissions-Policy: camera=(), microphone=(), geolocation=()",
+      // HTTPS only (this host, not its subdomains); no plugins, no foreign <base>, no framing by other sites; sign-in popups keep working
+      "  Strict-Transport-Security: max-age=31536000", "  Cross-Origin-Opener-Policy: same-origin-allow-popups",
+      "  Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests", "",
+      "/llms-full.txt", "  X-Robots-Tag: noindex", "",
       "/admin/*", "  X-Robots-Tag: noindex, nofollow", "  Cache-Control: no-store", "",
       "/assets/*", "  Cache-Control: public, max-age=31536000, immutable", "",
       "/wp-content/uploads/*", "  Cache-Control: public, max-age=2592000", "",
@@ -1491,7 +1498,7 @@ function seoFiles() {
     const line = (r) => `- [${plain(r.head.title)}](${BASE}${r.path}): ${plain((r.head.meta.find((m) => m.key === "description") || {}).content || r.excerpt).slice(0, 160)}`;
     const group = (label, list) => (list.length ? [`\n## ${label}\n`, ...list.map(line)] : []);
     write("/llms.txt", [
-      "# openink Hub", "",
+      "# Openink Hub", "",
       "> AI-powered growth engine for startups and SMEs in India: SEO, answer engine optimization (AEO), generative engine optimization (GEO), artificial intelligence optimization (AIO), WhatsApp AI automation, Google Business Profile optimization and AI voice agents. Based in Ranchi, Jharkhand.",
       "", `Contact: ${CFG.contact.email} · ${CFG.contact.phone} · ${CFG.contact.address}`,
       ...group("Services and key pages", indexable.filter((r) => ["home", "page"].includes(r.type))),
@@ -1499,7 +1506,13 @@ function seoFiles() {
       ...group("Website development guides", indexable.filter((r) => r.type === "guide")),
       ...group("SEO city guides", indexable.filter(isCity)),
       ...group("Topics and archives", indexable.filter((r) => ["category", "tag", "archive"].includes(r.type))),
+      "\n## Full text\n", `- [Main pages and guides as plain text](${BASE}/llms-full.txt)`,
     ].join("\n") + "\n");
+    // the main pages and guides as plain Markdown (city guides are only listed in llms.txt)
+    const pageFile = (r) => path.join(DIST, ...r.path.split("/").filter(Boolean), "index.html");
+    write("/llms-full.txt", ["# Openink Hub: full text of the main pages and guides",
+      ...indexable.filter((r) => ["home", "page", "post", "guide"].includes(r.type) && !isCity(r))
+        .map((r) => `\n---\n\n# ${plain(r.h1 || r.title)}\n\nSource: ${BASE}${r.path}\n\n${toMarkdown(fs.readFileSync(pageFile(r), "utf8"))}`)].join("\n") + "\n");
   }
 }
 

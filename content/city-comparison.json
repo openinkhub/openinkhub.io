@@ -51,13 +51,6 @@
    "city": "Mumbai",
    "agencies": [
     {
-     "name": "Noir & Blanco",
-     "url": "https://noirandblanco.com/seo-packages/",
-     "based": "Mumbai and Andheri service pages",
-     "plans": "Basic ₹35,000 · Advanced ₹45,000 · E-commerce ₹65,000 per month",
-     "aeo": "AEO and GEO listed as standard in every plan"
-    },
-    {
      "name": "Bloom Agency",
      "url": "https://bloomagency.in/seo-packages/",
      "based": "Mumbai service pages",
@@ -691,7 +684,7 @@
   "/seo-company-in-faridabad/": [
    {
     "name": "RankMac",
-    "url": "https://rankmac.com/seo-services/faridabad/",
+    "url": "https://rankmac.com/packages/",
     "based": "Jaipur office; Faridabad service page",
     "plans": "Starter ₹14,999 · Growth ₹24,999 · Enterprise ₹34,999 per month",
     "aeo": "AEO in Growth; LLM SEO in Enterprise"

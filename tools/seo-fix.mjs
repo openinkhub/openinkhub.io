@@ -13,6 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { simpleWords, longParagraphs, titleYear, blogTitleYear, shortSentences, realHeadings } from "./content-rules.mjs";
+import { tidySchema } from "./polish.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const RULES = JSON.parse(fs.readFileSync(path.join(ROOT, "content", "seo", "rules.json"), "utf8"));
@@ -282,7 +283,11 @@ export function fixRecord(rec) {
     const isRaster = (u) => u && !/\.svg(\?|$)/i.test(u);
     const own = rec.featured_image?.src;
     const cur = meta(rec, "og:image")?.content;
-    const img = isRaster(own) ? (own.startsWith("http") ? own : SITE.url + own) : isRaster(cur) ? cur : SITE.defaultImage;
+    let img = isRaster(own) ? (own.startsWith("http") ? own : SITE.url + own) : isRaster(cur) ? cur : SITE.defaultImage;
+    // some apps show no preview for WebP: use the JPG copy next to it when there is one
+    const jpg = img.replace(/\.webp$/i, ".jpg");
+    if (jpg !== img && img.startsWith(SITE.url) && fs.existsSync(path.join(ROOT, "static", ...new URL(jpg).pathname.split("/").filter(Boolean)))) img = jpg;
+    put("property", "og:site_name", SITE.name);
     put("property", "og:image", img); put("name", "twitter:image", img);
     let dim = null;
     try { const pth = new URL(img).pathname; if (img.startsWith(SITE.url)) dim = imageSize(path.join(ROOT, "static", ...pth.split("/").filter(Boolean))); } catch {}
@@ -373,6 +378,7 @@ export function fixRecord(rec) {
     rec.head.jsonld.push({ "@context": "https://schema.org", "@graph": JSON.parse(JSON.stringify(graph)) });
     fixes.push("schema:" + graph.map((g) => g["@type"]).join("+"));
   }
+  if (FIX.entitySchema) tidySchema(rec, url, image, SITE);
   rec.seo_fixes = fixes;
   return rec;
 }

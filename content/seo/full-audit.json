@@ -4,23 +4,23 @@
  "method": "Pass = full weight, needs work = half, fail = none. Points that need Search Console, Analytics or a person are listed as not measured and are left out of the score.",
  "overall": {
   "total": 370,
-  "pass": 216,
-  "improve": 56,
-  "fail": 13,
+  "pass": 244,
+  "improve": 35,
+  "fail": 6,
   "manual": 58,
   "na": 27,
-  "score": 84
+  "score": 91
  },
  "areas": [
   {
    "name": "SEO",
    "total": 179,
-   "pass": 111,
-   "improve": 38,
-   "fail": 2,
+   "pass": 126,
+   "improve": 25,
+   "fail": 0,
    "manual": 22,
    "na": 6,
-   "score": 87
+   "score": 92
   },
   {
    "name": "AEO",
@@ -35,12 +35,12 @@
   {
    "name": "AIO",
    "total": 16,
-   "pass": 10,
-   "improve": 2,
-   "fail": 1,
+   "pass": 12,
+   "improve": 1,
+   "fail": 0,
    "manual": 3,
    "na": 0,
-   "score": 87
+   "score": 96
   },
   {
    "name": "GEO",
@@ -55,22 +55,22 @@
   {
    "name": "SXO",
    "total": 109,
-   "pass": 68,
-   "improve": 10,
-   "fail": 4,
+   "pass": 78,
+   "improve": 3,
+   "fail": 1,
    "manual": 6,
    "na": 21,
-   "score": 82
+   "score": 94
   },
   {
    "name": "Analytics",
    "total": 14,
-   "pass": 3,
+   "pass": 4,
    "improve": 0,
-   "fail": 1,
+   "fail": 0,
    "manual": 10,
    "na": 0,
-   "score": 75
+   "score": 100
   },
   {
    "name": "E-E-A-T",
@@ -99,23 +99,23 @@
    "area": "SEO",
    "name": "Image & Video SEO",
    "total": 14,
-   "pass": 5,
-   "improve": 3,
-   "fail": 1,
+   "pass": 8,
+   "improve": 1,
+   "fail": 0,
    "manual": 2,
    "na": 3,
-   "score": 72
+   "score": 94
   },
   {
    "area": "SEO",
    "name": "On-Page SEO – Content",
    "total": 39,
-   "pass": 23,
-   "improve": 10,
+   "pass": 24,
+   "improve": 9,
    "fail": 0,
    "manual": 6,
    "na": 0,
-   "score": 86
+   "score": 88
   },
   {
    "area": "SEO",
@@ -154,34 +154,34 @@
    "area": "SEO",
    "name": "Performance SEO – PageSpeed Insights",
    "total": 27,
-   "pass": 16,
-   "improve": 9,
+   "pass": 17,
+   "improve": 8,
    "fail": 0,
    "manual": 1,
    "na": 1,
-   "score": 80
+   "score": 81
   },
   {
    "area": "SEO",
    "name": "Schema & Entity SEO",
    "total": 19,
-   "pass": 9,
-   "improve": 7,
-   "fail": 1,
+   "pass": 17,
+   "improve": 0,
+   "fail": 0,
    "manual": 2,
    "na": 0,
-   "score": 72
+   "score": 100
   },
   {
    "area": "SEO",
    "name": "Technical SEO",
    "total": 31,
-   "pass": 23,
-   "improve": 3,
+   "pass": 25,
+   "improve": 1,
    "fail": 0,
    "manual": 4,
    "na": 1,
-   "score": 93
+   "score": 98
   },
   {
    "area": "AEO",
@@ -198,12 +198,12 @@
    "area": "AIO",
    "name": "AIO",
    "total": 16,
-   "pass": 10,
-   "improve": 2,
-   "fail": 1,
+   "pass": 12,
+   "improve": 1,
+   "fail": 0,
    "manual": 3,
    "na": 0,
-   "score": 87
+   "score": 96
   },
   {
    "area": "GEO",
@@ -220,23 +220,23 @@
    "area": "SXO",
    "name": "Accessibility – ARIA & Inclusive UX",
    "total": 73,
-   "pass": 47,
-   "improve": 5,
+   "pass": 52,
+   "improve": 0,
    "fail": 0,
    "manual": 1,
    "na": 20,
-   "score": 93
+   "score": 100
   },
   {
    "area": "SXO",
    "name": "Best Practices – Trust & Safety",
    "total": 4,
-   "pass": 0,
-   "improve": 0,
-   "fail": 4,
+   "pass": 2,
+   "improve": 1,
+   "fail": 1,
    "manual": 0,
    "na": 0,
-   "score": 0
+   "score": 60
   },
   {
    "area": "SXO",
@@ -253,12 +253,12 @@
    "area": "SXO",
    "name": "SXO & Accessibility",
    "total": 21,
-   "pass": 12,
-   "improve": 4,
+   "pass": 15,
+   "improve": 1,
    "fail": 0,
    "manual": 5,
    "na": 0,
-   "score": 89
+   "score": 98
   },
   {
    "area": "SXO",
@@ -275,12 +275,12 @@
    "area": "Analytics",
    "name": "Analytics & Governance",
    "total": 14,
-   "pass": 3,
+   "pass": 4,
    "improve": 0,
-   "fail": 1,
+   "fail": 0,
    "manual": 10,
    "na": 0,
-   "score": 75
+   "score": 100
   },
   {
    "area": "E-E-A-T",
@@ -451,14 +451,15 @@
   "0 broken links between our own pages",
   "No duplicate titles or descriptions",
   "Every page is within 3 clicks of the home page",
-  "Structured data on all 425 pages, with no code errors",
-  "Google, Bing, ChatGPT, Claude and Perplexity crawlers can all open the site"
+  "Google, Bing, ChatGPT, Claude and Perplexity crawlers can all open the site",
+  "Structured data on all 425 pages: one record per item, no code errors",
+  "Analytics and ad cookies stay off until the visitor accepts",
+  "Every page's main image is listed in the sitemaps"
  ],
  "next": [
-  "Clean up older duplicate structured data",
-  "Offer share images in JPG or PNG",
-  "Add image sizes for small screens",
+  "Add smaller image sizes for phones",
   "Cite more primary sources in articles",
+  "Reduce the weight of Google Tag Manager",
   "Complete author and company credentials"
  ]
 }

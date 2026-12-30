@@ -1,6 +1,7 @@
 // openink Hub — leads by permission. Nothing is read from the visitor's device or Google account unless they choose to share it.
-//   home page:     Google One Tap + "Continue with Google" button, then "Welcome, <name>"
-//   service pages: cookie choice; after "Accept", an optional call-back form
+//   every page:    cookie choice on the first visit
+//   home page:     after "Accept", Google One Tap + "Continue with Google" button, then "Welcome, <name>"
+//   service pages: after "Accept", an optional call-back form
 // Cookie oih_consent = yes | no (180 days). Browser storage: oih_name (name they shared), oih_visit (only after "Accept"),
 // oih_later (when they closed a box).
 (function () {
@@ -50,7 +51,7 @@
   function google() {
     var known = get("oih_name");
     if (known) { if (!sessionStorage.getItem("oih_hi")) { sessionStorage.setItem("oih_hi", "1"); welcome(known, "Good to see you again."); } return; }
-    if (!client || recent()) return;
+    if (!client || recent() || consent() !== "yes") return; // Google's script sets a cookie, so it loads only after "Accept"
     var s = document.createElement("script");
     s.src = "https://accounts.google.com/gsi/client"; s.async = true;
     s.onload = function () {
@@ -72,13 +73,14 @@
     }, function () { if (st) st.textContent = "Network error. Please try again."; });
   }
 
-  /* ---------- service pages: cookie choice, then an optional call-back form ---------- */
+  /* ---------- every page: cookie choice; service pages: then an optional call-back form ---------- */
   function choose(v) {
     document.cookie = "oih_consent=" + v + "; Max-Age=" + 180 * 86400 + "; Path=/; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : "");
     var state = v === "yes" ? "granted" : "denied";
     if (window.gtag) window.gtag("consent", "update", { ad_storage: state, ad_user_data: state, ad_personalization: state, analytics_storage: state });
     if (v === "no") { set("oih_visit", null); hide(); return; }
-    note(); callback();
+    note();
+    if (mode === "home") { hide(); google(); } else callback();
   }
   function ask() {
     show('<p class="lead-title">We use cookies</p><p>We use cookies to remember your visit, measure our website and show relevant ads. If you contact us, we also see the pages you visited. <a href="/cookie/">Cookie policy</a></p><div class="lead-btns"><button type="button" class="btn btn-primary btn-sm" data-yes>Accept</button><button type="button" class="btn btn-ghost btn-sm" data-no>Reject</button></div>', "Cookie choice");
@@ -106,6 +108,6 @@
   });
   note();
   // wait until the page has settled, so the box never slows down or moves the content
-  var start = function () { setTimeout(mode === "home" ? google : mode === "service" && !consent() ? ask : function () {}, mode === "home" ? 3000 : 1500); };
+  var start = function () { setTimeout(!consent() ? ask : mode === "home" ? google : function () {}, consent() ? 3000 : 1500); };
   if (document.readyState === "complete") start(); else window.addEventListener("load", start);
 })();

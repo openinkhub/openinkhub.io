@@ -1,7 +1,23 @@
 {
   "_note": "SEO rules for openinkhub.io. Auto-configured defaults; edit values and run `npm test`. Used by tools/seo-fix.mjs (automatic fixes at build time) and tools/seo-audit.mjs (checklist + /admin report).",
+  "first_headings": {
+    "_note": "Pages whose content starts with H3 headings (tools/polish.mjs): h2 = real headings, p = dates and figures",
+    "/cookie/": "p",
+    "/disclaimer/": "p",
+    "/privacy-policy/": "p",
+    "/refund/": "p",
+    "/shipping/": "p",
+    "/terms/": "p",
+    "/up-fsda-pharmacy-website-rule/": "p",
+    "/best-seo-audit-tools/": "p",
+    "/best-ai-writing-tools-for-bloggers/": "p",
+    "/ai-agentic-workflow-automation/": "h2",
+    "/ai-seo-automation/": "h2",
+    "/artificial-intelligence-optimization-strategy-how-to-rank-in-ai/": "h2",
+    "/boost-your-business-with-geo-targeting-marketing/": "h2"
+  },
   "site": {
-    "name": "openink Hub",
+    "name": "Openink Hub",
     "legalName": "Openink Hub",
     "url": "https://openinkhub.io",
     "logo": "https://openinkhub.io/images/brand/openink-logo.png",

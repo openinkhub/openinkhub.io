@@ -670,7 +670,7 @@ main :is(p, li, td, dd, small, blockquote) a:not([class]):hover{text-decoration-
 .btn-wa-login,.btn-wa-start{border-radius:12px;font-weight:600}
 .btn-wa-login{background:#fff;color:#3f3f46;border-color:#d4d4d8}
 .btn-wa-login:hover{border-color:#a1a1aa;color:#18181b;background:#fafafa}
-.btn-wa-start{background:#6366f1;color:#fff;box-shadow:0 8px 20px -8px rgba(99,102,241,.75)}
+.btn-wa-start{background:#5558e8;color:#fff;box-shadow:0 8px 20px -8px rgba(99,102,241,.75)}
 .btn-wa-start:hover{background:#4f46e5;color:#fff}
 .wa-ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .post-cta-btns.wa-ctas{flex-shrink:0}
@@ -806,3 +806,12 @@ main:has(.work-more) .wrap.narrow:has(>.c-card.prose>ul:only-child:not(.guide-li
 @media (min-width:900px){main:has(a[href="#framework"]) .svc-cards-auto:has(>:nth-child(6):last-child){grid-template-columns:repeat(3,1fr)}}
 /* two price cards fill the row, so no gap is left where a third would be */
 @media (min-width:1120px){.prose .rate-cards:has(>:nth-child(2):last-child){margin-inline:0;grid-template-columns:repeat(2,1fr)}}
+
+/* same look as an H3 where the page order needs another tag (tools/polish.mjs) */
+.as-h3,.prose .as-h3{font-family:var(--f-head);color:var(--ink);line-height:1.2;letter-spacing:-.02em;font-weight:700;font-size:1.25rem;margin:1.6em 0 .5em}
+.toc{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 18px;margin:18px 0}
+.toc summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.toc ol{margin:10px 0 4px;padding-left:22px;columns:2;column-gap:32px}
+.toc li{margin:4px 0;break-inside:avoid}
+@media (max-width:640px){.toc ol{columns:1}}
+.table-wrap:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
