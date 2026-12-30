@@ -772,6 +772,11 @@
       "/website-maintenance-cost/",
       "/website-optimization/"
     ],
+    "/report/": [
+      "/ai-seo-audit/",
+      "/core-web-vitals/",
+      "/schema-markup/"
+    ],
     "/google-my-business/": [
       "/how-to-setup-gmb-step-by-step-local-guide/",
       "/boost-your-business-with-geo-targeting-marketing/"

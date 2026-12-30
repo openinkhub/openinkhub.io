@@ -151,7 +151,7 @@ function seoCta(p, html) {
   if (!seo) return html;
   const signup = (cls) => `<a class="${cls}" href="${E(AIS.signup_url)}" target="_blank" rel="noopener">${E(AIS.signup_label)}${icon("arrow")}</a>`;
   return html
-    .replace(/<div class="((?:cta-row )?hero-ctas)">([\s\S]*?)<\/div>/, (m, cls, inner) => inner.includes(AIS.signup_url) ? m :
+    .replace(/<div class="((?:cta-row )?hero-ctas)">([\s\S]*?)<\/div>/, (m, cls, inner) => inner.includes(AIS.signup_url) || (AIS.order_pages || []).includes(p) ? m : // order_pages keep their own Order Now button
       `<div class="${cls}">${signup("btn btn-primary")}${inner.replace(/<a class="btn btn-ghost" href="\/contact-us\/">Contact Us<\/a>/, "").replace(/btn btn-primary/g, "btn btn-ghost")}</div>`)
     .replace(/(<aside class="post-cta">[\s\S]*?)(<a class="btn btn-primary"[^>]*>[\s\S]*?<\/a>)<\/aside>/, (m, a, b) =>
       `${a}<div class="post-cta-btns">${signup("btn btn-primary")}${b.replace("btn btn-primary", "btn btn-outline-light")}</div></aside>`)
@@ -1002,7 +1002,7 @@ function serviceArticles(rec, n = 2) {
   if (!pool.length) return "";
   if (!fixed) pool.sort((a, b) => (isCityPath(a.path) - isCityPath(b.path)) || (b.date || "").localeCompare(a.date || ""));
   const city = (p) => isCityPath(p.path);
-  const picks = [...pool.filter((p) => !city(p) && !ART_USED.has(p.path)), ...pool.filter((p) => !city(p) && ART_USED.has(p.path)), ...pool.filter(city)].slice(0, fixed ? fixed.length : n); // a fixed list is shown in full
+  const picks = fixed ? pool : [...pool.filter((p) => !city(p) && !ART_USED.has(p.path)), ...pool.filter((p) => !city(p) && ART_USED.has(p.path)), ...pool.filter(city)].slice(0, n); // a fixed list is shown in full, in its own order
   picks.forEach((p) => ART_USED.add(p.path));
   const cat = (picks[0].categories || []).find((c) => c.path !== "/category/best-seo-content-agency/") || picks[0].categories?.[0];
   return `<section class="section section-alt svc-articles"><div class="wrap"><div class="sec-head"><span class="eyebrow">From the blog</span><h2 class="sec-title">Read industry articles</h2>` +
