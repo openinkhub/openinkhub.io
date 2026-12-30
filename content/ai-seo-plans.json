@@ -110,10 +110,6 @@
             {
               "title": "Local SEO optimisation",
               "text": "Targeting local search queries, geo-targeted terms and map packs in your operating regions."
-            },
-            {
-              "title": "Google Business Profile optimisation",
-              "text": "Full optimisation of your Google Business Profile: categories, localised descriptions, review strategy and localised posts."
             }
           ]
         },
@@ -138,7 +134,7 @@
       "guide": [
         {
           "title": "Share Google access",
-          "text": "Manager or admin access to Gmail, Google Business Profile, Search Console, Analytics, Tag Manager, Google Ads, Google Drive and YouTube."
+          "text": "Manager or admin access to Gmail, Search Console, Analytics, Tag Manager, Google Ads, Google Drive and YouTube."
         },
         {
           "title": "Share social and ads access",
@@ -172,7 +168,7 @@
         },
         {
           "title": "Optimise",
-          "text": "On-page and content optimisation of the 30 pages, FAQ sections, local SEO, Google Business Profile optimisation and social profiles."
+          "text": "On-page and content optimisation of the 30 pages, FAQ sections, local SEO and social profiles."
         },
         {
           "title": "Publish",
@@ -280,7 +276,7 @@
           "90 posts a month on 15 premium sites",
           "90 social posts a month",
           "150 verified business profile links",
-          "Local SEO and Google Business Profile optimisation",
+          "Local SEO for your area",
           "AEO, GEO, AIO and CXO",
           "Targets: DA 40+, DR 40+"
         ]
