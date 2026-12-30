@@ -29,7 +29,7 @@
   },
   "services": {
     "h2": "What does Openink Hub do for your business?",
-    "intro": "Four core services businesses come to Openink Hub for. Next, explore each to see the full scope.",
+    "intro": "Openink Hub helps your business get found online and answer customers faster. Most customers come to us for four core services: a WhatsApp AI chatbot, SEO and AEO, Google Business Profile work, and website development. Open each card to see the full scope.",
     "items": [
       {
         "icon": "chat",
@@ -67,15 +67,15 @@
     "items": [
       {
         "title": "Why does AI search matter now?",
-        "text": "More people are starting their research inside ChatGPT, Gemini, and AI Overviews than ever before — and that share keeps growing."
+        "text": "AI search matters because more people now start their research in ChatGPT, Gemini and Google's AI Overviews. These tools give one short answer and name only a few businesses. If yours is not one of them, those customers may never see you."
       },
       {
         "title": "What does it mean to be cited by AI?",
-        "text": "Visibility is no longer just a ranking on a results page — it's whether AI systems choose to cite you as the answer."
+        "text": "Being cited by AI means that an AI tool names your business, or links to your page, as a source for its answer. It is different from a place in a list of links, because the customer sees your name inside the answer."
       },
       {
         "title": "Why should you start early?",
-        "text": "Brands that work on AI search now build authority and citation history that's far harder for competitors to catch up on later."
+        "text": "You should start early because trust takes time to build. Search engines and AI tools look for clear pages, mentions on other websites and regular updates. A business that begins this work now is harder for its competitors to catch up with later."
       }
     ],
     "tagline": "Automate. Engage. Optimize."
@@ -125,7 +125,7 @@
   },
   "platform": {
     "h2": "What can you automate with Openink Hub?",
-    "text": "Achieve sustainable digital growth with a complete suite of AI-powered business solutions. Automate marketing, customer chats, leads, hiring and daily work from one smart platform. It covers WhatsApp automation, website development, AI SEO, social media and AI tools.",
+    "text": "You can automate marketing, customer chats, lead follow-ups, hiring and other daily work. Openink Hub brings this together in one place, with WhatsApp automation, website development, AI SEO, social media and AI tools, so your team spends less time on repeat tasks.",
     "cta": {
       "label": "Explore the Platform",
       "href": "/best-seo-services-in-india/"
@@ -134,6 +134,7 @@
   },
   "testimonials": {
     "h2": "What do our clients say about us?",
+    "text": "Our clients say they reply to customers faster, capture more leads and spend less time on manual work. Here, three of them describe our WhatsApp chatbot, our AI SEO automation and our Google Business Profile automation in their own words.",
     "items": [
       {
         "name": "Musheer-ur-Rehman Khan",
@@ -154,18 +155,19 @@
   },
   "whatsapp": {
     "h2": "What can a WhatsApp AI chatbot do for your business?",
+    "text": "A WhatsApp AI chatbot answers customer questions, sends broadcast campaigns and follows up with leads. Your whole team can use one shared number, with chats assigned to the right person and linked to your CRM, so everyone can see what was said.",
     "items": [
       {
         "title": "Can it reply to customers 24/7?",
-        "text": "Yes. It replies to customer questions at once, day and night."
+        "text": "Yes. The chatbot replies at once, day and night, including weekends and holidays. It answers common questions, for example about prices or timings, from the information you give it. Customers do not have to wait until your office opens again."
       },
       {
         "title": "How does it help you sell more?",
-        "text": "It sends broadcast campaigns, follows up with leads and reminds shoppers about abandoned carts."
+        "text": "It sends broadcast campaigns to customers who agreed to receive them, follows up with new leads and reminds shoppers about abandoned carts. You reply while the customer is still interested, which gives each enquiry a better chance of becoming a sale."
       },
       {
         "title": "Is it built on the official WhatsApp API?",
-        "text": "Yes. It runs on the Official Meta Cloud API, so messaging is safe and reliable, grows with you and links to your tools."
+        "text": "Yes. It runs on the Official Meta Cloud API, the WhatsApp Business connection that Meta itself provides. Messaging is safe and reliable, grows with your business and links to your other tools. Meta charges separately for the template messages you send."
       }
     ],
     "cta": {
@@ -216,7 +218,7 @@
   },
   "solutions": {
     "h2": "Which five services can you choose from?",
-    "text": "Openink Hub is an AI-powered growth engine and all-in-one automation platform built for startups and SMEs. In addition, it joins full search work with business automation, so brands can grow on Google and in AI tools.",
+    "text": "You can choose from WhatsApp automation, website development, AI SEO, social media optimization and AI tools. Take one service or combine several. For example, a new website and SEO can bring in enquiries, and WhatsApp automation can then reply and follow up.",
     "links": [
       {
         "label": "WhatsApp Automation",
@@ -249,34 +251,34 @@
       },
       {
         "q": "What is business automation?",
-        "a": "Business automation is the use of software, artificial intelligence (AI), and workflows to automate repetitive tasks. It saves time, cuts mistakes and helps teams get more done."
+        "a": "Business automation is the use of software, artificial intelligence (AI) and workflows to do repeat tasks for you. Examples are sending reminders, replying to common questions and updating customer records. It saves time, cuts mistakes and lets your team focus on customers."
       },
       {
         "q": "How does workflow automation work?",
-        "a": "Workflow automation links your business tasks with simple rules. When something happens, the system does the next step on its own."
+        "a": "Workflow automation links your tasks with simple rules: when one thing happens, the system does the next step on its own. For example, when a customer fills in a form, it can save the details, send a reply and alert your sales team."
       },
       {
         "q": "What are the benefits of workflow automation?",
-        "a": "Workflow automation cuts repeat work and mistakes. Teams work together better, approvals move faster and the business can grow."
+        "a": "Workflow automation saves time, cuts mistakes and makes sure that no step is forgotten. Approvals move faster, because each request goes straight to the right person. As the business grows, the same team can handle more work with fewer manual steps."
       },
       {
         "q": "What is CRM automation?",
-        "a": "CRM automation handles customer chats, follow-ups, lead tracking and reminders for you. That helps you build stronger customer ties."
+        "a": "CRM automation does the routine work in your CRM, the system that stores your contacts and sales. It saves new leads, sends follow-ups, sets reminders and records every chat. Your team always knows who to call next and what was said before."
       },
       {
         "q": "How can CRM automation increase sales?",
-        "a": "CRM automation captures leads, books follow-ups, sends reminders and tracks every chat. So sales teams reply faster and win more customers."
+        "a": "CRM automation can increase sales by helping your team reply faster and follow up every lead. It captures enquiries, books follow-ups, sends reminders and keeps a record of each chat, so fewer interested customers are forgotten or left waiting for an answer."
       },
       {
         "q": "What is WhatsApp automation?",
-        "a": "WhatsApp automation uses set messages, chatbots and simple rules. It answers questions, sends updates, collects details and gives support at any hour. To Know more <a href=\"/whatsapp-ai-chatbot/\">click here</a>"
+        "a": "WhatsApp automation uses chatbots, ready-made messages and simple rules to handle chats for you. It answers common questions, sends updates, collects customer details and gives support at any hour. See how our <a href=\"/whatsapp-ai-chatbot/\">WhatsApp AI chatbot</a> works and what it costs."
       }
     ]
   },
   "work": {
     "eyebrow": "Our recent work",
     "h2": "Which websites do we build and grow with SEO?",
-    "intro": "A few recent website development and SEO projects. Each site is fast, mobile-first and set up to be found on Google and in AI answers.",
+    "intro": "We build websites for many kinds of business, such as an electric vehicle maker, a Bangalore makeup artist and a clinical trial software company. Each site is fast, works well on phones and is set up to be found on Google and in AI answers.",
     "items": [
       {
         "name": "Skyy Rider Electric",

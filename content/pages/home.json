@@ -374,6 +374,14 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "What is AI search optimization?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AI search optimization means making your business easy to find in Google and in AI answers from tools like ChatGPT, Gemini and Perplexity. Openink Hub combines SEO, AEO, GEO and AIO into one AI search optimization plan, so you show up wherever customers search."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "What is business automation?",
             "acceptedAnswer": {
               "@type": "Answer",

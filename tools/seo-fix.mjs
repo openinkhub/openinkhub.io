@@ -305,6 +305,14 @@ export function fixRecord(rec) {
     }
   }
 
+  // indexable pages: no cap on text snippets and large image previews, for every search engine and AI answer
+  // (replaces the separate googlebot and bingbot tags the WordPress plugin wrote with the same values)
+  const rob = meta(rec, "robots");
+  if (rob && !/noindex/.test(rob.content)) {
+    rob.content = "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1";
+    rec.head.meta = rec.head.meta.filter((m) => !/^(googlebot|bingbot)$/.test(m.key));
+  }
+
   // JSON-LD: add only what is missing, as ONE extra block
   const present = typesIn(rec.head.jsonld);
   const graph = [];

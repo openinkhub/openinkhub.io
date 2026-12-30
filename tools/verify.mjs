@@ -79,7 +79,7 @@ for (const r of rows) {
     // (the site root with or without its trailing slash is the same URL; the slash form avoids "canonical points elsewhere")
     canonical: [canon ? unescapeHtml(canon[1]).replace(/^(https:\/\/[^/]+)\/$/, "$1") : "", r.canonical.replace(/^(https:\/\/[^/]+)\/$/, "$1")],
     // pages set to noindex on purpose (content/seo/noindex.json) must carry exactly noindex,follow
-    robots: [meta(doc, "robots"), NOINDEX.has(p) ? "noindex,follow" : r.robots],
+    robots: [meta(doc, "robots"), NOINDEX.has(p) ? "noindex,follow" : /noindex/.test(r.robots) ? r.robots : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"], // seo-fix.mjs sets one rule for all indexable pages
     // head copy: must match what the content files intend
     title: [unescapeHtml(/<title>([\s\S]*?)<\/title>/.exec(doc)?.[1] ?? ""), rec.head.title],
     description: [meta(doc, "description"), metaOf(rec, "description")],

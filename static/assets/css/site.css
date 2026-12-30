@@ -127,6 +127,7 @@ p{margin:0 0 1.1em}
 .sec-head{max-width:760px;margin-bottom:48px}
 .sec-head p{font-size:1.08rem}
 .sec-head-row{display:flex;justify-content:space-between;align-items:end;max-width:none;gap:20px}
+.sec-head-row>.link-arrow{white-space:nowrap;flex:none}
 .sec-title{margin-bottom:.45em}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
 @media (max-width:900px){.split{grid-template-columns:1fr;gap:32px}.section{padding:64px 0}}

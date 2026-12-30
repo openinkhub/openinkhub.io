@@ -1400,16 +1400,16 @@ ${successCta("/")}
   <div class="sol-grid"><h3>${E(H.solutions.h2)}</h3><p>${E(H.solutions.text)}</p><div class="sol-links">${sol}</div></div>
 </div></section>
 <section class="section section-wa"><div class="wrap split">
-  <div><span class="eyebrow">WhatsApp AI ChatBot</span><h2 class="sec-title">${E(H.whatsapp.h2)}</h2>
+  <div><span class="eyebrow">WhatsApp AI ChatBot</span><h2 class="sec-title">${E(H.whatsapp.h2)}</h2><p>${E(H.whatsapp.text)}</p>
   <a class="btn btn-primary" href="${E(H.whatsapp.cta.href)}">${E(H.whatsapp.cta.label)}${icon("arrow")}</a></div>
   <div class="wa-list">${wa}</div>
 </div></section>
 <section class="section section-alt"><div class="wrap">
-  <div class="sec-head"><h2 class="sec-title">${E(H.testimonials.h2)}</h2></div>
+  <div class="sec-head"><h2 class="sec-title">${E(H.testimonials.h2)}</h2><p>${E(H.testimonials.text)}</p></div>
   <div class="quote-grid">${testi}</div>
 </div></section>
 <section class="section"><div class="wrap">
-  <div class="sec-head sec-head-row"><h2 class="sec-title">What should you read next?</h2><a class="link-arrow" href="${E(blogCat)}">All articles${icon("arrow")}</a></div>
+  <div class="sec-head sec-head-row"><div><h2 class="sec-title">What should you read next?</h2><p>Start with our three newest guides, shown here. Our articles cover SEO, AI search, social media, websites, WhatsApp automation and AI tools in plain words. Each one answers a common customer question and shows who wrote it and when.</p></div><a class="link-arrow" href="${E(blogCat)}">All articles${icon("arrow")}</a></div>
   <div class="post-grid">${latest}</div>
 </div></section>
 <section class="section section-alt home-faq"><div class="wrap"><h2 class="sec-title">${E(H.faq.h2)}</h2>${faqItems}</div></section><!--/seo:content-->`) + (() => { const k = kitFor(rec, "", false); return k ? `<section class="section kit"><div class="wrap prose home-kit">${k}</div></section>` : ""; })(), "is-home");
