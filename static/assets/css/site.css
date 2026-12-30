@@ -802,3 +802,5 @@ main:has(.work-more) .wrap.narrow:has(>.c-card.prose>ul:only-child:not(.guide-li
 .c-card.prose:has(.all-rates){background:none;border:0;box-shadow:none;padding:0}
 .wrap.narrow:has(>.c-card .all-rates){max-width:var(--wrap)}
 @media (min-width:1000px){.prose .all-rates{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* AEO page: rows of six cards sit three across, so no gap is left at the end */
+@media (min-width:900px){main:has(a[href="#framework"]) .svc-cards-auto:has(>:nth-child(6):last-child){grid-template-columns:repeat(3,1fr)}}

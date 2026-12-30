@@ -15,6 +15,7 @@
  *   remaining <h3> groups                          -> card grid; text without <h3> -> one card
  */
 const strip = (h) => String(h || "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+const plain = (s) => strip(s).replace(/&amp;/g, "&"); // headings and labels are escaped again when they are printed
 const words = (s) => strip(s).split(/\s+/).filter(Boolean).length;
 const esc = (s) => String(s).replace(/&(?!amp;|lt;|gt;|quot;|#)/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -172,18 +173,18 @@ export function splitService(body) {
     if (!heroCtas && isLinksOnly(b)) { heroCtas = b; continue; }
     // stat pairs under the headline: numeric value, or (once a stat row has started) a short word value like "Enterprise"
     const wordValue = heroStats.length && b.tag === "p" && words(b.text) <= 2 && b.text.length <= 16 && !/[.!?]$/.test(b.text) && c?.tag === "h3";
-    if (b.tag === "p" && (isValue(b.text) || wordValue) && c && /^(h3|p)$/.test(c.tag) && words(c.text) <= 6) { heroStats.push({ value: b.text, label: c.text }); k++; continue; }
+    if (b.tag === "p" && (isValue(b.text) || wordValue) && c && /^(h3|p)$/.test(c.tag) && words(c.text) <= 6) { heroStats.push({ value: plain(b.text), label: plain(c.text) }); k++; continue; }
     if (/class="kicker"/.test(b.html)) continue; // widget label; the first section gets its own eyebrow below
     preRest.push(b);
   }
   let eyebrow = "";
-  if (preRest.length && isLabel(preRest[preRest.length - 1])) eyebrow = preRest.pop().text;
+  if (preRest.length && isLabel(preRest[preRest.length - 1])) eyebrow = plain(preRest.pop().text);
   const sections = [];
   for (const raw of chunks) {
-    const title = strip((/<h2[^>]*>([\s\S]*?)<\/h2>/.exec(raw) || [])[1] || "");
+    const title = plain((/<h2[^>]*>([\s\S]*?)<\/h2>/.exec(raw) || [])[1] || "");
     let blocks = blocksOf(raw.replace(/<h2[^>]*>[\s\S]*?<\/h2>/, ""));
     let nextEyebrow = "";
-    while (blocks.length && isLabel(blocks[blocks.length - 1])) { nextEyebrow = blocks.pop().text; }
+    while (blocks.length && isLabel(blocks[blocks.length - 1])) { nextEyebrow = plain(blocks.pop().text); }
     sections.push({ title, eyebrow, blocks });
     eyebrow = nextEyebrow;
   }
