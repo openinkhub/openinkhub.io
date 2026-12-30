@@ -1,18 +1,5 @@
 {
   "_note": "Content removals/replacements applied at build time by tools/seo-fix.mjs (before plain-language edits). Each item removes the HTML from `from` up to (not including) `to`; `occurrence` picks which match of `from` (1 = first); `replace` inserts HTML in its place. Originals in content/pages stay untouched.",
-  "/artificial-intelligence-optimization/": [
-    {
-      "note": "Sample case studies with 'replace with your verified results' placeholders (removed on request)",
-      "from": "<p>Results &amp; insights</p><h2>Artificial Intelligence Optimization success stories</h2>",
-      "to": "<p>Benchmark dashboard</p>"
-    },
-    {
-      "note": "layout: SEO vs AIO table (two-column widget flattened into paragraphs)",
-      "from": "<p>Traditional SEO</p><p>Artificial Intelligence Optimization</p>",
-      "to": "<p>Terminology</p>",
-      "replace": "<table><thead><tr><th>Traditional SEO</th><th>Artificial Intelligence Optimization</th></tr></thead><tbody><tr><td>Focus on keywords</td><td>Focus on entities and meaning</td></tr><tr><td>Ranks webpages</td><td>Supports AI-generated answers</td></tr><tr><td>Blue link clicks</td><td>Conversational recommendations</td></tr><tr><td>Search engine crawler</td><td>Large Language Models &amp; AI retrieval</td></tr><tr><td>Ranking positions</td><td>Brand citations &amp; AI visibility</td></tr><tr><td>Individual pages</td><td>Connected knowledge ecosystem</td></tr></tbody></table>"
-    }
-  ],
   "/ai-agentic-workflow-automation/": [
     {
       "note": "The article was published twice; the first copy is removed (the second has the corrected wording)",
