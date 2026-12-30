@@ -254,6 +254,60 @@
       "/up-fsda-pharmacy-website-rule/": "UP FSDA Pharmacy Website @₹3,000 (domain + 1 year hosting)"
     }
   },
+  "whatsapp_icon": {
+    "_note": "Ready message behind the green WhatsApp icon. pages: one message per page. cities: city service pages, {city} comes from the page address (city_names corrects a name). Both add the page link. Every other page (blog articles, categories, tags, authors) uses default. A new service page needs its own line in pages.",
+    "greeting": "Hi Openink Hub,",
+    "default": "I was reading your blog and I have a question.",
+    "pages": {
+      "/": "I would like to know how you can help my business get found on Google and in AI answers.",
+      "/best-seo-services-in-india/": "I would like help choosing the right service for my business.",
+      "/best-on-page-seo-services/": "I am interested in your SEO services. Please share the details.",
+      "/affordable-seo-packages/": "I am interested in the Basic AI SEO plan. Please share the details.",
+      "/seo-pricing-packages/": "I am interested in the Standard AI SEO plan. Please share the details.",
+      "/monthly-seo-packages/": "I am interested in the Premium AI SEO plan. Please share the details.",
+      "/best-answer-engine-optimization-services/": "I am interested in Answer Engine Optimization (AEO) for my website. Please share the details.",
+      "/generative-engine-optimization/": "I am interested in Generative Engine Optimization (GEO) for my brand. Please share the details.",
+      "/artificial-intelligence-optimization/": "I am interested in Artificial Intelligence Optimization (AIO) for my brand. Please share the details.",
+      "/google-my-business/": "I am interested in Google Business Profile optimization. Please share the details.",
+      "/best-seo-audit-tools/": "I am interested in a website and brand audit report. Please share the details.",
+      "/report/": "I would like to order an SEO audit report for my website. Please share the next steps.",
+      "/high-quality-backlinks/": "I am interested in High Authority Backlinks. Please share the details.",
+      "/best-ai-writing-tools-for-bloggers/": "I am interested in your AI Blog and guest post service. Please share the details.",
+      "/ai-blog-article-writing/": "I am interested in your article writing service. Please share the details.",
+      "/social-media-optimization/": "I am interested in Social Media Optimization. Please share the details.",
+      "/website-design-agency/": "I am interested in website development. Please share the details.",
+      "/whatsapp-ai-chatbot/": "I am interested in the WhatsApp AI chatbot. Please share the details.",
+      "/ai-tools/": "I am interested in your AI tools for business. Please share the details.",
+      "/ai-voice-agent/": "I am interested in the AI Voice Agent. Please share the details.",
+      "/application-tracking-system/": "I am interested in the Application Tracking System (ATS). Please share the details.",
+      "/human-resources-management/": "I am interested in the HRMS software. Please share the details.",
+      "/up-fsda-pharmacy-website-rule/": "I need a pharmacy website for the UP FSDA rule. Please share the details.",
+      "/our-success-stories/": "I saw your success stories and would like to discuss a project.",
+      "/best-expert-in-answer-engine-optimization/": "I would like to know more about your company and services.",
+      "/contact-us/": "I would like to talk to your team about my business.",
+      "/editorial-policy/": "I have a question about your editorial policy.",
+      "/privacy-policy/": "I have a question about your privacy policy.",
+      "/cookie/": "I have a question about your cookie policy.",
+      "/disclaimer/": "I have a question about your disclaimer.",
+      "/refund/": "I have a question about your refund policy.",
+      "/shipping/": "I have a question about your shipping and delivery policy.",
+      "/terms/": "I have a question about your terms and conditions.",
+      "/seo-agency-in-ranchi-top-seo-services-company/": "I am comparing SEO companies in Ranchi and would like to know about yours.",
+      "/seo-agency-in-patna-top-seo-services-company/": "I am interested in local SEO and Google Maps services in Patna. Please share the details."
+    },
+    "cities": {
+      "best-seo-agency": "I am interested in SEO services in {city}. Please share the details.",
+      "seo-company": "I am interested in SEO services in {city}. Please share the details.",
+      "digital-marketing-agency": "I am interested in digital marketing services in {city}. Please share the details.",
+      "digital-marketing-company": "I am interested in digital marketing services in {city}. Please share the details.",
+      "whatsapp-marketing": "I am interested in WhatsApp marketing in {city}. Please share the details.",
+      "website-development-company": "I am interested in website development in {city}. Please share the details.",
+      "website-designing-company": "I am interested in website design in {city}. Please share the details."
+    },
+    "city_names": {
+      "andaman": "the Andaman Islands"
+    }
+  },
   "live_report": {
     "_note": "Check Live Report button (functions/api/live-report.js fetches the current link from the app). pages: pages without their own hero buttons where it replaces the demo button. The SEO plan pages use it too.",
     "url": "/api/live-report",

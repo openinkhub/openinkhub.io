@@ -417,7 +417,15 @@ function header(p) {
 </header>`;
 }
 
-function footer() {
+// Green WhatsApp icon (site-config whatsapp_icon): a ready enquiry about this page's service; blog pages share the default.
+function waIconLink(p) {
+  const W = CFG.whatsapp_icon;
+  const [, kind, slug] = /^\/([a-z-]+?)-in-([a-z-]+)\/$/.exec(p || "") || [];
+  const city = slug && (W.city_names[slug] || slug.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" "));
+  const own = W.pages[p] || (city && W.cities[kind]?.replace("{city}", city));
+  return `${CFG.contact.whatsapp}?text=${encodeURIComponent(`${W.greeting} ${own ? `${own}\nPage: ${BASE}${p}` : W.default}`)}`;
+}
+function footer(p) {
   const c = CFG.contact;
   const SOC = { "instagram.com": ["instagram", "Instagram"], "facebook.com": ["facebook", "Facebook"], "linkedin.com": ["linkedin", "LinkedIn"], "x.com": ["x", "X (Twitter)"] };
   const social = (RULES.business?.sameAs || []).map((u) => { const k = Object.keys(SOC).find((d) => u.includes(d)); return k ? `<li><a href="${E(u)}" target="_blank" rel="noopener" aria-label="Openink Hub on ${SOC[k][1]}">${icon(SOC[k][0])}</a></li>` : ""; }).join("");
@@ -451,7 +459,7 @@ function footer() {
     <span class="legal"><a href="/best-expert-in-answer-engine-optimization/">About Us</a> · <a href="/contact-us/">Contact Us</a> · ${CFG.footer.legal.map((l) => `<a href="${E(l.href)}">${E(l.label)}</a>`).join(" · ")}</span>
   </div></div>
 </footer>
-<aside aria-label="WhatsApp chat"><a class="wa-float" href="${E(c.whatsapp)}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${icon("wa")}</a></aside>
+<aside aria-label="WhatsApp chat"><a class="wa-float" href="${E(waIconLink(p))}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${icon("wa")}</a></aside>
 <script type="text/x-load" data-src="/assets/js/site.js?v=${VERSION}"></script>`;
 }
 // The security policy (scriptPolicy) only runs scripts whose text it knows. This small known script starts our own files,
@@ -506,7 +514,7 @@ ${header(rec.path)}
 <main id="main">
 ${body}${reviewLine(rec)}
 </main>
-${footer()}${leadTag(rec.path)}
+${footer(rec.path)}${leadTag(rec.path)}
 ${LOADER}
 </body>
 </html>
