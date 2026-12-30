@@ -1,7 +1,7 @@
 /**
  * Publish stand-alone articles from content/articles/extra-posts/<slug>.html as blog posts.
  *
- *   node tools/extra-posts.mjs      (then npm test)
+ *   node tools/extra-posts.mjs [slug ...]     (then npm test; no slug = all)
  *
  * Each article's metadata lives in POSTS below; the body (with its <h1> and a plain FAQ section) in the HTML file.
  * Output: content/pages/<slug>.json (type "post"), FAQs parsed from the "Frequently asked questions" section.
@@ -48,13 +48,55 @@ const POSTS = [
     title: "Website Optimization: What to Fix First",
     desc: "Website optimization explained: the five parts of the work, what to fix first in eight industries, Google's speed targets and a simple 30-day plan.",
     keyphrase: "website optimization", secondary: ["website speed", "website optimization by industry", "core web vitals"],
-    categories: [{"name":"SEO","path":"/category/seo-services/"}, BLOG], tags: [] }
+    categories: [{"name":"SEO","path":"/category/seo-services/"}, BLOG], tags: [] },
+  { slug: "google-business-profile-posts", date: "2026-12-31T10:00:00",
+    title: "How Often to Post on Google Business Profile",
+    desc: "How often to post on Google Business Profile, which of the three post types to use, what to write, and why Google may not approve a post.",
+    keyphrase: "google business profile posts", secondary: ["gmb posts","google business profile post types","google posts schedule"],
+    categories: [cat("gmb", "GMB"), BLOG], tags: [] },
+  { slug: "hrms-vs-payroll-software", date: "2026-12-31T10:05:00",
+    title: "HRMS vs Payroll Software: Which One to Choose",
+    desc: "HRMS vs payroll software compared task by task: salaries, attendance, leave, PF and ESI, with clear signs that show which one your business needs.",
+    keyphrase: "hrms vs payroll software", secondary: ["payroll software","hrms","attendance and payroll"],
+    categories: [cat("articles", "AI Tools"), BLOG], tags: [] },
+  { slug: "how-to-choose-hrms-software", date: "2026-12-31T10:10:00",
+    title: "How to Choose HRMS Software for a Small Business",
+    desc: "How to choose HRMS software: the features a small business needs, questions to ask in a demo, data safety checks and a six-step way to decide.",
+    keyphrase: "choose hrms software", secondary: ["hrms software","hrms features","hrms for small business"],
+    categories: [cat("articles", "AI Tools"), BLOG], tags: [] },
+  { slug: "ai-voice-agent-vs-ivr", date: "2026-12-31T10:15:00",
+    title: "AI Voice Agent vs IVR: Key Differences",
+    desc: "AI voice agent vs IVR compared: how each one works, what it can answer, the risks, and which system suits the calls your business gets.",
+    keyphrase: "ai voice agent vs ivr", secondary: ["ai voice agent","ivr system","ai ivr"],
+    categories: [cat("articles", "AI Tools"), BLOG], tags: [] },
+  { slug: "how-to-set-up-ai-voice-agent", date: "2026-12-31T10:20:00",
+    title: "How to Set Up an AI Voice Agent for Business Calls",
+    desc: "How to set up an AI voice agent in seven steps: which calls to start with, what it should say, how to test it and when a person takes over.",
+    keyphrase: "ai voice agent", secondary: ["set up ai voice agent","ai phone agent","ai call answering"],
+    categories: [cat("articles", "AI Tools"), BLOG], tags: [] },
+  { slug: "what-is-social-media-optimization", date: "2026-12-31T10:25:00",
+    title: "What Is Social Media Optimization? SMO vs SMM",
+    desc: "What is social media optimization? A simple answer, how SMO differs from SMM, a seven-step profile checklist and what to measure each month.",
+    keyphrase: "social media optimization", secondary: ["smo","smo vs smm","optimize social media profile"],
+    categories: [cat("seo-services", "SEO"), BLOG], tags: [] },
+  { slug: "best-social-media-platform-for-business", date: "2026-12-31T10:30:00",
+    title: "Best Social Media Platform for Your Business",
+    desc: "Find the best social media platform for your business: LinkedIn, Instagram, Facebook, YouTube and Threads compared by trade, effort and audience.",
+    keyphrase: "best social media platform for business", secondary: ["social media platform","linkedin vs instagram for business","social media for small business"],
+    categories: [cat("seo-services", "SEO"), BLOG], tags: [] },
+  { slug: "how-often-to-post-on-social-media", date: "2026-12-31T10:35:00",
+    title: "How Often to Post on Social Media for Business",
+    desc: "How often to post on social media: a starting pace for each platform, a simple weekly plan and a way to find the best number for your business.",
+    keyphrase: "how often to post on social media", secondary: ["social media posting schedule","best time to post","weekly social media plan"],
+    categories: [cat("seo-services", "SEO"), BLOG], tags: [] }
 ];
 
 const strip = (h) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 const template = JSON.parse(fs.readFileSync(path.join(PAGES, "website-development-process.json"), "utf8"));
 
+const only = process.argv.slice(2);
 for (const p of POSTS) {
+  if (only.length && !only.includes(p.slug)) continue;
   const file = path.join(SRC, `${p.slug}.html`);
   let html = fs.readFileSync(file, "utf8").trim();
   const h1 = strip((/<h1>([\s\S]*?)<\/h1>/.exec(html) || [])[1] || p.title);

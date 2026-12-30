@@ -558,7 +558,9 @@
   "simpleWords": {
     "_note": "Words replaced in page text except inside the page keyphrase/secondary keyphrases: optimization->improvement, generative->AI, artificial intelligence->AI, full service names->SEO/AEO/GEO/AIO. Add phrases to keep in keep[].",
     "keep": [
-      "Website Optimization"
+      "Website Optimization",
+      "Digital Personal Data Protection",
+      "social media optimization"
     ]
   },
   "titleYear": {
@@ -675,7 +677,8 @@
       "/whatsapp-ai-chatbot/": "WhatsApp AI chatbot",
       "/human-resources-management/": "HRMS",
       "/application-tracking-system/": "applicant tracking system",
-      "/ai-voice-agent/": "AI voice agent"
+      "/ai-voice-agent/": "AI voice agent",
+      "/social-media-optimization/": "social media optimization service"
     },
     "categories": {
       "/category/seo-services/": [
@@ -726,6 +729,27 @@
       "/ai-agentic-workflow-automation/": [
         "/whatsapp-ai-chatbot/",
         "/ai-voice-agent/"
+      ],
+      "/hrms-vs-payroll-software/": [
+        "/human-resources-management/"
+      ],
+      "/how-to-choose-hrms-software/": [
+        "/human-resources-management/"
+      ],
+      "/ai-voice-agent-vs-ivr/": [
+        "/ai-voice-agent/"
+      ],
+      "/how-to-set-up-ai-voice-agent/": [
+        "/ai-voice-agent/"
+      ],
+      "/what-is-social-media-optimization/": [
+        "/social-media-optimization/"
+      ],
+      "/best-social-media-platform-for-business/": [
+        "/social-media-optimization/"
+      ],
+      "/how-often-to-post-on-social-media/": [
+        "/social-media-optimization/"
       ]
     }
   },
@@ -774,7 +798,8 @@
     ],
     "/artificial-intelligence-optimization/": [
       "/ai-seo/",
-      "/ai-seo-audit/"
+      "/ai-seo-audit/",
+      "/what-is-aio/"
     ],
     "/ai-blog-article-writing/": [
       "/what-is-guest-posting/",
@@ -788,7 +813,33 @@
     ],
     "/google-my-business/": [
       "/how-to-setup-gmb-step-by-step-local-guide/",
+      "/google-business-profile-posts/",
       "/boost-your-business-with-geo-targeting-marketing/"
+    ],
+    "/best-answer-engine-optimization-services/": [
+      "/aeo-services/",
+      "/what-is-aeo/",
+      "/how-to-do-aeo/"
+    ],
+    "/generative-engine-optimization/": [
+      "/geo-agency/",
+      "/what-is-geo/",
+      "/ai-visibility-checker/"
+    ],
+    "/human-resources-management/": [
+      "/how-to-choose-hrms-software/",
+      "/hrms-vs-payroll-software/",
+      "/top-hrms-solutions-automate-your-hr-workflow/"
+    ],
+    "/ai-voice-agent/": [
+      "/how-to-set-up-ai-voice-agent/",
+      "/ai-voice-agent-vs-ivr/",
+      "/ai-agentic-workflow-automation/"
+    ],
+    "/social-media-optimization/": [
+      "/what-is-social-media-optimization/",
+      "/best-social-media-platform-for-business/",
+      "/how-often-to-post-on-social-media/"
     ]
   }
 }

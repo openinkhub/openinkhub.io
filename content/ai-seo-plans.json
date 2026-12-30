@@ -39,6 +39,10 @@
             {
               "title": "Website content optimisation",
               "text": "Refining existing copy for readability, engagement, semantic relevance and keyword density without changing your brand voice."
+            },
+            {
+              "title": "Live SEO audit dashboard",
+              "text": "An online dashboard where you can follow your SEO audit tracking at any time."
             }
           ]
         },
@@ -322,6 +326,10 @@
             {
               "title": "Website content optimisation",
               "text": "Refining existing copy for readability, engagement, semantic relevance and keyword density without changing your brand voice."
+            },
+            {
+              "title": "Live SEO audit dashboard",
+              "text": "An online dashboard where you can follow your SEO audit tracking at any time."
             }
           ]
         },
@@ -604,6 +612,10 @@
             {
               "title": "Website content optimisation",
               "text": "Refining existing copy for readability, engagement, semantic relevance and keyword density without changing your brand voice."
+            },
+            {
+              "title": "Live SEO audit dashboard",
+              "text": "An online dashboard where you can follow your SEO audit tracking at any time."
             }
           ]
         },
@@ -928,6 +940,12 @@
       "Optimisation",
       "Optimisation and management",
       "Optimisation and management"
+    ],
+    [
+      "Live SEO audit dashboard",
+      "Yes",
+      "Yes",
+      "Yes"
     ]
   ]
 }
