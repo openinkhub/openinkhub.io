@@ -1486,7 +1486,9 @@ function notFound() {
  *  Google sign-in, site.js). 'unsafe-inline' and https: are for old browsers; new ones ignore them beside a hash.
  *  'unsafe-eval': needed by Google's ad and tag scripts. */
 function scriptPolicy() {
-  const known = new Set();
+  // The two scripts Cloudflare's Google tag gateway adds to live pages (Tag Manager through our own domain). If its settings
+  // change, these stop matching and Tag Manager loads straight from Google instead.
+  const known = new Set(["'sha256-UofGexpcefbpjTI45M5DL/lXZOlhD2Ausig9x825UDo='", "'sha256-lopxyrMpvYSFcWIzB4hUcXSeZhNzPg5vlDSmXN9GpfA='"]);
   for (const f of [...walk(DIST).filter((n) => n.endsWith(".html")), path.join(ROOT, "tools", "admin", "index.html")]) {
     const h = fs.readFileSync(f, "utf8").replace(/\r\n/g, "\n");
     for (const m of h.matchAll(/<script(\s[^>]*)?>([\s\S]*?)<\/script>/g)) {
