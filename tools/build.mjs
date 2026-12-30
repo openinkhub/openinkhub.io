@@ -1467,9 +1467,9 @@ function sitemaps() {
   idx.push("</sitemapindex>\n");
   write("/sitemap.xml", idx.join("\n"));
   write("/sitemap_index.xml", idx.join("\n")); // was live on WordPress too
-  // Content Signals (contentsignals.org): search results and AI answers may use the pages. ai-train is left out until the owner decides.
-  write("/robots.txt", "# Content signals: search = show in search results; ai-input = use in AI answers\n" +
-    "User-agent: *\nContent-Signal: search=yes, ai-input=yes\nAllow: /\n" + (RULES.autofix.robotsDisallowAdmin ? "Disallow: /admin/\n" : "") + "Disallow: /api/\n" + "\n" + ["", ...listed]
+  // Content Signals (contentsignals.org): search results and AI answers may use the pages, and AI models may train on them (owner's decision, 2026-12-31).
+  write("/robots.txt", "# Content signals: search = show in search results; ai-input = use in AI answers; ai-train = train AI models\n" +
+    "User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\n" + (RULES.autofix.robotsDisallowAdmin ? "Disallow: /admin/\n" : "") + "Disallow: /api/\n" + "\n" + ["", ...listed]
     .map((n) => `Sitemap: ${BASE}/sitemap${n ? "-" + n : ""}.xml\n`).join(""));
 }
 
