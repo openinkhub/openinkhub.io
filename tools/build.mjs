@@ -407,7 +407,8 @@ function header(p) {
     <a class="brand" href="/"><picture><source srcset="/images/brand/openink-logo.webp" type="image/webp"><img src="/images/brand/openink-logo.png" alt="Openink Hub logo" width="134" height="36" class="brand-logo"></picture></a>
     <nav class="main-nav" aria-label="Primary"><ul>${items}</ul></nav>
     <div class="nav-cta">
-      <a class="btn btn-sm btn-ghost hide-sm" href="tel:${E(c.phone_raw)}">${icon("phone")}<span>${E(c.phone)}</span></a>
+      <a class="head-ico" href="tel:${E(c.phone_raw)}" aria-label="Call Openink Hub" title="Call us">${icon("phone")}</a>
+      <a class="head-ico" href="mailto:${E(c.email)}" aria-label="Email Openink Hub" title="Email us">${icon("mail")}</a>
       <a class="btn btn-sm btn-primary" href="${E(c.demo_url)}" target="_blank" rel="noopener">Free Demo</a>
       <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">${icon("menu")}</button>
     </div>

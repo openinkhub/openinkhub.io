@@ -62,6 +62,10 @@ p{margin:0 0 1.1em}
 .has-sub:hover .sub,.has-sub:focus-within .sub{opacity:1;visibility:visible;transform:translate(-50%,0)}
 .sub a{border-radius:10px;font-size:14px;padding:10px 12px}
 .nav-cta{display:flex;align-items:center;gap:10px}
+.head-ico{display:inline-flex;align-items:center;justify-content:center;flex:none;width:42px;height:42px;border:1px solid var(--line);border-radius:10px;color:var(--blue);background:#fff;transition:background .2s,border-color .2s}
+.head-ico:hover{background:var(--blue-50);border-color:var(--blue)}
+.head-ico svg{width:20px;height:20px}
+.nav-cta .btn{white-space:nowrap}
 .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:8px;color:var(--ink);cursor:pointer}
 .mobile-nav{display:none}
 @media (max-width:1020px){
@@ -675,8 +679,16 @@ main :is(p, li, td, dd, small, blockquote) a:not([class]):hover{text-decoration-
 .btn-wa-start:hover{background:#4f46e5;color:#fff}
 .wa-ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .post-cta-btns.wa-ctas{flex-shrink:0}
-/* the header holds two app buttons on WhatsApp pages: drop the phone button before the menu labels wrap */
-@media (max-width:1240px){.nav-cta:has(.btn-wa-start) .hide-sm{display:none}}
+/* phones: the call and email icons stay; everything beside them gets tighter */
+@media (max-width:480px){
+  .nav-row{gap:10px}
+  .nav-cta{gap:6px}
+  .head-ico{width:38px;height:38px}
+  .nav-cta .btn{padding-left:10px;padding-right:10px;font-size:13px}
+  .site-header .brand-logo{height:26px;width:auto}
+}
+@media (min-width:360px) and (max-width:379px){.site-header .brand-logo{height:21px}}
+@media (max-width:359px){.nav-cta .btn{display:none}}
 .nav-cta .btn-wa-login,.nav-cta .btn-wa-start{border-radius:10px}
 @media (max-width:480px){.nav-cta .btn-wa-login{display:none}}
 .svc-card .price{font:800 30px/1.1 var(--f-head);color:var(--ink);margin:2px 0 10px;flex:0 0 auto}
