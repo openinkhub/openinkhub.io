@@ -18,7 +18,6 @@
   },
   "site": {
     "name": "Openink Hub",
-    "legalName": "Openink Hub",
     "url": "https://openinkhub.io",
     "logo": "https://openinkhub.io/images/brand/openink-logo.png",
     "defaultImage": "https://openinkhub.io/wp-content/uploads/2026/07/business-process-optimization-1.webp",
@@ -588,6 +587,7 @@
       "guide"
     ],
     "blogOverrides": {
+      "/seo-package-prices-india-study/": "SEO Package Prices in India: 84 Agencies (Nov 2026)",
       "/ai-visibility-checker/": "AI Visibility Checker: See If AI Recommends You in 2027",
       "/artificial-intelligence-optimization-strategy-how-to-rank-in-ai/": "AI Optimization Strategy: Ranking on AI Search in 2027",
       "/best-seo-agency/": "Best SEO Agency in India: How to Choose a Partner in 2027",

@@ -1,0 +1,14 @@
+{
+ "_note": "Original data published with an article: Dataset schema (tools/seo-fix.mjs).",
+ "/seo-package-prices-india-study/": {
+  "name": "SEO package prices published by 84 agencies in India, November 2026",
+  "description": "Lowest monthly SEO package price published on 84 agency websites that serve 103 Indian cities, with a note on GST and on AEO or GEO work. Prices were copied from each agency's own website on 25 and 26 November 2026.",
+  "temporalCoverage": "2026-11-25/2026-11-26",
+  "variables": [
+   "Lowest monthly SEO package price (INR)",
+   "AEO or GEO work in the plans",
+   "GST statement"
+  ],
+  "file": "/data/seo-package-prices-india-2026.csv"
+ }
+}

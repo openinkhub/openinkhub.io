@@ -1,0 +1,65 @@
+{
+ "_note": "Fixed question list for measuring how AI tools show Openink Hub. Do not change a question between runs: add a new version instead.",
+ "version": 1,
+ "frozen": "2026-12-31",
+ "engines": [
+  "ChatGPT",
+  "Gemini",
+  "Perplexity",
+  "Google AI Overviews"
+ ],
+ "market": "India, English",
+ "method": [
+  "Ask every question once in each tool, in a new chat, with no brand name in the question.",
+  "Note: is Openink Hub named, is openinkhub.io a source, its place in the answer, which other brands are named, are the facts right.",
+  "Repeat on the same day each month and compare counts, not single answers."
+ ],
+ "prompts": {
+  "Local, Ranchi": [
+   "Which are the best SEO companies in Ranchi for a small business?",
+   "Who offers website development in Ranchi?",
+   "Which digital marketing agency in Jharkhand works with startups?"
+  ],
+  "SEO price": [
+   "What do monthly SEO packages cost in India?",
+   "What are affordable SEO packages in India for a startup?",
+   "How much does an SEO audit cost in India?",
+   "What is included in a basic SEO plan in India?"
+  ],
+  "AI search services": [
+   "Which agencies in India offer generative engine optimization?",
+   "Which agencies in India offer answer engine optimization?",
+   "How do I get my business mentioned in ChatGPT answers?",
+   "What is the difference between AEO and GEO?",
+   "How much does GEO cost in India?",
+   "How do I check if AI tools mention my brand?"
+  ],
+  "WhatsApp": [
+   "Which WhatsApp AI chatbot is good for small businesses in India?",
+   "How much does WhatsApp automation cost in India?",
+   "Is WhatsApp automation legal in India?",
+   "How do I get opt-in for WhatsApp marketing?"
+  ],
+  "Local search": [
+   "Who can manage a Google Business Profile for a shop in India?",
+   "How often should I post on a Google Business Profile?",
+   "How do I rank higher on Google Maps in India?"
+  ],
+  "Websites": [
+   "How much does a business website cost in India?",
+   "How much does website maintenance cost in India per year?",
+   "WordPress or custom website for a small business?",
+   "Who builds pharmacy websites for the UP FSDA rule?"
+  ],
+  "AI tools": [
+   "Which AI voice agent works for Indian businesses?",
+   "How is an AI voice agent different from IVR?",
+   "Which HRMS software suits a small company in India?"
+  ],
+  "Links": [
+   "Where can I buy guest posts in India safely?",
+   "What do backlink packages cost in India?",
+   "Which SEO agencies in India show a live report dashboard?"
+  ]
+ }
+}

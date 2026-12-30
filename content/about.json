@@ -333,14 +333,33 @@
   },
   "credentials": {
     "eyebrow": "Company credentials",
-    "h2": "Registrations, certificate and support",
-    "intro": "The registrations, certificate, schemes and membership behind the Openink Hub brand.",
+    "h2": "Registrations, award and support",
+    "intro": "The registration, certificate, award, schemes and membership behind the Openink Hub brand.",
     "cards": [
-      ["ISO 9001:2015", "Certified to the ISO 9001:2015 standard for quality management."],
-      ["Startup India Seed Fund", "Selected and supported under the Startup India Seed Fund Scheme (SISFS)."],
-      ["MSME Design Innovation", "Selected and supported under the MSME Design Innovation scheme."],
-      ["JKTPO", "Member of JKTPO."],
-      ["GST registered", "GSTIN 20XXXXXXXXXX1ZJ. Part of the number is hidden."]
+      [
+        "ISO 9001:2015",
+        "Certified to the ISO 9001:2015 standard for quality management."
+      ],
+      [
+        "Odisha Best Startup Award 2024",
+        "Won in 2024 by the company behind Openink Hub, before the brand launched in April 2026."
+      ],
+      [
+        "Startup India Seed Fund",
+        "Selected and supported under the Startup India Seed Fund Scheme (SISFS)."
+      ],
+      [
+        "MSME Design Innovation",
+        "Selected and supported under the MSME Design Innovation scheme."
+      ],
+      [
+        "JKTPO",
+        "Member of JKTPO."
+      ],
+      [
+        "GST registered",
+        "GSTIN: 20AACCW5277E1ZJ. You can check it on the GST portal."
+      ]
     ]
   },
   "mission": {

@@ -10,6 +10,7 @@
  *
  *   npm run build
  */
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -220,7 +221,7 @@ function cityCompare(rec) {
   return `<section class="section cmp" id="agency-plans"><div class="wrap prose">
 <span class="eyebrow">${E(CMP.eyebrow)}</span>
 <h2>SEO, AEO and GEO agency plans ${own ? `in ${E(city)}` : `for ${E(city)} businesses`}: price comparison</h2>
-<p>${lead} Each agency name links to the page the price was taken from.</p>
+<p>${lead} Each agency name links to the page the price was taken from. For the wider picture, see our <a href="/seo-package-prices-india-study/">study of 84 agency price lists</a>.</p>
 <div class="table-wrap"><table><caption class="sr-only">SEO, AEO and GEO agency plans compared${own ? ` in ${E(city)}` : ""}</caption>
 <thead><tr><th scope="col">Agency</th><th scope="col">Where they are based</th><th scope="col">Published monthly plans</th><th scope="col">AEO / GEO in the plan</th></tr></thead>
 <tbody>${rows}</tbody></table></div>
@@ -380,7 +381,7 @@ function headHtml(rec, tags = "") {
   out.push('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>');
   // fonts load without blocking the first paint (mobile speed); system fonts show until they arrive
   const FONTS = "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=optional";
-  out.push(`<link rel="preload" as="style" href="${FONTS}" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="${FONTS}"></noscript>`);
+  out.push(`<link rel="preload" as="style" href="${FONTS}" id="web-fonts"><script>(function(l){var f=function(){l.rel='stylesheet'};l.addEventListener('load',f,{once:true});l.addEventListener('error',f,{once:true})})(document.getElementById('web-fonts'))</script><noscript><link rel="stylesheet" href="${FONTS}"></noscript>`);
   out.push(`<link rel="stylesheet" href="/assets/css/site.css?v=${VERSION}">`);
   for (const j of hd.jsonld) {
     out.push("_raw" in j ? `<script type="application/ld+json">${j._raw}</script>`
@@ -450,8 +451,11 @@ function footer() {
   </div></div>
 </footer>
 <aside aria-label="WhatsApp chat"><a class="wa-float" href="${E(c.whatsapp)}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${icon("wa")}</a></aside>
-<script src="/assets/js/site.js?v=${VERSION}" defer></script>`;
+<script type="text/x-load" data-src="/assets/js/site.js?v=${VERSION}"></script>`;
 }
+// The security policy (scriptPolicy) only runs scripts whose text it knows. This small known script starts our own files,
+// listed as <script type="text/x-load" data-src="...">; the tags' other data-* values are passed on.
+const LOADER = `<script>document.querySelectorAll('script[type="text/x-load"]').forEach(function(t){var s=document.createElement('script');for(var k in t.dataset)if(k!=='src')s.dataset[k]=t.dataset[k];s.async=false;s.src=t.dataset.src;document.body.appendChild(s)})</script>`;
 
 // Tracking and ads (content/site-config.json analytics). For page speed they do not load in the critical path:
 // - dataLayer + gtag() exist from the first byte, so nothing is lost; GA4 config and the GTM start event are queued
@@ -489,7 +493,7 @@ const SERVICE_PAGES = new Set([...CFG.nav.flatMap((n) => (n.children ? [n.href, 
 const COOKIE_BOX = true; // call-back form after "Accept" on service pages; wording approved by the owner 2026-12-29 (static/assets/js/lead.js, ask() and callback())
 const leadMode = (p) => (p === "/" ? "home" : SERVICE_PAGES.has(p) && COOKIE_BOX ? "service" : "page");
 const leadTag = (p) => (leadMode(p) ? `
-<script src="/assets/js/lead.js?v=${VERSION}" defer data-lead="${leadMode(p)}"${p === "/" && GOOGLE_BOX && GOOGLE_CLIENT_ID ? ` data-client="${E(GOOGLE_CLIENT_ID)}"` : ""}></script>` : "");
+<script type="text/x-load" data-src="/assets/js/lead.js?v=${VERSION}" data-lead="${leadMode(p)}"${p === "/" && GOOGLE_BOX && GOOGLE_CLIENT_ID ? ` data-client="${E(GOOGLE_CLIENT_ID)}"` : ""}></script>` : "");
 
 const document_ = (rec, body, bodyClass = "") => `<!DOCTYPE html>
 <html lang="en-IN">
@@ -502,6 +506,7 @@ ${header(rec.path)}
 ${body}${reviewLine(rec)}
 </main>
 ${footer()}${leadTag(rec.path)}
+${LOADER}
 </body>
 </html>
 `;
@@ -798,7 +803,7 @@ function contactTpl(rec) {
   out += sec(g.eyebrow, g.h2, `<div class="svc-grid goal-cards">${g.cards.map(([t, d, href, label]) =>
     `<article class="svc-card"><h3>${T(t)}</h3><p>${T(d)}</p><a class="link-arrow" href="${E(href)}">${E(label)}${icon("arrow")}</a></article>`).join("")}</div>`, g.intro);
   const f = X.form;
-  const form = `<form class="c-card contact-form" id="contact-form-el" onsubmit="return false">
+  const form = `<form class="c-card contact-form" id="contact-form-el">
   <div class="field"><label for="cf-name">Your name</label><input id="cf-name" name="name" autocomplete="name" required></div>
   <div class="field"><label for="cf-phone">Phone or WhatsApp</label><input id="cf-phone" name="phone" type="tel" autocomplete="tel"></div>
   <div class="field"><label for="cf-service">What do you need help with?</label><select id="cf-service" name="service">${f.services.map((s) => `<option>${E(s)}</option>`).join("")}</select></div>
@@ -1037,7 +1042,7 @@ const updatedOn = (rec) => { const d = fmtDate(rec.date || ""), m = fmtDate(rec.
 const reviewerOf = (rec) => { const v = AUTHORS._review; return isReviewed(rec, v, AUTHORS) ? authorOf(v.reviewer) : null; };
 /** Articles name the reviewer under the title; every other page names the reviewer in one line at the end. */
 const reviewLine = (rec) => { const r = ["post", "guide"].includes(rec.type) ? null : reviewerOf(rec); return r ? `
-<section class="review-line"><div class="wrap"><p>${reviewedBy(rec)}, ${E(r.role)} at Openink Hub</p></div></section>` : ""; };
+<section class="review-line"><div class="wrap"><p>${reviewedBy(rec)}, ${E(r.role)} at Openink Hub${["page", "home"].includes(rec.type) && !LEGAL.has(rec.path.replace(/^\/+|\/+$/g, "")) && rec.path !== "/our-success-stories/" ? ` · <a href="/our-success-stories/">See our client work</a>` : ""}</p></div></section>` : ""; };
 // Official sources at the end of an article (content/seo/sources.json)
 const SOURCES = load(path.join(C, "seo", "sources.json"));
 const sourceList = (rec) => { const k = SOURCES.pages[rec.path]; return k ? `<h2>Official sources</h2><p>Check the facts first-hand on these pages:</p><ul>${k.map((x) => SOURCES.sources[x]).map(([u, t]) => `<li><a href="${E(u)}" target="_blank" rel="noopener">${E(t)}</a></li>`).join("")}</ul>` : ""; };
@@ -1054,7 +1059,7 @@ function authorParts(html) {
   return html.replace(/<!--author:(profile|topics|posts):([^>]+?)-->/g, (m, part, name) => {
     const a = authorOf(name);
     if (!a) return "";
-    if (part === "profile") return `<div class="author-box"><img src="${E(rel(a.img))}" alt="${E(a.name)}, ${E(a.role)} at Openink Hub" width="400" height="279"><div><ul class="p-meta"><li><b>Role:</b> ${E(a.role)}, Openink Hub</li><li><b>Experience:</b> ${E(a.experience)}</li><li><b>Focus:</b> ${E(a.specialization)}</li>${a.education ? `<li><b>Education:</b> ${E(a.education)}</li>` : ""}</ul>${linkedIn(a)}</div></div>`;
+    if (part === "profile") return `<div class="author-box"><img src="${E(rel(a.img))}" alt="${E(a.name)}, ${E(a.role)} at Openink Hub" width="400" height="279"><div><ul class="p-meta"><li><b>Role:</b> ${E(a.role)}, Openink Hub</li><li><b>Experience:</b> ${E(a.experience)}</li><li><b>Focus:</b> ${E(a.specialization)}</li>${a.education ? `<li><b>Education:</b> ${E(a.education)}${a.college ? `, ${E(a.college)}` : ""}</li>` : ""}</ul>${linkedIn(a)}</div></div>`;
     if (part === "topics") return `<p>Topics: ${a.knowsAbout.map(E).join(", ")}.</p>`;
     const list = POSTS.filter((p) => p.author === name && !isCityPath(p.path) && !/-in-[a-z-]+\/$/.test(p.path) && !NOINDEX.has(p.path)).sort((x, y) => (y.date || "").localeCompare(x.date || "")).slice(0, 24);
     return `<ul>${list.map((p) => `<li><a href="${E(p.path)}">${E(stripTags(p.h1 || p.title))}</a></li>`).join("")}</ul>`;
@@ -1477,6 +1482,21 @@ function notFound() {
 </div></section><section class="section"><div class="wrap"><div class="post-grid">${latest}</div></div></section>`));
 }
 
+/** Only the inline scripts of this build may run (by their SHA-256), plus the files they start themselves (Tag Manager, ads,
+ *  Google sign-in, site.js). 'unsafe-inline' and https: are for old browsers; new ones ignore them beside a hash.
+ *  'unsafe-eval': needed by Google's ad and tag scripts. */
+function scriptPolicy() {
+  const known = new Set();
+  for (const f of [...walk(DIST).filter((n) => n.endsWith(".html")), path.join(ROOT, "tools", "admin", "index.html")]) {
+    const h = fs.readFileSync(f, "utf8").replace(/\r\n/g, "\n");
+    for (const m of h.matchAll(/<script(\s[^>]*)?>([\s\S]*?)<\/script>/g)) {
+      if (!m[2].trim() || /\stype="(?!text\/javascript|module)/.test(m[1] || "")) continue;
+      known.add(`'sha256-${crypto.createHash("sha256").update(m[2]).digest("base64")}'`);
+    }
+  }
+  return `script-src ${[...known].join(" ")} 'strict-dynamic' 'unsafe-eval' 'unsafe-inline' https:`;
+}
+
 /** _redirects (from Squirrly), _headers (security + noindex for /admin), llms.txt (for AI crawlers). */
 function seoFiles() {
   const retiredFile = path.join(C, "seo", "retired.json");
@@ -1493,7 +1513,7 @@ function seoFiles() {
       "  X-Frame-Options: SAMEORIGIN", "  Permissions-Policy: camera=(), microphone=(), geolocation=()",
       // HTTPS only (this host, not its subdomains); no plugins, no foreign <base>, no framing by other sites; sign-in popups keep working
       "  Strict-Transport-Security: max-age=31536000", "  Cross-Origin-Opener-Policy: same-origin-allow-popups",
-      "  Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests", "",
+      `  Content-Security-Policy: ${scriptPolicy()}; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests`, "",
       "/llms-full.txt", "  X-Robots-Tag: noindex", "",
       "/admin/*", "  X-Robots-Tag: noindex, nofollow", "  Cache-Control: no-store", "",
       "/assets/*", "  Cache-Control: public, max-age=31536000, immutable", "",

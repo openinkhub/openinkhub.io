@@ -4,12 +4,12 @@
  "method": "Pass = full weight, needs work = half, fail = none. Points that need Search Console, Analytics or a person are listed as not measured and are left out of the score.",
  "overall": {
   "total": 370,
-  "pass": 251,
-  "improve": 33,
+  "pass": 257,
+  "improve": 27,
   "fail": 1,
   "manual": 58,
   "na": 27,
-  "score": 93
+  "score": 95
  },
  "areas": [
   {
@@ -45,22 +45,22 @@
   {
    "name": "GEO",
    "total": 14,
-   "pass": 1,
-   "improve": 2,
+   "pass": 2,
+   "improve": 1,
    "fail": 0,
    "manual": 11,
    "na": 0,
-   "score": 67
+   "score": 83
   },
   {
    "name": "SXO",
    "total": 109,
-   "pass": 78,
-   "improve": 3,
+   "pass": 80,
+   "improve": 1,
    "fail": 1,
    "manual": 6,
    "na": 21,
-   "score": 94
+   "score": 97
   },
   {
    "name": "Analytics",
@@ -75,12 +75,12 @@
   {
    "name": "E-E-A-T",
    "total": 24,
-   "pass": 18,
-   "improve": 6,
+   "pass": 21,
+   "improve": 3,
    "fail": 0,
    "manual": 0,
    "na": 0,
-   "score": 87
+   "score": 93
   }
  ],
  "categories": [
@@ -209,12 +209,12 @@
    "area": "GEO",
    "name": "GEO",
    "total": 14,
-   "pass": 1,
-   "improve": 2,
+   "pass": 2,
+   "improve": 1,
    "fail": 0,
    "manual": 11,
    "na": 0,
-   "score": 67
+   "score": 83
   },
   {
    "area": "SXO",
@@ -231,23 +231,23 @@
    "area": "SXO",
    "name": "Best Practices – Trust & Safety",
    "total": 4,
-   "pass": 2,
-   "improve": 1,
+   "pass": 3,
+   "improve": 0,
    "fail": 1,
    "manual": 0,
    "na": 0,
-   "score": 60
+   "score": 73
   },
   {
    "area": "SXO",
    "name": "Browser Compatibility & Baseline Features",
    "total": 10,
-   "pass": 8,
-   "improve": 1,
+   "pass": 9,
+   "improve": 0,
    "fail": 0,
    "manual": 0,
    "na": 1,
-   "score": 93
+   "score": 100
   },
   {
    "area": "SXO",
@@ -297,23 +297,23 @@
    "area": "E-E-A-T",
    "name": "E-E-A-T Score – Expertise",
    "total": 7,
-   "pass": 4,
-   "improve": 3,
+   "pass": 5,
+   "improve": 2,
    "fail": 0,
    "manual": 0,
    "na": 0,
-   "score": 78
+   "score": 85
   },
   {
    "area": "E-E-A-T",
    "name": "E-E-A-T Score – Authoritativeness",
    "total": 5,
-   "pass": 3,
-   "improve": 2,
+   "pass": 5,
+   "improve": 0,
    "fail": 0,
    "manual": 0,
    "na": 0,
-   "score": 80
+   "score": 100
   },
   {
    "area": "E-E-A-T",
@@ -329,21 +329,21 @@
  ],
  "eeat": {
   "max": 345,
-  "score": 295,
-  "percent": 86,
-  "pages": 425,
+  "score": 326,
+  "percent": 94,
+  "pages": 426,
   "pillars": [
    {
     "name": "Experience",
-    "percent": 78
+    "percent": 79
    },
    {
     "name": "Expertise",
-    "percent": 84
+    "percent": 99
    },
    {
     "name": "Authority",
-    "percent": 80
+    "percent": 100
    },
    {
     "name": "Trust",
@@ -446,22 +446,24 @@
   ]
  ],
  "facts": [
-  "393 of 393 sitemap pages open correctly (status 200)",
+  "394 of 394 sitemap pages open correctly (status 200)",
   "178 of 178 redirects reach the right page in one step",
   "0 broken links between our own pages",
   "No duplicate titles or descriptions",
   "Every page is within 3 clicks of the home page",
   "Google, Bing, ChatGPT, Claude and Perplexity crawlers can all open the site",
-  "Structured data on all 425 pages: one record per item, no code errors",
+  "Structured data on all 426 pages: one record per item, no code errors",
   "Analytics and ad cookies stay off until the visitor accepts",
   "Every page's main image is listed in the sitemaps",
-  "A named reviewer on 424 of 425 pages",
-  "Official sources linked at the end of 126 articles"
+  "A named reviewer on 424 of 426 pages",
+  "Official sources linked at the end of 126 articles",
+  "Only the website's own known scripts can run (strict security policy)",
+  "One original price study with open data: 84 agency websites"
  ],
  "next": [
+  "Measure how often AI tools name Openink Hub (30 fixed questions are ready)",
   "Add smaller image sizes for phones",
   "Reduce the weight of Google Tag Manager",
-  "Add education and certificates for the rest of the team",
-  "Add founding date and certificate number"
+  "Add education for the rest of the team and the ISO certificate number"
  ]
 }

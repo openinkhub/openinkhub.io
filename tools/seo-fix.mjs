@@ -28,12 +28,13 @@ const SERVICE_PATHS = new Set([SVC_MENU.href, ...(SVC_MENU.pages || (SVC_MENU.ch
 
 // Authors and team: Person schema (content/authors.json, home.json "team")
 const AUTHORS = JSON.parse(fs.readFileSync(path.join(ROOT, "content", "authors.json"), "utf8"));
+const DATASETS = JSON.parse(fs.readFileSync(path.join(ROOT, "content", "seo", "datasets.json"), "utf8"));
 const TEAM = JSON.parse(fs.readFileSync(path.join(ROOT, "content", "home.json"), "utf8")).team?.people || [];
 const personNode = (name) => {
   const t = TEAM.find((p) => p.name === name), a = AUTHORS[name] || {};
   if (!t) return null;
   return { "@type": "Person", ...(a.path ? { "@id": SITE.url + a.path + "#person", url: SITE.url + a.path } : {}), name, jobTitle: t.role, image: new URL(t.img, SITE.url + "/").href,
-    worksFor: { "@id": `${SITE.url}/#organization` }, ...(a.knowsAbout ? { knowsAbout: a.knowsAbout } : {}), ...(a.education ? { hasCredential: { "@type": "EducationalOccupationalCredential", credentialCategory: "degree", name: a.education } } : {}), ...(t.linkedin || a.sameAs?.length ? { sameAs: [t.linkedin, ...(a.sameAs || [])].filter(Boolean) } : {}) };
+    worksFor: { "@id": `${SITE.url}/#organization` }, ...(a.knowsAbout ? { knowsAbout: a.knowsAbout } : {}), ...(a.education ? { hasCredential: { "@type": "EducationalOccupationalCredential", credentialCategory: "degree", name: a.education } } : {}), ...(a.college ? { alumniOf: { "@type": "CollegeOrUniversity", name: a.college } } : {}), ...(t.linkedin || a.sameAs?.length ? { sameAs: [t.linkedin, ...(a.sameAs || [])].filter(Boolean) } : {}) };
 };
 
 const strip = (h) => String(h || "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#x27;|&#039;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
@@ -309,7 +310,7 @@ export function fixRecord(rec) {
   const graph = [];
   const orgId = `${SITE.url}/#organization`;
   if (FIX.organizationSchema && !present.has("Organization")) {
-    graph.push({ "@type": "Organization", "@id": orgId, name: SITE.name, legalName: SITE.legalName, url: SITE.url + "/", logo: SITE.logo });
+    graph.push({ "@type": "Organization", "@id": orgId, name: SITE.name, url: SITE.url + "/", logo: SITE.logo });
   }
   if (FIX.websiteSchema && rec.path === "/" && !present.has("WebSite")) {
     graph.push({ "@type": "WebSite", "@id": `${SITE.url}/#website`, url: SITE.url + "/", name: SITE.name, publisher: { "@id": orgId } });
@@ -352,6 +353,9 @@ export function fixRecord(rec) {
         if (!n.telephone && B.phone) n.telephone = B.phone;
         n.publishingPrinciples = `${SITE.url}/editorial-policy/`;
         if (AUTHORS._company?.certificate) n.hasCertification = { "@type": "Certification", name: AUTHORS._company.certificate };
+        if (AUTHORS._company?.gstin) n.taxID = AUTHORS._company.gstin;
+        if (AUTHORS._company?.founded) n.foundingDate = AUTHORS._company.founded;
+        if (AUTHORS._company?.award) n.award = AUTHORS._company.award;
         if (AUTHORS._company?.member_of) n.memberOf = { "@type": "Organization", name: AUTHORS._company.member_of };
       }
       if (t.includes("Person") && AUTHORS[n.name]?.path) Object.assign(n, personNode(n.name));
@@ -360,6 +364,11 @@ export function fixRecord(rec) {
     const V = AUTHORS._review;
     if (isReviewed(rec, V, AUTHORS))
       graph.push({ "@type": "WebPage", "@id": `${url}#reviewed`, url, name: title, reviewedBy: personNode(V.reviewer) });
+    // original data published with an article (authors.json has no part in it: content/seo/datasets.json)
+    const D = DATASETS[rec.path];
+    if (D) graph.push({ "@type": "Dataset", "@id": `${url}#dataset`, name: D.name, description: D.description, url, creator: { "@id": orgId }, isAccessibleForFree: true,
+      temporalCoverage: D.temporalCoverage, spatialCoverage: { "@type": "Place", name: "India" }, variableMeasured: D.variables,
+      distribution: { "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: SITE.url + D.file } });
     const profile = Object.keys(AUTHORS).find((n) => AUTHORS[n].path === rec.path);
     if (profile) graph.push({ "@type": "ProfilePage", "@id": `${url}#profile`, url, name: title, dateModified: rec.modified + "+05:30", mainEntity: { ...personNode(profile), ...(AUTHORS[profile].affiliation?.length ? { affiliation: AUTHORS[profile].affiliation.map((n) => ({ "@type": "Organization", name: n })) } : {}) } });
     if (rec.path === "/best-expert-in-answer-engine-optimization/") for (const p of TEAM) graph.push(personNode(p.name));
@@ -370,7 +379,7 @@ export function fixRecord(rec) {
         ...(image ? { image } : {}) });
     }
     if (["/", "/contact-us/"].includes(rec.path) && !present.has("ProfessionalService") && address) {
-      graph.push({ "@type": "ProfessionalService", "@id": `${SITE.url}/#localbusiness`, name: SITE.legalName || SITE.name, url: SITE.url + "/",
+      graph.push({ "@type": "ProfessionalService", "@id": `${SITE.url}/#localbusiness`, name: SITE.name, url: SITE.url + "/",
         image: SITE.logo, logo: SITE.logo, telephone: B.phone, email: B.email, address, priceRange: B.priceRange,
         openingHoursSpecification: B.hours ? [{ "@type": "OpeningHoursSpecification", dayOfWeek: B.hours.days, opens: B.hours.opens, closes: B.hours.closes }] : undefined,
         hasMap: B.mapUrl, geo: B.geo ? { "@type": "GeoCoordinates", ...B.geo } : undefined, areaServed: { "@type": "Country", name: "India" }, sameAs: B.sameAs, parentOrganization: { "@id": orgId } });

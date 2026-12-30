@@ -19,6 +19,11 @@ const BLOG = { name: "Blogs", path: "/category/best-seo-content-agency/" };
 const cat = (slug, name) => ({ name, path: `/category/${slug}/` });
 
 const POSTS = [
+  { slug: "seo-package-prices-india-study", date: "2026-12-31T21:00:00",
+    title: "SEO Package Prices in India 2026: 84 Agencies Compared",
+    desc: "We compared SEO package prices in India on 84 agency websites. Median starting price: ₹10,000 a month. See price bands, AEO and GEO pricing, and the data.",
+    keyphrase: "seo package prices in india", secondary: ["seo cost in india", "monthly seo packages", "geo pricing"],
+    categories: [cat("seo-services", "SEO"), BLOG], tags: [] },
   { slug: "best-rated-ats-for-small-business-scaling", date: "2026-11-14T19:00:00",
     title: "Best-Rated ATS for Small Business Scaling: How to Pick",
     desc: "The best-rated ATS for small business scaling: how to read ATS ratings, top-rated tools to shortlist, features for growth and a 6-step way to choose.",
