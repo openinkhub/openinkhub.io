@@ -35,7 +35,9 @@ export function kitHtml(rec, body, kits) {
   const text = strip(body).toLowerCase();
   const parts = [];
   const year = g.year || kits.year || new Date().getFullYear(); // a group may set its own year (kits.json groups[].year)
-  if (!rec.own_choose && (!/<ol/.test(body) || !/<h[23][^>]*>[^<]*(how to choose|choosing|how do (you|i) choose|how to pick|decision)/i.test(body))) // own_choose: the page has its own "How to choose" section
+  // skipped when the page has its own section on choosing: a main heading, not just an FAQ question or a "mistakes when choosing" / anchor text heading
+  const ownChoose = [...body.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)].some((m) => /how to choose|choosing|how do (you|i) choose|how to pick|decision/i.test(m[1]) && !/mistake|anchor/i.test(m[1]));
+  if (!/<ol\b/.test(body) || !ownChoose)
     parts.push(`<div class="c-card kit-choose"><h2>How to choose ${E(g.topic)} in ${year}: a step-by-step decision guide</h2>
 <ol class="steps">${g.choose.map((s) => `<li>${E(s)}</li>`).join("")}</ol></div>`);
   if (!/<table\b/i.test(body))
