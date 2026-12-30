@@ -1409,7 +1409,7 @@ ${successCta("/")}
   <div class="quote-grid">${testi}</div>
 </div></section>
 <section class="section"><div class="wrap">
-  <div class="sec-head sec-head-row"><h2 class="sec-title">Latest insights</h2><a class="link-arrow" href="${E(blogCat)}">All articles${icon("arrow")}</a></div>
+  <div class="sec-head sec-head-row"><h2 class="sec-title">What should you read next?</h2><a class="link-arrow" href="${E(blogCat)}">All articles${icon("arrow")}</a></div>
   <div class="post-grid">${latest}</div>
 </div></section>
 <section class="section section-alt home-faq"><div class="wrap"><h2 class="sec-title">${E(H.faq.h2)}</h2>${faqItems}</div></section><!--/seo:content-->`) + (() => { const k = kitFor(rec, "", false); return k ? `<section class="section kit"><div class="wrap prose home-kit">${k}</div></section>` : ""; })(), "is-home");
@@ -1467,7 +1467,9 @@ function sitemaps() {
   idx.push("</sitemapindex>\n");
   write("/sitemap.xml", idx.join("\n"));
   write("/sitemap_index.xml", idx.join("\n")); // was live on WordPress too
-  write("/robots.txt", "User-agent: *\nAllow: /\n" + (RULES.autofix.robotsDisallowAdmin ? "Disallow: /admin/\n" : "") + "Disallow: /api/\n" + "\n" + ["", ...listed]
+  // Content Signals (contentsignals.org): search results and AI answers may use the pages. ai-train is left out until the owner decides.
+  write("/robots.txt", "# Content signals: search = show in search results; ai-input = use in AI answers\n" +
+    "User-agent: *\nContent-Signal: search=yes, ai-input=yes\nAllow: /\n" + (RULES.autofix.robotsDisallowAdmin ? "Disallow: /admin/\n" : "") + "Disallow: /api/\n" + "\n" + ["", ...listed]
     .map((n) => `Sitemap: ${BASE}/sitemap${n ? "-" + n : ""}.xml\n`).join(""));
 }
 

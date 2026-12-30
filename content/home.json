@@ -28,7 +28,7 @@
     ]
   },
   "services": {
-    "h2": "Everything your business needs to be found — automated",
+    "h2": "What does Openink Hub do for your business?",
     "intro": "Four core services businesses come to Openink Hub for. Next, explore each to see the full scope.",
     "items": [
       {
@@ -66,16 +66,16 @@
     "intro": "Search has already split in two — the results page, and the answer an AI assistant gives instead of it. 2027 is the year that second path stops being optional.",
     "items": [
       {
-        "title": "AI Search Has Crossed the Threshold",
+        "title": "Why does AI search matter now?",
         "text": "More people are starting their research inside ChatGPT, Gemini, and AI Overviews than ever before — and that share keeps growing."
       },
       {
-        "title": "Being Cited by AI Is the New Page One",
+        "title": "What does it mean to be cited by AI?",
         "text": "Visibility is no longer just a ranking on a results page — it's whether AI systems choose to cite you as the answer."
       },
       {
-        "title": "Early Movers Compound the Advantage",
-        "text": "As a result, brands optimizing for AI search now build authority and citation history that's far harder for competitors to catch up on later."
+        "title": "Why should you start early?",
+        "text": "Brands that work on AI search now build authority and citation history that's far harder for competitors to catch up on later."
       }
     ],
     "tagline": "Automate. Engage. Optimize."
@@ -124,7 +124,7 @@
     "_note": "Shown on the About Us page (team cards). Not shown on the home page."
   },
   "platform": {
-    "h2": "Complete AI Solutions for Digital Growth",
+    "h2": "What can you automate with Openink Hub?",
     "text": "Achieve sustainable digital growth with a complete suite of AI-powered business solutions. Automate marketing, customer chats, leads, hiring and daily work from one smart platform. It covers WhatsApp automation, website development, AI SEO, social media and AI tools.",
     "cta": {
       "label": "Explore the Platform",
@@ -133,7 +133,7 @@
     "tagline": "Automate. Engage. Optimize."
   },
   "testimonials": {
-    "h2": "People That Trust Us",
+    "h2": "What do our clients say about us?",
     "items": [
       {
         "name": "Musheer-ur-Rehman Khan",
@@ -153,19 +153,19 @@
     ]
   },
   "whatsapp": {
-    "h2": "Automate customer conversations, broadcast campaigns — built on the Official Meta Cloud API",
+    "h2": "What can a WhatsApp AI chatbot do for your business?",
     "items": [
       {
-        "title": "24/7 Instant Support",
-        "text": "Reply to customer questions at once, day and night."
+        "title": "Can it reply to customers 24/7?",
+        "text": "Yes. It replies to customer questions at once, day and night."
       },
       {
-        "title": "Higher Conversion Rates",
-        "text": "Leverage broadcast campaigns and automated lead nurturing to drive sales and recover abandoned carts effortlessly."
+        "title": "How does it help you sell more?",
+        "text": "It sends broadcast campaigns, follows up with leads and reminds shoppers about abandoned carts."
       },
       {
-        "title": "Official Meta Cloud API",
-        "text": "Get safe, reliable messaging that grows with you and links to your tools."
+        "title": "Is it built on the official WhatsApp API?",
+        "text": "Yes. It runs on the Official Meta Cloud API, so messaging is safe and reliable, grows with you and links to your tools."
       }
     ],
     "cta": {
@@ -215,7 +215,7 @@
     ]
   },
   "solutions": {
-    "h2": "Our five services",
+    "h2": "Which five services can you choose from?",
     "text": "Openink Hub is an AI-powered growth engine and all-in-one automation platform built for startups and SMEs. In addition, it joins full search work with business automation, so brands can grow on Google and in AI tools.",
     "links": [
       {
@@ -275,7 +275,7 @@
   },
   "work": {
     "eyebrow": "Our recent work",
-    "h2": "Websites we built and grow with SEO",
+    "h2": "Which websites do we build and grow with SEO?",
     "intro": "A few recent website development and SEO projects. Each site is fast, mobile-first and set up to be found on Google and in AI answers.",
     "items": [
       {

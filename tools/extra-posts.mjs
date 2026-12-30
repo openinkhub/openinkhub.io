@@ -19,7 +19,7 @@ const BLOG = { name: "Blogs", path: "/category/best-seo-content-agency/" };
 const cat = (slug, name) => ({ name, path: `/category/${slug}/` });
 
 const POSTS = [
-  { slug: "seo-package-prices-india-study", date: "2026-12-31T21:00:00",
+  { slug: "seo-package-prices-india-study", date: "2026-12-31T03:00:00",
     title: "SEO Package Prices in India 2026: 84 Agencies Compared",
     desc: "We compared SEO package prices in India on 84 agency websites. Median starting price: ₹10,000 a month. See price bands, AEO and GEO pricing, and the data.",
     keyphrase: "seo package prices in india", secondary: ["seo cost in india", "monthly seo packages", "geo pricing"],

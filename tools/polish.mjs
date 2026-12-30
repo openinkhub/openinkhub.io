@@ -41,6 +41,8 @@ export function tidySchema(rec, url, image, SITE) {
       if (n["@id"]) rename.set(n["@id"], main["@id"]);
       gone.add(n);
     }
+    // service pages and the home page are not articles: the company is the author of the page itself, next to its dates
+    if (!art && !main.author) main.author = { "@id": org };
   }
   const fix = (n) => {
     if (!n || typeof n !== "object") return;
