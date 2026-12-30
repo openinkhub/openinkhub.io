@@ -1,51 +1,5 @@
 {
   "_note": "Plain-language rewrites of hard paragraphs, applied at build time by the plainLanguage rule (tools/seo-fix.mjs). Each edit: [start of the original paragraph's HTML, new HTML]. Originals in content/pages stay untouched; FAQ schema answers are updated to match.",
-  "/generative-engine-optimization/": [
-    [
-      "Help your brand become easier for AI-powered search",
-      "Our generative engine optimization services make your brand easy for ChatGPT, Gemini, Perplexity and Google AI Overviews to understand, find and quote. We build <b>entity authority, topic relevance and content quality</b>, so your business shows up in AI-generated answers."
-    ],
-    [
-      "<strong>Quick answer:</strong> Generative Engine Optimization, or GEO",
-      "<strong>Quick answer:</strong> Generative Engine Optimization (GEO) helps AI search tools understand, find and quote your brand. We strengthen your authority, topic focus and content quality, so AI answers can include you more easily. No one can promise citations. But clear, well-structured information gives you a better chance."
-    ],
-    [
-      "Generative Engine Optimization (GEO) is the practice of improving",
-      "Generative Engine Optimization (GEO) means improving the quality, structure and authority of your online presence. The goal is simple: help AI tools understand your brand and mention it when they write answers."
-    ],
-    [
-      "SEO focuses primarily on helping webpages rank",
-      "SEO helps your pages rank in search results. GEO builds on that work. It organizes your content, brand facts and supporting signals so AI tools clearly see what you know and which topics you cover."
-    ],
-    [
-      "Every industry has different AI search questions",
-      "Each industry asks AI different questions and needs different content and structured data. Each profile below shows a typical AI search question, the content plan we recommend, the structured data to use and the main result we track."
-    ],
-    [
-      "This dashboard is an educational framework",
-      "This dashboard is a learning tool we use to guide a GEO conversation. It is not an official score from ChatGPT, Gemini, Perplexity or any other AI platform."
-    ],
-    [
-      "Generative Engine Optimization (GEO) is the process of optimizing digital content",
-      "GEO is the work of shaping your content so AI search tools can understand it, use it and cite it correctly. It helps you appear in AI-written answers, not just in classic search results."
-    ],
-    [
-      "Traditional SEO focuses on improving rankings",
-      "Classic SEO aims for higher rankings on search results pages. GEO aims for a place in AI-written answers. It values clear writing, authority, accurate facts and well-organized information that AI tools can read easily."
-    ],
-    [
-      "As AI-powered search continues to grow",
-      "As AI search grows, GEO raises your chances of being featured in AI answers. That can make your brand more visible, build trust and bring in visitors who are ready to act."
-    ],
-    [
-      "A successful GEO strategy includes publishing",
-      "A good GEO plan covers a few basics. Publish trustworthy content and show real expertise. Use clear headings and answer what people actually ask. Add structured data, keep your technical SEO healthy, and keep every page accurate and up to date."
-    ],
-    [
-      "Yes. By increasing visibility in AI-generated",
-      "Yes. GEO makes you more visible in AI search results and works alongside classic SEO. Together they can bring more qualified visitors, build brand authority and help more people find you online."
-    ]
-  ],
   "/best-on-page-seo-services/": [
     [
       "SEO (Search Engine Optimization) is the process of improving",
