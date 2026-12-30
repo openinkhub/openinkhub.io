@@ -255,7 +255,7 @@
     }
   },
   "whatsapp_icon": {
-    "_note": "Ready message behind the green WhatsApp icon. pages: one message per page. cities: city service pages, {city} comes from the page address (city_names corrects a name). Both add the page link. Every other page (blog articles, categories, tags, authors) uses default. A new service page needs its own line in pages.",
+    "_note": "Ready message behind the green WhatsApp icon. pages: one message per page. cities: city service pages, {city} comes from the page address (city_names corrects a name). Every other page (blog articles, categories, tags, authors) uses default. The page link is always added. A new service page needs its own line in pages.",
     "greeting": "Hi Openink Hub,",
     "default": "I was reading your blog and I have a question.",
     "pages": {

@@ -423,7 +423,8 @@ function waIconLink(p) {
   const [, kind, slug] = /^\/([a-z-]+?)-in-([a-z-]+)\/$/.exec(p || "") || [];
   const city = slug && (W.city_names[slug] || slug.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" "));
   const own = W.pages[p] || (city && W.cities[kind]?.replace("{city}", city));
-  return `${CFG.contact.whatsapp}?text=${encodeURIComponent(`${W.greeting} ${own ? `${own}\nPage: ${BASE}${p}` : W.default}`)}`;
+  const link = p?.endsWith("/") ? `\nPage: ${BASE}${p}` : ""; // not on the 404 page
+  return `${CFG.contact.whatsapp}?text=${encodeURIComponent(`${W.greeting} ${own || W.default}${link}`)}`;
 }
 function footer(p) {
   const c = CFG.contact;
