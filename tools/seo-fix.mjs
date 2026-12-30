@@ -185,6 +185,18 @@ function applySummaries(rec, fixes) {
   fixes.push("summary");
 }
 
+// Short extra sections written for one page each (content/seo/page-notes.json), before the official sources or the FAQ.
+const NOTES_FILE = path.join(ROOT, "content", "seo", "page-notes.json");
+const NOTES = fs.existsSync(NOTES_FILE) ? JSON.parse(fs.readFileSync(NOTES_FILE, "utf8")) : {};
+function applyPageNotes(rec, fixes) {
+  const n = NOTES[rec.path];
+  if (!Array.isArray(n) || !rec.content_html) return;
+  const block = `\n<h2>${n[0]}</h2>\n<p>${n[1]}</p>\n`;
+  const at = rec.content_html.search(/<h2[^>]*>\s*(Official sources|Frequently asked questions|Often asked questions|Questions or corrections|FAQs?)\b/i);
+  rec.content_html = at > 0 ? rec.content_html.slice(0, at) + block + rec.content_html.slice(at) : rec.content_html + block;
+  fixes.push("page-note");
+}
+
 export function fixRecord(rec) {
   if (rec._fixed) return rec;
   rec._fixed = true;
@@ -192,6 +204,7 @@ export function fixRecord(rec) {
   applyRemovals(rec, fixes);
   applyPlainLanguage(rec, fixes);
   applyCopyEdits(rec, fixes);
+  applyPageNotes(rec, fixes);
   applySummaries(rec, fixes);
   applyFaqs(rec, fixes);
   const url = rec.url?.replace(/\/?$/, rec.path === "/" ? "" : "/") || SITE.url + rec.path;

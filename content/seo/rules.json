@@ -199,9 +199,7 @@
       "maxImagesPerPage": 30,
       "maxImagesPerPageOverrides": {
         "_note": "gallery pages whose extra images are all lazy-loaded screenshots",
-        "/our-success-stories/": 160,
-        "/category/website-development/": 200,
-        "/category/best-seo-content-agency/": 220
+        "/our-success-stories/": 160
       }
     },
     "faq": {
@@ -431,7 +429,40 @@
       "hire"
     ]
   },
+  "related_terms": {
+    "_note": "Topic words for pages without their own secondary keyphrases (semantic coverage check). Without an entry the check looks for SEO, AEO, GEO and AIO, which do not fit these pages.",
+    "/ai-tools/": ["voice agent", "ATS", "HRMS", "automation"],
+    "/author/hiten-neotia/": ["SEO", "website development", "WhatsApp automation", "articles"],
+    "/author/tanya-raj/": ["SEO", "website development", "founder", "marketing"],
+    "/business-profile-backlinks/": ["business directories", "NAP", "local SEO", "guest posts"],
+    "/editorial-policy/": ["sources", "review", "corrections", "updates"],
+    "/high-quality-backlinks/": ["guest posts", "business profile", "domain authority", "3 tier"],
+    "/tag/seo-course/": ["learn SEO", "on-page SEO", "keywords", "free course"],
+    "/what-is-guest-posting/": ["backlinks", "referral traffic", "author credit", "outreach"],
+    "/whatsapp-ai-chatbot/": ["WhatsApp Business API", "CRM", "broadcast", "chatbot"]
+  },
   "entities_by_section": {
+    "posts": [
+      "Openink Hub",
+      "SEO",
+      "AEO",
+      "GEO",
+      "AIO",
+      "WhatsApp",
+      "Google Business Profile",
+      "Google",
+      "ChatGPT",
+      "Perplexity",
+      "Gemini",
+      "schema",
+      "CRM",
+      "HRMS",
+      "payroll",
+      "IVR",
+      "Instagram",
+      "LinkedIn",
+      "India"
+    ],
     "guides": [
       "Openink Hub",
       "website",

@@ -166,7 +166,10 @@ const shingles = new Map(pages.map((p) => {
 }));
 const kpGroups = new Map();
 for (const p of pages) { const k = kpNorm(p.rec.keyphrase); if (!k) continue; (kpGroups.get(k) || kpGroups.set(k, []).get(k)).push(p.rec.path); }
-const orgNames = new Set(pages.flatMap((p) => typesIn(p.jsonld).filter((t) => t.type === "Organization" && t.node.name).map((t) => kpNorm(t.node.name))));
+// names given to our own organization; bodies we belong to (memberOf) and a person's other companies (affiliation) are different organizations
+const ownOrgs = (n) => typesIn(JSON.parse(JSON.stringify(n, (k, v) => (k === "memberOf" || k === "affiliation" ? undefined : v))))
+  .filter((t) => t.type === "Organization" && t.node.name).map((t) => kpNorm(t.node.name));
+const orgNames = new Set(pages.flatMap((p) => ownOrgs(p.jsonld)));
 
 // optional Core Web Vitals via PageSpeed Insights
 const psi = new Map();
@@ -203,8 +206,9 @@ function audit(p) {
   const w = words(ctext); const wc = w.length;
   // Every block element (heading, paragraph, list item, cell, button…) ends a sentence, as in Yoast/Flesch tools;
   // otherwise headings and link lists without full stops merge into giant fake "sentences".
-  const blocks = content.replace(/<\/(h[1-6]|p|li|td|th|dt|dd|summary|blockquote|figcaption|button|a|span|strong|div|section|article|header|footer|figure|ul|ol|tr)>/gi, " ¶ ")
+  const blocksOf = (h) => h.replace(/<\/(h[1-6]|p|li|td|th|dt|dd|summary|blockquote|figcaption|button|a|span|strong|div|section|article|header|footer|figure|ul|ol|tr)>/gi, " ¶ ")
     .replace(/<br\s*\/?>/gi, " ¶ ");
+  const blocks = blocksOf(content);
   const sents = text(blocks).split("¶").flatMap((b) => sentencesOf(b.trim()));
   const h1s = [...p.html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => text(m[1]));
   const subheads = [...content.matchAll(/<h[23][^>]*>([\s\S]*?)<\/h[23]>/g)].map((m) => text(m[1]));
@@ -274,7 +278,9 @@ function audit(p) {
     const passive = pct(sents.filter((s) => /\b(is|are|was|were|be|been|being|get|gets|got)\s+(\w+ly\s+)?\w+(ed|en)\b/i.test(s)).length, sents.length);
     c.passive_voice = r(passive <= T.passiveVoice.maxPercent ? "pass" : "warn", `${passive}% of sentences`);
     let run = 1, maxRun = 1, prev = "";
-    for (const s of prose) { const f = (words(s)[0] || "").toLowerCase(); run = f && f === prev ? run + 1 : 1; maxRun = Math.max(maxRun, run); prev = f; } // prose only, like transitions
+    // items of one list are meant to start alike ("a photo…", "a price…"), so lists are left out here
+    const run1 = text(blocksOf(content.replace(/<li\b[\s\S]*?<\/li>/g, " ¶ "))).split("¶").flatMap((b) => sentencesOf(b.trim())).filter((s) => words(s).length >= (T.transitionWords.minSentenceWords || 1));
+    for (const s of run1) { const f = (words(s)[0] || "").toLowerCase(); run = f && f === prev ? run + 1 : 1; maxRun = Math.max(maxRun, run); prev = f; } // prose only, like transitions
     c.consecutive_sentences = r(maxRun <= T.consecutiveSentences.maxRun ? "pass" : "warn", `max ${maxRun} in a row start the same`);
     const flagged = W.inclusive.filter((x) => new RegExp(`\\b${x.replace(/[/]/g, "\\/")}\\b`, "i").test(ctext));
     c.inclusive_language = r(flagged.length ? "warn" : "pass", flagged.length ? flagged.join(", ") : "none flagged");
@@ -322,7 +328,7 @@ function audit(p) {
   c.ttfb = vital(m?.ttfb, 800, 1800, "ms"); c.fcp = vital(m?.fcp, 1800, 3000, "s");
   c.cls_risk = r(noDim ? "warn" : "pass", `${noDim} image(s) without width/height`);
   const jsBad = [/\son(click|load|error|mouseover)=/i.test(p.main) && "inline event handlers", /document\.write/.test(p.html) && "document.write", /href="javascript:/i.test(p.html) && "javascript: links",
-    /<head>[\s\S]*<script\b(?![^>]*\b(defer|async|type="application\/ld\+json"))[^>]*src=/.test(p.html) && "render-blocking script in head"].filter(Boolean);
+    /<script\b(?![^>]*\b(defer|async|type="(?!text\/javascript|module)))[^>]*\ssrc=/.test(p.head) &&"render-blocking script in head"].filter(Boolean);
   c.js_issues = r(jsBad.length ? "warn" : "pass", jsBad.length ? jsBad.join(", ") : "none found");
   c.css_errors = r(cssErrors.length ? "warn" : "pass", cssErrors.length ? cssErrors.join("; ") : "site.css parses cleanly", "site-wide");
   const d = depth.get(rec.path);
@@ -332,7 +338,7 @@ function audit(p) {
   const occ = kpn ? (kpNorm(ctext).match(new RegExp(`\\b${kpn.replace(/ /g, "\\s+")}\\b`, "g")) || []).length : 0;
   const dens = wc ? Math.round((occ / wc) * 1000) / 10 : 0;
   c.keyword_density = !kpn || short ? r("na", short ? "too little text" : "no keyphrase") : r(dens >= T.keyphraseDensity.min && dens <= T.keyphraseDensity.max ? "pass" : "warn", `${dens}% (${occ}×)`, dens < T.keyphraseDensity.min ? "use the keyphrase a little more" : dens > T.keyphraseDensity.max ? "possible keyword stuffing" : "");
-  const sem = (rec.keyphrase_secondary?.length ? rec.keyphrase_secondary : ["SEO", "AEO", "GEO", "AIO"]).slice(0, 8);
+  const sem = (rec.keyphrase_secondary?.length ? rec.keyphrase_secondary : RULES.related_terms?.[rec.path] || ["SEO", "AEO", "GEO", "AIO"]).slice(0, 8);
   // a related term counts as covered when ≥75% of its meaningful words appear (topic coverage, not exact phrase;
   // simple stemming so "personalisation"/"personalization" and plurals match)
   const stem = (w) => w.replace(/isation$|ization$/, "iz").replace(/ies$/, "y").replace(/(ing|ed|es|s)$/, "");
@@ -363,7 +369,7 @@ function audit(p) {
   const anchors = p.contentLinks.filter((l) => l.text);
   const generic = anchors.filter((l) => W.generic_anchors.includes(l.text.toLowerCase().replace(/[^a-z ]/g, "").trim()));
   c.anchor_text = !anchors.length ? r("na", "no links in content") : r(pct(generic.length, anchors.length) <= T.anchors.maxPercentGeneric ? "pass" : "warn", `${pct(generic.length, anchors.length)}% generic anchors`, generic.slice(0, 3).map((g) => `"${g.text}"`).join(", "));
-  const pageOrgNames = new Set(types.filter((t) => t.type === "Organization" && t.node.name).map((t) => kpNorm(t.node.name)));
+  const pageOrgNames = new Set(ownOrgs(p.jsonld));
   c.schema_entity_consistency = r(pageOrgNames.size <= 1 && [...pageOrgNames].every((n) => n.includes("openink")) ? "pass" : "warn", [...pageOrgNames].join(" / ") || "no Organization", orgNames.size > 1 ? `${orgNames.size} organization name variants site-wide` : "");
   c.breadcrumb_schema = rec.path === "/" ? r("na", "home") : r(typeSet.has("BreadcrumbList") ? "pass" : "fail", typeSet.has("BreadcrumbList") ? "present" : "missing");
   c.article_schema = isPost ? r(typeSet.has("Article") || typeSet.has("BlogPosting") ? "pass" : "fail", typeSet.has("Article") ? "Article" : typeSet.has("BlogPosting") ? "BlogPosting" : "missing") : r("na", "not a post");

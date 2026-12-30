@@ -100,20 +100,15 @@ export function polishHtml(html, { path: p = "", type = "", firstHeadings = {} }
   html = html.replace(/<img\b[^>]*fetchpriority="high"[^>]*>/g, (t) => t.replace(/\sloading="lazy"/, "").replace(/\sdecoding="async"/, ""));
   html = html.replace(/<div class="table-wrap">/g, '<div class="table-wrap" tabindex="0" role="group" aria-label="Table">');
   html = html.replace(/<th([^>]*)>\s*<\/th>/g, '<th$1><span class="sr-only">Compared item</span></th>'); // empty corner of a comparison table
-  return ["post", "guide"].includes(type) ? contentsList(html) : html;
+  return ["post", "guide"].includes(type) ? contentsList(html) : ["page", "category"].includes(type) ? sectionList(html) : html;
 }
 
-/** Articles over 1,500 words get a closed "On this page" list after the direct answer. */
-function contentsList(html) {
-  const a = html.indexOf("<!--seo:content-->"), z = html.lastIndexOf("<!--/seo:content-->");
-  if (a < 0 || z < a) return html;
-  const zone = html.slice(a, z);
-  if (textOf(html.slice(html.indexOf("<main"), html.indexOf("</main>"))).split(" ").length < 1500) return html;
-  const q = /<div class="quick-answer">[\s\S]*?<\/div>/.exec(zone);
-  if (!q) return html;
-  const at = q.index + q[0].length, items = [];
-  const used = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
-  const rest = zone.slice(at).replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/g, (m, attrs, t) => {
+const wordCount = (html) => textOf(html.slice(html.indexOf("<main"), html.indexOf("</main>"))).split(" ").length;
+const tocHtml = (items) => `<details class="toc"><summary>On this page</summary><ol>${items.join("")}</ol></details>`;
+/** Gives every H2 an id and returns [html, list items]. */
+function linkHeadings(part, whole) {
+  const items = [], used = new Set([...whole.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+  const out = part.replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/g, (m, attrs, t) => {
     const label = textOf(t);
     if (!label) return m;
     let id = /\sid="([^"]+)"/.exec(attrs)?.[1];
@@ -127,8 +122,30 @@ function contentsList(html) {
     items.push(`<li><a href="#${id}">${label.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</a></li>`);
     return `<h2${attrs}>${t}</h2>`;
   });
+  return [out, items];
+}
+
+/** Service and category pages over 1,500 words get the same closed list under their first section. */
+function sectionList(html) {
+  const h1 = html.indexOf("</h1>"), end = html.indexOf("</main>"), at = html.indexOf("</section>", h1) + 10;
+  if (h1 < 0 || at < 10 || at > end || wordCount(html) < 1500) return html;
+  const [rest, items] = linkHeadings(html.slice(at, end), html);
   if (items.length < 4) return html;
-  return html.slice(0, a) + zone.slice(0, at) + `<details class="toc"><summary>On this page</summary><ol>${items.join("")}</ol></details>` + rest + html.slice(z);
+  return html.slice(0, at) + `<div class="wrap toc-wrap">${tocHtml(items)}</div>` + rest + html.slice(end);
+}
+
+/** Articles over 1,500 words get a closed "On this page" list after the direct answer. */
+function contentsList(html) {
+  const a = html.indexOf("<!--seo:content-->"), z = html.lastIndexOf("<!--/seo:content-->");
+  if (a < 0 || z < a) return html;
+  const zone = html.slice(a, z);
+  if (wordCount(html) < 1500) return html;
+  const q = /<div class="quick-answer">[\s\S]*?<\/div>/.exec(zone);
+  if (!q) return html;
+  const at = q.index + q[0].length;
+  const [rest, items] = linkHeadings(zone.slice(at), html);
+  if (items.length < 4) return html;
+  return html.slice(0, a) + zone.slice(0, at) + tocHtml(items) + rest + html.slice(z);
 }
 
 /** The page's own content as Markdown, without menus, buttons, forms and pictures. */

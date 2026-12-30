@@ -18,6 +18,7 @@ import { fixRecord, fixHtml, listingLabel, RULES, SQUIRRLY, COPY_MISSES } from "
 import { makeCover, makeArticleCover, coverFigure } from "./covers.mjs";
 import { kitHtml, cardify, cardLists, faqPlain, openDetails, fixLinks } from "./layout.mjs";
 import { polishHtml, toMarkdown, isReviewed } from "./polish.mjs";
+import { cssFor } from "./inline-css.mjs";
 import { simplifyHtml } from "./content-rules.mjs";
 import { splitService, renderBlocks, ctaRow } from "./service-layout.mjs";
 import { addCaseStudy } from "./case-studies.mjs";
@@ -1163,7 +1164,7 @@ function categoryTpl(rec, posts, x, cards, filters) {
   // no stat strip on category and tag pages. The shared "Next step" cards and the state list on the SEO page are
   // site-wide boilerplate/navigation: shown, but kept outside <!--seo:content--> so they do not count towards overlap
   const b = x.browse || { title: "All articles" };
-  out += `<section class="${secOpen()}"><div class="wrap"><!--seo:content-->${head(b)}<!--/seo:content--><div class="chips">${filters}</div><div class="post-grid">${cards}</div></div></section>`;
+  out += `<section class="${secOpen()}"><div class="wrap"><!--seo:content-->${head(b)}<!--/seo:content--><div class="chips">${filters}</div>${cards}</div></section>`;
   if (x.states) {
     const st = cityStates();
     const own = rec.path === "/category/seo-agency-by-city/";
@@ -1186,17 +1187,17 @@ function categoryTpl(rec, posts, x, cards, filters) {
 function listingTpl(rec, posts, label) {
   const intro = (rec.content_html || "").replace(/<[^>]+>/g, " ").trim();
   const h1 = rec.h1 || rec.title;
-  // images on the first cards only (the rest are text cards), so big archives stay light
-  const PW = RULES.thresholds.pageWeight;
-  const maxImg = Math.max(0, (PW.maxImagesPerPageOverrides?.[rec.path] ?? PW.maxImagesPerPage ?? 30) - 6);
-  const cards = posts.map((p, i) => postCard(i < maxImg ? p : { ...p, featured_image: null, _card: null })).join("") || "<p>No articles yet.</p>";
+  // the newest articles are cards; the older ones follow as a plain list of links, so big archives stay light
+  const maxCards = Math.max(0, (RULES.thresholds.pageWeight.maxImagesPerPage ?? 30) - 6);
+  const cards = posts.slice(0, maxCards).map(postCard).join("") || "<p>No articles yet.</p>";
+  const older = posts.length > maxCards ? `<h3 class="post-list-title">More articles</h3><ul class="post-list">${posts.slice(maxCards).map((p) => `<li><a href="${E(p.path)}">${E(p.title)}</a></li>`).join("")}</ul>` : "";
   const months = RECS.filter((r) => r.type === "archive").sort((a, b) => b.path.localeCompare(a.path));
   // SEO by City has no filter chip: visitors reach it from the footer ("All cities") and the home page city list
   // categories merged into a combined one (site.json "chip": false) keep their pages but lose their chip
   const filters = CATS.filter((c) => c.count && c.chip !== false && c.path !== "/category/seo-agency-by-city/").map((c) =>
     `<a class="chip${c.path === rec.path || (c.merges || []).includes(rec.path) ? " is-on" : ""}" href="${E(c.path)}">${E(c.name)}</a>`).join("") +
     months.map((m) => `<a class="chip${m.path === rec.path ? " is-on" : ""}" href="${E(m.path)}">${E(listingLabel(m))}</a>`).join("");
-  if (CATX[rec.path]) return categoryTpl(rec, posts, CATX[rec.path], cards, filters);
+  if (CATX[rec.path]) return categoryTpl(rec, posts, CATX[rec.path], `<div class="post-grid">${cards}</div>${older}`, filters);
   return document_(rec, `<!--seo:content--><section class="page-hero page-hero-sm"><div class="wrap">
   ${breadcrumb([[label, null], [h1, null]])}
   <h1>${E(h1)}</h1>
@@ -1204,7 +1205,7 @@ function listingTpl(rec, posts, label) {
   <p>Guides from Openink Hub in Ranchi on SEO, AEO, GEO and AIO, Google Business Profile, WhatsApp automation and growing your business online.</p>
   <div class="chips">${filters}</div>
 </div></section><!--/seo:content-->
-<section class="section"><div class="wrap"><div class="post-grid">${cards}</div></div></section>`, "is-archive");
+<section class="section"><div class="wrap"><div class="post-grid">${cards}</div>${older}</div></section>`, "is-archive");
 }
 
 /** Replace <!--hub:NAME--> with a card grid of the guides in content/articles/NAME.json.
@@ -1321,7 +1322,7 @@ function successTpl(rec) {
     ${ssShot(s)}
     <div class="ss-card-top"><span class="tag">${E(s.category)}</span><span class="ss-built">${E(s.built || "WordPress")}</span></div>
     <h3>${E(s.name)} <small class="ss-ed">${E(s.edition)}</small></h3><p>${E(s.positioning)}. For ${E(s.audience.replace(/\b[A-Z][a-z]+(?![A-Z])\b/g, (w) => w.toLowerCase()))}.</p>
-    <p class="ss-kw"><span>Target keyword</span>${ssLink(s, false)}</p></article>`).join("");
+    <p class="ss-kw">${ssLink(s, false)}</p></article>`).join("");
   return document_(rec, `<section class="hero hero-about hero-service">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-grid">
@@ -1368,7 +1369,7 @@ function homeTpl(rec) {
 <p>${E(s.text)}</p><a class="link-arrow" href="${E(s.href)}">${E(s.cta)}${icon("arrow")}</a></article>`).join("");
   const era = H.era.items.map((x, i) => `<div class="era-item"><span class="num">0${i + 1}</span><h3>${E(x.title)}</h3><p>${E(x.text)}</p></div>`).join("");
   const testi = H.testimonials.items.map((t) => `<figure class="quote"><blockquote>“${E(t.quote)}”</blockquote><figcaption>` +
-    `<img src="${E(t.img)}" alt="${E(t.name)}" loading="lazy" width="48" height="48"><strong>${E(t.name)}</strong></figcaption></figure>`).join("");
+    `<img src="${E(logoSrc(t.img))}" alt="${E(t.name)}" loading="lazy" width="48" height="48"><strong>${E(t.name)}</strong></figcaption></figure>`).join("");
   const wa = H.whatsapp.items.map((x) => `<div class="wa-item">${icon("check")}<div><h3>${E(x.title)}</h3><p>${E(x.text)}</p></div></div>`).join("");
   const logos = H.clients.logos.map((l) => `<img src="${E(logoSrc(l.img))}" alt="${E(l.name)} logo" width="64" height="64" loading="lazy" decoding="async">`).join("");
   const sol = H.solutions.links.map((l) => `<a class="sol-link" href="${E(l.href)}">${E(l.label)}${icon("arrow")}</a>`).join("");
@@ -1426,6 +1427,23 @@ ${successCta("/")}
 }
 
 // ---------------------------------------------------------------- output
+/** Photos that have smaller copies in static/ (name-480w.webp …) offer them to phones. SVG covers need none. */
+function phoneSizes(html) {
+  return html.replace(/<img\b(?![^>]*\bsrcset=)[^>]*\ssrc="(\/[^"?]+\.webp)"[^>]*>/g, (tag, src) => {
+    const full = +(/\swidth="(\d+)"/.exec(tag) || [])[1];
+    if (!full) return tag;
+    const small = full <= 400;
+    const set = srcsetAttr(src, small ? [240] : [480, 640, 768], full, small ? "(max-width: 640px) 120px, 240px" : "(max-width: 900px) calc(100vw - 40px), 780px");
+    return set ? tag.replace(` src="${src}"`, ` src="${src}"${set}`) : tag;
+  });
+}
+
+/** The styles a page uses travel inside the page, so no extra request holds back the first paint. */
+const STATIC = path.join(ROOT, "static", "assets");
+const pageCss = cssFor(fs.readFileSync(path.join(STATIC, "css", "site.css"), "utf8"),
+  fs.readdirSync(path.join(STATIC, "js")).map((f) => fs.readFileSync(path.join(STATIC, "js", f), "utf8")).join("\n"));
+const inlineCss = (html) => html.replace(/<link rel="stylesheet" href="\/assets\/css\/site\.css[^"]*">/, () => `<style>${pageCss(html)}</style>`);
+
 function write(p, text) {
   let target = path.join(DIST, ...p.replace(/^\/+/, "").split("/"));
   if (p.endsWith("/")) target = path.join(target, "index.html");
@@ -1433,7 +1451,7 @@ function write(p, text) {
   if (target.endsWith(".html")) {
     text = directAnswers(text, KP[p], p);
     const fx = fixHtml(text, DIST, (/<title>([^<]*)<\/title>/.exec(text) || [])[1] || "");
-    text = polishHtml(fx.html, { path: p, type: QA_TYPES[p], firstHeadings: RULES.first_headings });
+    text = inlineCss(phoneSizes(polishHtml(fx.html, { path: p, type: QA_TYPES[p], firstHeadings: RULES.first_headings })));
     if (fx.fixes.length) HTML_FIXES[p] = [...new Set(fx.fixes)].map((f) => `${f}:${fx.fixes.filter((x) => x === f).length}`);
   }
   fs.writeFileSync(target, text, "utf8");

@@ -614,7 +614,7 @@ main :is(p, li, td, dd, small, blockquote) a:not([class]):hover{text-decoration-
 .ss-card h3{font-size:1.05rem;margin-bottom:6px}
 .ss-card p{font-size:14.5px;line-height:1.55;margin:0 0 12px}
 .ss-kw{margin-top:auto!important;padding-top:12px;border-top:1px solid var(--line)}
-.ss-kw span{display:block;font:600 11px var(--f-head);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
+.ss-kw::before{content:"Target keyword";display:block;font:600 11px var(--f-head);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
 @media (max-width:1100px){.ss-grid{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:800px){.ss-grid{grid-template-columns:1fr 1fr}.ss-count{margin-left:0}}
 @media (max-width:520px){.ss-grid{grid-template-columns:1fr}.ss-tools input,.ss-tools select{min-width:0;width:100%}.ss-tools label{width:100%}}
@@ -831,3 +831,12 @@ main:has(.work-more) .wrap.narrow:has(>.c-card.prose>ul:only-child:not(.guide-li
 .toc li{margin:4px 0;break-inside:avoid}
 @media (max-width:640px){.toc ol{columns:1}}
 .table-wrap:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.toc-wrap .toc{margin:20px 0 0}
+.toc-wrap+.section,.toc-wrap+*>.section:first-child{padding-top:40px}
+.post-list-title{margin:36px 0 14px;font-size:1.15rem}
+.post-list{list-style:none;margin:0;padding:0;columns:2;column-gap:36px}
+.post-list li{break-inside:avoid;border-bottom:1px solid var(--line)}
+.post-list a{display:block;padding:11px 0;color:var(--ink);font-weight:500;font-size:15px;line-height:1.4}
+.post-list a:hover{color:var(--blue)}
+@media (max-width:700px){.post-list{columns:1}}
+.ss-grid .ss-card{content-visibility:auto;contain-intrinsic-height:auto 460px}
