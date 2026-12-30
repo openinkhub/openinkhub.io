@@ -190,7 +190,15 @@ const NOTES_FILE = path.join(ROOT, "content", "seo", "page-notes.json");
 const NOTES = fs.existsSync(NOTES_FILE) ? JSON.parse(fs.readFileSync(NOTES_FILE, "utf8")) : {};
 function applyPageNotes(rec, fixes) {
   const n = NOTES[rec.path];
-  if (!Array.isArray(n) || !rec.content_html) return;
+  if (!n || !rec.content_html) return;
+  if (!Array.isArray(n)) { // placed at an exact spot: { before | after: text in the page HTML, html: [...] }
+    const mark = n.before || n.after, i = rec.content_html.indexOf(mark);
+    if (i < 0 || rec.content_html.indexOf(mark, i + 1) >= 0) throw new Error(`page-notes.json: ${rec.path} must contain this text once: ${mark}`);
+    const cut = n.before ? i : i + mark.length;
+    rec.content_html = `${rec.content_html.slice(0, cut)}\n${n.html.join("\n")}\n${rec.content_html.slice(cut)}`;
+    fixes.push("page-note");
+    return;
+  }
   const block = `\n<h2>${n[0]}</h2>\n<p>${n[1]}</p>\n`;
   const at = rec.content_html.search(/<h2[^>]*>\s*(Official sources|Frequently asked questions|Often asked questions|Questions or corrections|FAQs?)\b/i);
   rec.content_html = at > 0 ? rec.content_html.slice(0, at) + block + rec.content_html.slice(at) : rec.content_html + block;
