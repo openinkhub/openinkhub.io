@@ -331,6 +331,18 @@
       "AI discoverability & visibility monitoring"
     ]
   },
+  "credentials": {
+    "eyebrow": "Company credentials",
+    "h2": "Registrations, certificate and support",
+    "intro": "The registrations, certificate, schemes and membership behind the Openink Hub brand.",
+    "cards": [
+      ["ISO 9001:2015", "Certified to the ISO 9001:2015 standard for quality management."],
+      ["Startup India Seed Fund", "Selected and supported under the Startup India Seed Fund Scheme (SISFS)."],
+      ["MSME Design Innovation", "Selected and supported under the MSME Design Innovation scheme."],
+      ["JKTPO", "Member of JKTPO."],
+      ["GST registered", "GSTIN 20XXXXXXXXXX1ZJ. Part of the number is hidden."]
+    ]
+  },
   "mission": {
     "eyebrow": "Mission & vision",
     "h2": "Building the future of operations, together",

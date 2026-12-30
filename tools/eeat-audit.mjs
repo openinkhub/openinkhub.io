@@ -14,7 +14,7 @@ const OWN = /openinkhub|wa\.me|whatsapp\.com|facebook|instagram|linkedin|\/\/x\.
 const CHECKS = {
   Experience: [["Author bio", 15, (p) => p.author || p.team], ["Work history", 15, (p) => p.author || p.team], ["Publishing history", 15, (p) => p.author || /"datePublished"/.test(p.h)],
     ["First-hand experience", 15, (p) => /href="\/our-success-stories\/"|id="client-work"|case study/i.test(p.main)], ["Industry involvement", 10, (p) => /\b(speaker at|spoke at|member of the)\b/i.test(p.t)], ["Author photo", 10, (p) => /class="(author-box|person)[\s\S]{0,60}<img/.test(p.main)]],
-  Expertise: [["Education", 15, (p) => /"alumniOf"/.test(p.h)], ["Credentials", 15, (p) => /"hasCredential"/.test(p.h)], ["Affiliations", 15, (p) => /"worksFor"|"memberOf"|"publisher"|"provider"/.test(p.h)],
+  Expertise: [["Education", 15, (p) => /"alumniOf"|"credentialCategory": ?"degree"/.test(p.h)], ["Credentials", 15, (p) => /"hasCertification"/.test(p.h)], ["Affiliations", 15, (p) => /"worksFor"|"memberOf"|"publisher"|"provider"/.test(p.h)],
     ["Published works", 15, (p) => /href="\/author\//.test(p.main) || /\/author\//.test(p.f.replace(/\\/g, "/"))], ["Awards", 15, (p) => /"award"/.test(p.h)],
     ["Source citations", 15, (p) => [...p.main.matchAll(/href="(https?:[^"]+)"/g)].some((m) => !OWN.test(m[1]))], ["Content depth", 10, (p) => p.t.split(" ").length >= 600]],
   Authority: [["Organization verification", 15, (p) => /"(vatID|taxID|identifier|iso6523Code)"/.test(p.h)], ["Established publisher", 15, (p) => /"publishingPrinciples"/.test(p.h)],

@@ -753,6 +753,9 @@ main:has(.work-more) .wrap.narrow:has(>.c-card.prose>ul:only-child:not(.guide-li
 .author-box .author-name{font:600 17px var(--f-head);color:var(--ink)}
 .author-box .author-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0}
 .author-box .author-links a{display:inline-block;padding:4px 0}
+.review-line{padding:16px 0;border-top:1px solid var(--line);background:var(--bg-2)}
+.review-line p{margin:0;font-size:15px;color:var(--slate)}
+.review-line a{color:var(--ink);font-weight:600;text-decoration:underline}
 .author-box .p-meta{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .post-meta a,.person strong a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:560px){.author-box{flex-direction:column;align-items:flex-start}}

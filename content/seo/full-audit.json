@@ -4,33 +4,33 @@
  "method": "Pass = full weight, needs work = half, fail = none. Points that need Search Console, Analytics or a person are listed as not measured and are left out of the score.",
  "overall": {
   "total": 370,
-  "pass": 244,
-  "improve": 35,
-  "fail": 6,
+  "pass": 251,
+  "improve": 33,
+  "fail": 1,
   "manual": 58,
   "na": 27,
-  "score": 91
+  "score": 93
  },
  "areas": [
   {
    "name": "SEO",
    "total": 179,
-   "pass": 126,
-   "improve": 25,
+   "pass": 130,
+   "improve": 21,
    "fail": 0,
    "manual": 22,
    "na": 6,
-   "score": 92
+   "score": 93
   },
   {
    "name": "AEO",
    "total": 14,
-   "pass": 7,
-   "improve": 1,
+   "pass": 8,
+   "improve": 0,
    "fail": 0,
    "manual": 6,
    "na": 0,
-   "score": 94
+   "score": 100
   },
   {
    "name": "AIO",
@@ -75,12 +75,12 @@
   {
    "name": "E-E-A-T",
    "total": 24,
-   "pass": 16,
-   "improve": 3,
-   "fail": 5,
+   "pass": 18,
+   "improve": 6,
+   "fail": 0,
    "manual": 0,
    "na": 0,
-   "score": 73
+   "score": 87
   }
  ],
  "categories": [
@@ -110,23 +110,23 @@
    "area": "SEO",
    "name": "On-Page SEO – Content",
    "total": 39,
-   "pass": 24,
-   "improve": 9,
+   "pass": 26,
+   "improve": 7,
    "fail": 0,
    "manual": 6,
    "na": 0,
-   "score": 88
+   "score": 90
   },
   {
    "area": "SEO",
    "name": "On-Page SEO – Links",
    "total": 15,
-   "pass": 11,
-   "improve": 2,
+   "pass": 12,
+   "improve": 1,
    "fail": 0,
    "manual": 1,
    "na": 1,
-   "score": 91
+   "score": 94
   },
   {
    "area": "SEO",
@@ -176,23 +176,23 @@
    "area": "SEO",
    "name": "Technical SEO",
    "total": 31,
-   "pass": 25,
-   "improve": 1,
+   "pass": 26,
+   "improve": 0,
    "fail": 0,
    "manual": 4,
    "na": 1,
-   "score": 98
+   "score": 100
   },
   {
    "area": "AEO",
    "name": "AEO",
    "total": 14,
-   "pass": 7,
-   "improve": 1,
+   "pass": 8,
+   "improve": 0,
    "fail": 0,
    "manual": 6,
    "na": 0,
-   "score": 94
+   "score": 100
   },
   {
    "area": "AIO",
@@ -286,34 +286,34 @@
    "area": "E-E-A-T",
    "name": "E-E-A-T Score – Experience",
    "total": 6,
-   "pass": 4,
+   "pass": 5,
    "improve": 1,
-   "fail": 1,
+   "fail": 0,
    "manual": 0,
    "na": 0,
-   "score": 78
+   "score": 91
   },
   {
    "area": "E-E-A-T",
    "name": "E-E-A-T Score – Expertise",
    "total": 7,
    "pass": 4,
-   "improve": 0,
-   "fail": 3,
+   "improve": 3,
+   "fail": 0,
    "manual": 0,
    "na": 0,
-   "score": 55
+   "score": 78
   },
   {
    "area": "E-E-A-T",
    "name": "E-E-A-T Score – Authoritativeness",
    "total": 5,
-   "pass": 2,
+   "pass": 3,
    "improve": 2,
-   "fail": 1,
+   "fail": 0,
    "manual": 0,
    "na": 0,
-   "score": 60
+   "score": 80
   },
   {
    "area": "E-E-A-T",
@@ -329,8 +329,8 @@
  ],
  "eeat": {
   "max": 345,
-  "score": 260,
-  "percent": 75,
+  "score": 295,
+  "percent": 86,
   "pages": 425,
   "pillars": [
    {
@@ -339,11 +339,11 @@
    },
    {
     "name": "Expertise",
-    "percent": 52
+    "percent": 84
    },
    {
     "name": "Authority",
-    "percent": 75
+    "percent": 80
    },
    {
     "name": "Trust",
@@ -454,12 +454,14 @@
   "Google, Bing, ChatGPT, Claude and Perplexity crawlers can all open the site",
   "Structured data on all 425 pages: one record per item, no code errors",
   "Analytics and ad cookies stay off until the visitor accepts",
-  "Every page's main image is listed in the sitemaps"
+  "Every page's main image is listed in the sitemaps",
+  "A named reviewer on 424 of 425 pages",
+  "Official sources linked at the end of 126 articles"
  ],
  "next": [
   "Add smaller image sizes for phones",
-  "Cite more primary sources in articles",
   "Reduce the weight of Google Tag Manager",
-  "Complete author and company credentials"
+  "Add education and certificates for the rest of the team",
+  "Add founding date and certificate number"
  ]
 }

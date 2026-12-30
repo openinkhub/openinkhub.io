@@ -27,29 +27,18 @@
     "affiliation": [
       "Ficuslot",
       "Eduratnam Innovation"
-    ]
+    ],
+    "education": "B.Tech"
+  },
+  "_company": {
+    "_note": "Company facts confirmed by the owner, 2026-12-31, for the Organization schema. The visible text is in about.json (credentials). The full GST number is not published: owner's choice.",
+    "certificate": "ISO 9001:2015",
+    "member_of": "JKTPO"
   },
   "_review": {
-    "_note": "Reviewer named on articles and guides (confirmed by the owner, 2026-12-26). skip_sources: pages published without that review; remove the entry once they have been reviewed. skip_paths: single articles not reviewed yet.",
+    "_note": "Reviewer named on every page except the reviewer's own profile (owner confirmed on 2026-12-31 that all pages have been read). Add a NEW page to skip_paths, or its content_source to skip_sources, until it has been reviewed.",
     "reviewer": "Tanya Raj",
-    "skip_sources": [
-      "seo-company-posts",
-      "city-service-posts"
-    ],
-    "skip_paths": [
-      "/website-optimization/",
-      "/whatsapp-opt-in/",
-      "/website-maintenance-checklist/",
-      "/website-maintenance-cost/",
-      "/website-hosting-vs-maintenance/",
-      "/google-business-profile-posts/",
-      "/hrms-vs-payroll-software/",
-      "/how-to-choose-hrms-software/",
-      "/ai-voice-agent-vs-ivr/",
-      "/how-to-set-up-ai-voice-agent/",
-      "/what-is-social-media-optimization/",
-      "/best-social-media-platform-for-business/",
-      "/how-often-to-post-on-social-media/"
-    ]
+    "skip_sources": [],
+    "skip_paths": []
   }
 }

@@ -24,6 +24,7 @@ const PAGES = path.join(ROOT, "content", "pages");
 const NOINDEX_FILE = path.join(ROOT, "content", "seo", "noindex.json");
 const NOINDEX = new Set(fs.existsSync(NOINDEX_FILE) ? JSON.parse(fs.readFileSync(NOINDEX_FILE, "utf8")).paths || [] : []);
 const T = RULES.thresholds, W = RULES.words, SITE = RULES.site;
+const PRIMARY = new Set(Object.values(JSON.parse(fs.readFileSync(path.join(ROOT, "content", "seo", "sources.json"), "utf8")).sources).map((s) => s[0])); // official sources listed on articles
 const BASE = SITE.url;
 const NOW = Date.now();
 
@@ -239,7 +240,7 @@ function audit(p) {
   c.indexing = /noindex/.test(robots) && NOINDEX.has(rec.path) ? r("info", robots, "noindex on purpose (content/seo/noindex.json)")
     : r(/noindex/.test(robots) ? "fail" : "pass", robots || "index (default)");
   const outbound = p.contentLinks.filter((l) => /^https?:\/\//.test(l.href) && !l.href.includes("openinkhub.io"));
-  const authority = outbound.filter((l) => W.authority_domains.some((d) => { try { const h = new URL(l.href).hostname; return d.startsWith(".") ? h.endsWith(d) : h === d || h.endsWith("." + d); } catch { return false; } }));
+  const authority = outbound.filter((l) => PRIMARY.has(l.href) || W.authority_domains.some((d) => { try { const h = new URL(l.href).hostname; return d.startsWith(".") ? h.endsWith(d) : h === d || h.endsWith("." + d); } catch { return false; } }));
   c.authority_signal = r(authority.length ? "pass" : isPost ? "warn" : "info", `${authority.length} authoritative citation(s)`, authority.length ? "" : "cite a primary source (Google docs, schema.org, government, standards)");
   const hasOrg = typeSet.has("Organization");
   const trustBits = [hasOrg, /info@openinkhub\.io|tel:/.test(p.html), !isPost || !!rec.author, !isPost || !!rec.date];

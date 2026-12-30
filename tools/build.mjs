@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 import { fixRecord, fixHtml, listingLabel, RULES, SQUIRRLY, COPY_MISSES } from "./seo-fix.mjs";
 import { makeCover, makeArticleCover, coverFigure } from "./covers.mjs";
 import { kitHtml, cardify, cardLists, faqPlain, openDetails, fixLinks } from "./layout.mjs";
-import { polishHtml, toMarkdown } from "./polish.mjs";
+import { polishHtml, toMarkdown, isReviewed } from "./polish.mjs";
 import { simplifyHtml } from "./content-rules.mjs";
 import { splitService, renderBlocks, ctaRow } from "./service-layout.mjs";
 import { addCaseStudy } from "./case-studies.mjs";
@@ -499,7 +499,7 @@ ${headHtml(rec, tagsHead)}
 <body class="${bodyClass}">
 ${header(rec.path)}
 <main id="main">
-${body}
+${body}${reviewLine(rec)}
 </main>
 ${footer()}${leadTag(rec.path)}
 </body>
@@ -736,6 +736,9 @@ function aboutTpl(rec) {
   <ul class="check-list">${AU.skills.map((s) => `<li>${icon("check")}<div><strong>${T(s)}</strong></div></li>`).join("")}</ul></div>`, AU.intro);
   // team (content/home.json -> team)
   out += teamSection(HOME); alt = false; // team is grey, so the next section is white
+  // registrations, certificate, schemes and membership
+  const CR = A.credentials;
+  out += sec(CR.eyebrow, CR.h2, cards(CR.cards), CR.intro);
   // mission & vision
   const M = A.mission;
   out += sec(M.eyebrow, M.h2, `<div class="about-two"><div class="c-card"><h3>Our mission</h3><p>${T(M.mission)}</p></div>
@@ -1031,7 +1034,13 @@ const AUTHORS = load(path.join(C, "authors.json"));
 const authorOf = (name) => { const a = AUTHORS[name], t = HOME.team?.people?.find((p) => p.name === name); return a?.path && t ? { ...t, ...a } : null; };
 const byline = (rec) => { const a = authorOf(rec.author); return a ? `<a rel="author" href="${E(a.path)}">${E(a.name)}</a>` : E(rec.author || "Openink Hub"); };
 const updatedOn = (rec) => { const d = fmtDate(rec.date || ""), m = fmtDate(rec.modified || ""); return m && m !== d && rec.modified > rec.date ? `<span>·</span><span>Updated <time datetime="${E(rec.modified)}">${m}</time></span>` : ""; };
-const reviewerOf = (rec) => { const v = AUTHORS._review; return v && ["post", "guide"].includes(rec.type) && !v.skip_sources.includes(rec.content_source) && !(v.skip_paths || []).includes(rec.path) && v.reviewer !== rec.author ? authorOf(v.reviewer) : null; };
+const reviewerOf = (rec) => { const v = AUTHORS._review; return isReviewed(rec, v, AUTHORS) ? authorOf(v.reviewer) : null; };
+/** Articles name the reviewer under the title; every other page names the reviewer in one line at the end. */
+const reviewLine = (rec) => { const r = ["post", "guide"].includes(rec.type) ? null : reviewerOf(rec); return r ? `
+<section class="review-line"><div class="wrap"><p>${reviewedBy(rec)}, ${E(r.role)} at Openink Hub</p></div></section>` : ""; };
+// Official sources at the end of an article (content/seo/sources.json)
+const SOURCES = load(path.join(C, "seo", "sources.json"));
+const sourceList = (rec) => { const k = SOURCES.pages[rec.path]; return k ? `<h2>Official sources</h2><p>Check the facts first-hand on these pages:</p><ul>${k.map((x) => SOURCES.sources[x]).map(([u, t]) => `<li><a href="${E(u)}" target="_blank" rel="noopener">${E(t)}</a></li>`).join("")}</ul>` : ""; };
 const reviewedBy = (rec) => { const r = reviewerOf(rec); return r ? `Reviewed by <a href="${E(r.path)}">${E(r.name)}</a>` : ""; };
 function authorBox(rec) {
   const a = authorOf(rec.author);
@@ -1045,7 +1054,7 @@ function authorParts(html) {
   return html.replace(/<!--author:(profile|topics|posts):([^>]+?)-->/g, (m, part, name) => {
     const a = authorOf(name);
     if (!a) return "";
-    if (part === "profile") return `<div class="author-box"><img src="${E(rel(a.img))}" alt="${E(a.name)}, ${E(a.role)} at Openink Hub" width="400" height="279"><div><ul class="p-meta"><li><b>Role:</b> ${E(a.role)}, Openink Hub</li><li><b>Experience:</b> ${E(a.experience)}</li><li><b>Focus:</b> ${E(a.specialization)}</li></ul>${linkedIn(a)}</div></div>`;
+    if (part === "profile") return `<div class="author-box"><img src="${E(rel(a.img))}" alt="${E(a.name)}, ${E(a.role)} at Openink Hub" width="400" height="279"><div><ul class="p-meta"><li><b>Role:</b> ${E(a.role)}, Openink Hub</li><li><b>Experience:</b> ${E(a.experience)}</li><li><b>Focus:</b> ${E(a.specialization)}</li>${a.education ? `<li><b>Education:</b> ${E(a.education)}</li>` : ""}</ul>${linkedIn(a)}</div></div>`;
     if (part === "topics") return `<p>Topics: ${a.knowsAbout.map(E).join(", ")}.</p>`;
     const list = POSTS.filter((p) => p.author === name && !isCityPath(p.path) && !/-in-[a-z-]+\/$/.test(p.path) && !NOINDEX.has(p.path)).sort((x, y) => (y.date || "").localeCompare(x.date || "")).slice(0, 24);
     return `<ul>${list.map((p) => `<li><a href="${E(p.path)}">${E(stripTags(p.h1 || p.title))}</a></li>`).join("")}</ul>`;
@@ -1079,7 +1088,7 @@ function postTpl(rec) {
       <span>${readMinutes(body)} min read</span>
     </div>
   </div></header>
-  <div class="wrap narrow">${fig}<div class="prose"><!--seo:content-->${localizeBody(main)}<!--/seo:content--></div></div>
+  <div class="wrap narrow">${fig}<div class="prose"><!--seo:content-->${localizeBody(main)}${sourceList(rec)}<!--/seo:content--></div></div>
   ${ownFaq}${kitSection(kitFor(rec, body, false))}
   <div class="wrap">
   ${authorBox(rec)}

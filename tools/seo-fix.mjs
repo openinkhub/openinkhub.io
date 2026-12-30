@@ -13,7 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { simpleWords, longParagraphs, titleYear, blogTitleYear, shortSentences, realHeadings } from "./content-rules.mjs";
-import { tidySchema } from "./polish.mjs";
+import { tidySchema, isReviewed } from "./polish.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const RULES = JSON.parse(fs.readFileSync(path.join(ROOT, "content", "seo", "rules.json"), "utf8"));
@@ -33,7 +33,7 @@ const personNode = (name) => {
   const t = TEAM.find((p) => p.name === name), a = AUTHORS[name] || {};
   if (!t) return null;
   return { "@type": "Person", ...(a.path ? { "@id": SITE.url + a.path + "#person", url: SITE.url + a.path } : {}), name, jobTitle: t.role, image: new URL(t.img, SITE.url + "/").href,
-    worksFor: { "@id": `${SITE.url}/#organization` }, ...(a.knowsAbout ? { knowsAbout: a.knowsAbout } : {}), ...(t.linkedin || a.sameAs?.length ? { sameAs: [t.linkedin, ...(a.sameAs || [])].filter(Boolean) } : {}) };
+    worksFor: { "@id": `${SITE.url}/#organization` }, ...(a.knowsAbout ? { knowsAbout: a.knowsAbout } : {}), ...(a.education ? { hasCredential: { "@type": "EducationalOccupationalCredential", credentialCategory: "degree", name: a.education } } : {}), ...(t.linkedin || a.sameAs?.length ? { sameAs: [t.linkedin, ...(a.sameAs || [])].filter(Boolean) } : {}) };
 };
 
 const strip = (h) => String(h || "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#x27;|&#039;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
@@ -351,12 +351,14 @@ export function fixRecord(rec) {
         if (!n.email && B.email) n.email = B.email;
         if (!n.telephone && B.phone) n.telephone = B.phone;
         n.publishingPrinciples = `${SITE.url}/editorial-policy/`;
+        if (AUTHORS._company?.certificate) n.hasCertification = { "@type": "Certification", name: AUTHORS._company.certificate };
+        if (AUTHORS._company?.member_of) n.memberOf = { "@type": "Organization", name: AUTHORS._company.member_of };
       }
       if (t.includes("Person") && AUTHORS[n.name]?.path) Object.assign(n, personNode(n.name));
-      for (const [k, v] of Object.entries(n)) if (k !== "affiliation" && v && typeof v === "object") enrich(v); // affiliation: other companies, not ours
+      for (const [k, v] of Object.entries(n)) if (k !== "affiliation" && k !== "memberOf" && v && typeof v === "object") enrich(v); // affiliation, memberOf: other organizations, not ours
     };
     const V = AUTHORS._review;
-    if (V && ["post", "guide"].includes(rec.type) && !V.skip_sources.includes(rec.content_source) && !(V.skip_paths || []).includes(rec.path) && V.reviewer !== rec.author)
+    if (isReviewed(rec, V, AUTHORS))
       graph.push({ "@type": "WebPage", "@id": `${url}#reviewed`, url, name: title, reviewedBy: personNode(V.reviewer) });
     const profile = Object.keys(AUTHORS).find((n) => AUTHORS[n].path === rec.path);
     if (profile) graph.push({ "@type": "ProfilePage", "@id": `${url}#profile`, url, name: title, dateModified: rec.modified + "+05:30", mainEntity: { ...personNode(profile), ...(AUTHORS[profile].affiliation?.length ? { affiliation: AUTHORS[profile].affiliation.map((n) => ({ "@type": "Organization", name: n })) } : {}) } });

@@ -6,6 +6,10 @@
  */
 const is = (n, t) => [].concat(n["@type"] || []).includes(t);
 
+/** Is this page named as reviewed (content/authors.json, _review)? Never the reviewer's own profile or articles. */
+export const isReviewed = (rec, v, authors) => !!v && rec.path !== authors[v.reviewer]?.path && v.reviewer !== rec.author &&
+  !v.skip_sources.includes(rec.content_source) && !(v.skip_paths || []).includes(rec.path);
+
 /** The WordPress import left a second Organization, WebSite, Breadcrumb, Article and WebPage record on some pages. */
 export function tidySchema(rec, url, image, SITE) {
   const org = SITE.url + "/#organization", site = SITE.url + "/#website";
@@ -93,6 +97,7 @@ export function polishHtml(html, { path: p = "", type = "", firstHeadings = {} }
   }
   html = html.replace(/<img\b[^>]*fetchpriority="high"[^>]*>/g, (t) => t.replace(/\sloading="lazy"/, "").replace(/\sdecoding="async"/, ""));
   html = html.replace(/<div class="table-wrap">/g, '<div class="table-wrap" tabindex="0" role="group" aria-label="Table">');
+  html = html.replace(/<th([^>]*)>\s*<\/th>/g, '<th$1><span class="sr-only">Compared item</span></th>'); // empty corner of a comparison table
   return ["post", "guide"].includes(type) ? contentsList(html) : html;
 }
 
