@@ -9,10 +9,17 @@
       btn.setAttribute("aria-expanded", open ? "true" : "false");
     });
   }
-  var onScroll = function () { header && header.classList.toggle("scrolled", window.scrollY > 8); };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  // first check after the first paint: reading scrollY earlier forces an extra layout
-  requestAnimationFrame(function () { setTimeout(onScroll, 0); });
+  // header shadow once the page is scrolled by more than 8px. A marker at the top is observed instead of
+  // reading scrollY, which would force an extra layout while the page loads
+  if (header && "IntersectionObserver" in window) {
+    var mark = document.createElement("div");
+    mark.setAttribute("aria-hidden", "true");
+    mark.style.cssText = "position:absolute;top:0;left:0;width:1px;height:8px;pointer-events:none";
+    document.body.appendChild(mark);
+    new IntersectionObserver(function (entries) {
+      header.classList.toggle("scrolled", !entries[entries.length - 1].isIntersecting);
+    }).observe(mark);
+  }
 
   // gentle reveal for cards/sections
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
