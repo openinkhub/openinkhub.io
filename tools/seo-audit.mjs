@@ -149,6 +149,8 @@ while (queue.length) {
 const exists = (h) => {
   const p = h.split(/[?#]/)[0];
   if (byPath.has(norm(p))) return true;
+  const api = /^\/api\/([a-z0-9-]+)\/?$/.exec(p); // a Cloudflare Pages Function, not a page in dist
+  if (api) return fs.existsSync(path.join(ROOT, "functions", "api", `${api[1]}.js`));
   const f = path.join(DIST, ...decodeURIComponent(p).split("/").filter(Boolean));
   if (fs.existsSync(f) && fs.statSync(f).isFile()) return true;
   if (fs.existsSync(path.join(f, "index.html"))) return true;

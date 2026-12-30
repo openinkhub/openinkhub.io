@@ -22,6 +22,9 @@ const redirects = new Map(fs.existsSync(path.join(DIST, "_redirects")) ? fs.read
 const exists = (p) => {
   const clean = decodeURIComponent(p.split(/[?#]/)[0]);
   if (!clean || clean === "/") return fs.existsSync(path.join(DIST, "index.html"));
+  // /api/<name> is a Cloudflare Pages Function, not a page in dist
+  const api = /^\/api\/([a-z0-9-]+)\/?$/.exec(clean);
+  if (api) return fs.existsSync(path.join(ROOT, "functions", "api", `${api[1]}.js`));
   const f = path.join(DIST, ...clean.split("/").filter(Boolean));
   return fs.existsSync(f) && fs.statSync(f).isFile() || fs.existsSync(path.join(f, "index.html"));
 };
