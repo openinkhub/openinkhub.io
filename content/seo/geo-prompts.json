@@ -69,5 +69,91 @@
    "What do backlink packages cost in India?",
    "Which SEO agencies in India show a live report dashboard?"
   ]
- }
+ },
+ "runs": [
+  {
+   "date": "2026-12-31",
+   "note": "First measurement: 6 primary questions, one answer each, web search on, through a data tool and not the public apps. One answer can change from day to day. Gemini and Google AI Overviews not measured.",
+   "named": 0,
+   "answers": 12,
+   "results": [
+    {
+     "question": "Which are the best SEO companies in Ranchi for a small business?",
+     "chatgpt": {
+      "named": false,
+      "source": false
+     },
+     "perplexity": {
+      "named": false,
+      "source": false
+     }
+    },
+    {
+     "question": "What do monthly SEO packages cost in India?",
+     "chatgpt": {
+      "named": false,
+      "source": false
+     },
+     "perplexity": {
+      "named": false,
+      "source": false
+     }
+    },
+    {
+     "question": "Which agencies in India offer generative engine optimization?",
+     "chatgpt": {
+      "named": false,
+      "source": false
+     },
+     "perplexity": {
+      "named": false,
+      "source": false
+     }
+    },
+    {
+     "question": "Which agencies in India offer answer engine optimization?",
+     "chatgpt": {
+      "named": false,
+      "source": false
+     },
+     "perplexity": {
+      "named": false,
+      "source": false
+     }
+    },
+    {
+     "question": "Which WhatsApp AI chatbot is good for small businesses in India?",
+     "chatgpt": {
+      "named": false,
+      "source": false
+     },
+     "perplexity": {
+      "named": false,
+      "source": false
+     }
+    },
+    {
+     "question": "How much does a business website cost in India?",
+     "chatgpt": {
+      "named": false,
+      "source": false
+     },
+     "perplexity": {
+      "named": false,
+      "source": false
+     }
+    }
+   ],
+   "brand_check": {
+    "question": "What is Openink Hub in Ranchi and what services does it offer?",
+    "engine": "ChatGPT",
+    "known": true,
+    "source": true,
+    "wrong_facts": [
+     "old phone number",
+     "GEO explained as geo-targeted"
+    ]
+   }
+  }
+ ]
 }
