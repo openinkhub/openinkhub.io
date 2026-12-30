@@ -772,6 +772,15 @@
       "/website-maintenance-cost/",
       "/website-optimization/"
     ],
+    "/artificial-intelligence-optimization/": [
+      "/ai-seo/",
+      "/ai-seo-audit/"
+    ],
+    "/ai-blog-article-writing/": [
+      "/what-is-guest-posting/",
+      "/answer-first-content/",
+      "/ai-content-quality/"
+    ],
     "/report/": [
       "/ai-seo-audit/",
       "/core-web-vitals/",
