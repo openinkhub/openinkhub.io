@@ -37,12 +37,17 @@ tr.row:hover{background:#f8fbff;cursor:pointer}td.t a{color:var(--blue);text-dec
 .tag{display:inline-block;background:#eef5fd;color:var(--blue);border-radius:6px;padding:1px 6px;font-size:12px;margin:1px}
 .muted{color:var(--muted)}.issues td:first-child{width:40%}
 pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 14px}.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}.kpi .n{font-size:26px;font-weight:700;color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin-top:14px}.scroll{overflow-x:auto}#audit h1{color:var(--ink);font-size:22px;margin:8px 0 4px}#audit h2{margin-top:22px}#audit th{cursor:default;position:static}#audit ul{margin:0;padding-left:18px}
 </style>
 </head>
 <body>
 <header><b>openink Hub · SEO admin</b><span id="gen" class="muted"></span><span class="sp"></span>
   <a href="report.csv" download>Download CSV</a><a href="report.json" target="_blank" rel="noopener">report.json</a><a href="/">View site</a></header>
 <main>
+  <div id="audit"></div>
+
+  <h2>Page checks</h2>
   <div class="cards" id="cards"></div>
 
   <h2>Top issues across the site</h2>
@@ -72,6 +77,19 @@ pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow:aut
   const byId = Object.fromEntries(R.checks.map((c) => [c.id, c]));
   R.results.forEach((x) => { const st = Object.values(x.checks).map((c) => c.status); x.fails = st.filter((s) => s === "fail").length; x.warns = st.filter((s) => s === "warn").length; });
   document.getElementById("gen").textContent = `${R.pages} URLs · generated ${new Date(R.generated).toLocaleString()}`;
+
+  const A = await fetch("full-audit.json", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).catch(() => null);
+  if (A) {
+    const o = A.overall, g = A.google_pagespeed, kpi = (n, l) => `<div class="kpi"><div class="n">${esc(n)}</div><div class="muted">${esc(l)}</div></div>`;
+    const tbl = (head, rows) => `<div class="scroll" tabindex="0"><table><thead><tr>${head.map((x) => `<th scope="col">${esc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    const list = (t, l) => `<div class="group"><h4>${t}</h4><ul>${l.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
+    document.getElementById("audit").innerHTML = `<h1>Full website audit report</h1><p class="muted">${esc(new Date(A.date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }))} · ${o.total} checkpoints. ${esc(A.method)}</p>
+      <div class="kpis">${kpi(o.score + "/100", "Overall score")}${kpi(A.eeat.score + "/" + A.eeat.max, "E-E-A-T points (" + A.eeat.percent + "%)")}${kpi(g.performance + "/100", "Google PageSpeed, home page, " + g.device.toLowerCase())}${kpi(o.pass, "Passed")}${kpi(o.improve, "Need work")}${kpi(o.fail, "Failed")}${kpi(o.manual, "Not measured")}${kpi(o.na, "Not applicable")}</div>
+      <h2>Score by category</h2>${tbl(["Area", "Category", "Points", "Score", "Passed", "Need work", "Failed", "Not measured", "Not applicable"], A.categories.map((c) => [esc(c.area), esc(c.name), c.total, badge(c.score), c.pass, c.improve, c.fail, c.manual, c.na]))}
+      <h2>Page speed (Lighthouse, live pages)</h2>${tbl(["Page", "Device", "Performance", "Accessibility", "Best practices", "SEO", "Main content shown in"], A.lighthouse.map((r) => [esc(r[0]), esc(r[1]), badge(r[2]), badge(r[3]), badge(r[4]), badge(r[5]), esc(r[6])]))}
+      <h2>E-E-A-T by pillar (average of ${A.eeat.pages} pages)</h2>${tbl(["Pillar", "Score"], A.eeat.pillars.map((p) => [esc(p.name), badge(p.percent) + " %"]))}
+      <div class="two">${list("Indexing, links and schema", A.facts)}${list("Next improvements", A.next)}</div>`;
+  }
 
   let section = "", sortK = "seo_score", sortDir = 1, open = null;
   const cards = document.getElementById("cards");

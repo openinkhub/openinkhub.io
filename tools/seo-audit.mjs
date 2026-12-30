@@ -451,6 +451,8 @@ const csv = [["section", "url", "title", "keyphrase", "seo_score", "readability_
   .concat(results.map((x) => [x.section, x.url, x.title, x.keyphrase, x.seo_score, x.readability_score, x.words, ...CHECKS.map(([id]) => x.checks[id]?.status || "")].map(csvCell).join(",")));
 fs.writeFileSync(path.join(ADMIN, "report.csv"), "﻿" + csv.join("\n"));
 fs.copyFileSync(path.join(ROOT, "tools", "admin", "index.html"), path.join(ADMIN, "index.html"));
+const FULL_AUDIT = path.join(ROOT, "content", "seo", "full-audit.json"); // the last full website audit, shown at the top of /admin/
+if (fs.existsSync(FULL_AUDIT)) fs.copyFileSync(FULL_AUDIT, path.join(ADMIN, "full-audit.json"));
 
 console.log(`SEO audit: ${results.length} URLs · avg SEO ${report.avg_seo}/100 · avg readability ${report.avg_readability}/100 · ${CHECKS.length} checks`);
 for (const s of sections) console.log(`  ${s.label.padEnd(30)} ${String(s.count).padStart(4)} · SEO ${s.avg_seo} · readability ${s.avg_readability ?? "—"} · ${s.fails} fails`);

@@ -1,0 +1,464 @@
+{
+ "_note": "Full website audit shown on /admin/. Scores and counts only; the point-by-point list is kept outside this public repository. Update by hand after each full audit.",
+ "date": "2026-12-31",
+ "method": "Pass = full weight, needs work = half, fail = none. Points that need Search Console, Analytics or a person are listed as not measured and are left out of the score.",
+ "overall": {
+  "total": 370,
+  "pass": 216,
+  "improve": 56,
+  "fail": 13,
+  "manual": 58,
+  "na": 27,
+  "score": 84
+ },
+ "areas": [
+  {
+   "name": "SEO",
+   "total": 179,
+   "pass": 111,
+   "improve": 38,
+   "fail": 2,
+   "manual": 22,
+   "na": 6,
+   "score": 87
+  },
+  {
+   "name": "AEO",
+   "total": 14,
+   "pass": 7,
+   "improve": 1,
+   "fail": 0,
+   "manual": 6,
+   "na": 0,
+   "score": 94
+  },
+  {
+   "name": "AIO",
+   "total": 16,
+   "pass": 10,
+   "improve": 2,
+   "fail": 1,
+   "manual": 3,
+   "na": 0,
+   "score": 87
+  },
+  {
+   "name": "GEO",
+   "total": 14,
+   "pass": 1,
+   "improve": 2,
+   "fail": 0,
+   "manual": 11,
+   "na": 0,
+   "score": 67
+  },
+  {
+   "name": "SXO",
+   "total": 109,
+   "pass": 68,
+   "improve": 10,
+   "fail": 4,
+   "manual": 6,
+   "na": 21,
+   "score": 82
+  },
+  {
+   "name": "Analytics",
+   "total": 14,
+   "pass": 3,
+   "improve": 0,
+   "fail": 1,
+   "manual": 10,
+   "na": 0,
+   "score": 75
+  },
+  {
+   "name": "E-E-A-T",
+   "total": 24,
+   "pass": 16,
+   "improve": 3,
+   "fail": 5,
+   "manual": 0,
+   "na": 0,
+   "score": 73
+  }
+ ],
+ "categories": [
+  {
+   "area": "SEO",
+   "name": "E-E-A-T & Trust",
+   "total": 1,
+   "pass": 1,
+   "improve": 0,
+   "fail": 0,
+   "manual": 0,
+   "na": 0,
+   "score": 100
+  },
+  {
+   "area": "SEO",
+   "name": "Image & Video SEO",
+   "total": 14,
+   "pass": 5,
+   "improve": 3,
+   "fail": 1,
+   "manual": 2,
+   "na": 3,
+   "score": 72
+  },
+  {
+   "area": "SEO",
+   "name": "On-Page SEO – Content",
+   "total": 39,
+   "pass": 23,
+   "improve": 10,
+   "fail": 0,
+   "manual": 6,
+   "na": 0,
+   "score": 86
+  },
+  {
+   "area": "SEO",
+   "name": "On-Page SEO – Links",
+   "total": 15,
+   "pass": 11,
+   "improve": 2,
+   "fail": 0,
+   "manual": 1,
+   "na": 1,
+   "score": 91
+  },
+  {
+   "area": "SEO",
+   "name": "On-Page SEO – Metadata",
+   "total": 17,
+   "pass": 15,
+   "improve": 0,
+   "fail": 0,
+   "manual": 2,
+   "na": 0,
+   "score": 100
+  },
+  {
+   "area": "SEO",
+   "name": "Performance SEO",
+   "total": 16,
+   "pass": 8,
+   "improve": 4,
+   "fail": 0,
+   "manual": 4,
+   "na": 0,
+   "score": 87
+  },
+  {
+   "area": "SEO",
+   "name": "Performance SEO – PageSpeed Insights",
+   "total": 27,
+   "pass": 16,
+   "improve": 9,
+   "fail": 0,
+   "manual": 1,
+   "na": 1,
+   "score": 80
+  },
+  {
+   "area": "SEO",
+   "name": "Schema & Entity SEO",
+   "total": 19,
+   "pass": 9,
+   "improve": 7,
+   "fail": 1,
+   "manual": 2,
+   "na": 0,
+   "score": 72
+  },
+  {
+   "area": "SEO",
+   "name": "Technical SEO",
+   "total": 31,
+   "pass": 23,
+   "improve": 3,
+   "fail": 0,
+   "manual": 4,
+   "na": 1,
+   "score": 93
+  },
+  {
+   "area": "AEO",
+   "name": "AEO",
+   "total": 14,
+   "pass": 7,
+   "improve": 1,
+   "fail": 0,
+   "manual": 6,
+   "na": 0,
+   "score": 94
+  },
+  {
+   "area": "AIO",
+   "name": "AIO",
+   "total": 16,
+   "pass": 10,
+   "improve": 2,
+   "fail": 1,
+   "manual": 3,
+   "na": 0,
+   "score": 87
+  },
+  {
+   "area": "GEO",
+   "name": "GEO",
+   "total": 14,
+   "pass": 1,
+   "improve": 2,
+   "fail": 0,
+   "manual": 11,
+   "na": 0,
+   "score": 67
+  },
+  {
+   "area": "SXO",
+   "name": "Accessibility – ARIA & Inclusive UX",
+   "total": 73,
+   "pass": 47,
+   "improve": 5,
+   "fail": 0,
+   "manual": 1,
+   "na": 20,
+   "score": 93
+  },
+  {
+   "area": "SXO",
+   "name": "Best Practices – Trust & Safety",
+   "total": 4,
+   "pass": 0,
+   "improve": 0,
+   "fail": 4,
+   "manual": 0,
+   "na": 0,
+   "score": 0
+  },
+  {
+   "area": "SXO",
+   "name": "Browser Compatibility & Baseline Features",
+   "total": 10,
+   "pass": 8,
+   "improve": 1,
+   "fail": 0,
+   "manual": 0,
+   "na": 1,
+   "score": 93
+  },
+  {
+   "area": "SXO",
+   "name": "SXO & Accessibility",
+   "total": 21,
+   "pass": 12,
+   "improve": 4,
+   "fail": 0,
+   "manual": 5,
+   "na": 0,
+   "score": 89
+  },
+  {
+   "area": "SXO",
+   "name": "SXO & Trust",
+   "total": 1,
+   "pass": 1,
+   "improve": 0,
+   "fail": 0,
+   "manual": 0,
+   "na": 0,
+   "score": 100
+  },
+  {
+   "area": "Analytics",
+   "name": "Analytics & Governance",
+   "total": 14,
+   "pass": 3,
+   "improve": 0,
+   "fail": 1,
+   "manual": 10,
+   "na": 0,
+   "score": 75
+  },
+  {
+   "area": "E-E-A-T",
+   "name": "E-E-A-T Score – Experience",
+   "total": 6,
+   "pass": 4,
+   "improve": 1,
+   "fail": 1,
+   "manual": 0,
+   "na": 0,
+   "score": 78
+  },
+  {
+   "area": "E-E-A-T",
+   "name": "E-E-A-T Score – Expertise",
+   "total": 7,
+   "pass": 4,
+   "improve": 0,
+   "fail": 3,
+   "manual": 0,
+   "na": 0,
+   "score": 55
+  },
+  {
+   "area": "E-E-A-T",
+   "name": "E-E-A-T Score – Authoritativeness",
+   "total": 5,
+   "pass": 2,
+   "improve": 2,
+   "fail": 1,
+   "manual": 0,
+   "na": 0,
+   "score": 60
+  },
+  {
+   "area": "E-E-A-T",
+   "name": "E-E-A-T Score – Trustworthiness",
+   "total": 6,
+   "pass": 6,
+   "improve": 0,
+   "fail": 0,
+   "manual": 0,
+   "na": 0,
+   "score": 100
+  }
+ ],
+ "eeat": {
+  "max": 345,
+  "score": 260,
+  "percent": 75,
+  "pages": 425,
+  "pillars": [
+   {
+    "name": "Experience",
+    "percent": 78
+   },
+   {
+    "name": "Expertise",
+    "percent": 52
+   },
+   {
+    "name": "Authority",
+    "percent": 75
+   },
+   {
+    "name": "Trust",
+    "percent": 99
+   }
+  ]
+ },
+ "google_pagespeed": {
+  "page": "/",
+  "device": "Mobile",
+  "performance": 100,
+  "accessibility": 100,
+  "best_practices": 100,
+  "seo": 100,
+  "lcp": "1.1 s",
+  "cls": "0",
+  "tbt": "50 ms"
+ },
+ "lighthouse": [
+  [
+   "Home",
+   "Desktop",
+   100,
+   96,
+   100,
+   100,
+   "0.4 s"
+  ],
+  [
+   "Home",
+   "Mobile (middle of 3 runs)",
+   92,
+   100,
+   100,
+   100,
+   "1.2 s"
+  ],
+  [
+   "Services",
+   "Desktop",
+   100,
+   97,
+   100,
+   100,
+   "0.7 s"
+  ],
+  [
+   "Services",
+   "Mobile",
+   89,
+   97,
+   100,
+   100,
+   "1.1 s"
+  ],
+  [
+   "SEO services",
+   "Mobile",
+   97,
+   96,
+   100,
+   100,
+   "1.2 s"
+  ],
+  [
+   "Audit report",
+   "Mobile",
+   90,
+   97,
+   100,
+   100,
+   "3.3 s"
+  ],
+  [
+   "WhatsApp",
+   "Mobile",
+   91,
+   96,
+   100,
+   100,
+   "1.0 s"
+  ],
+  [
+   "Article",
+   "Mobile",
+   92,
+   100,
+   100,
+   100,
+   "1.1 s"
+  ],
+  [
+   "City guide",
+   "Mobile",
+   99,
+   100,
+   100,
+   100,
+   "1.1 s"
+  ]
+ ],
+ "facts": [
+  "393 of 393 sitemap pages open correctly (status 200)",
+  "178 of 178 redirects reach the right page in one step",
+  "0 broken links between our own pages",
+  "No duplicate titles or descriptions",
+  "Every page is within 3 clicks of the home page",
+  "Structured data on all 425 pages, with no code errors",
+  "Google, Bing, ChatGPT, Claude and Perplexity crawlers can all open the site"
+ ],
+ "next": [
+  "Clean up older duplicate structured data",
+  "Offer share images in JPG or PNG",
+  "Add image sizes for small screens",
+  "Cite more primary sources in articles",
+  "Complete author and company credentials"
+ ]
+}
