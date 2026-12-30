@@ -78,7 +78,10 @@
     "_note": "SEO, AEO, AIO, GEO, audit and on-page SEO pages (path matches page_pattern) get the sign-up as their CTA. Other links to the platform point to platform_url.",
     "signup_url": "https://openinkhub.cloud/signup",
     "signup_label": "Sign up for AI SEO",
-    "order_pages": ["/report/", "/high-quality-backlinks/"],
+    "order_pages": [
+      "/report/",
+      "/high-quality-backlinks/"
+    ],
     "platform_url": "https://openinkhub.cloud/",
     "page_pattern": "seo|aeo|aio|answer-engine|generative-engine|artificial-intelligence-optimization|audit|backlink|gmb|google-my-business|geo-framework|^/report/|profile-creation|^/category/geo/"
   },
@@ -250,5 +253,13 @@
       "/report/": "SEO Audit Report @₹2,999 + GST",
       "/up-fsda-pharmacy-website-rule/": "UP FSDA Pharmacy Website @₹3,000 (domain + 1 year hosting)"
     }
+  },
+  "live_report": {
+    "_note": "Check Live Report button (functions/api/live-report.js fetches the current link from the app). pages: pages without their own hero buttons where it replaces the demo button. The SEO plan pages use it too.",
+    "url": "/api/live-report",
+    "label": "Check Live Report",
+    "pages": [
+      "/best-seo-audit-tools/"
+    ]
   }
 }

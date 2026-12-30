@@ -141,6 +141,8 @@ function planMarkers(html) {
 // Everywhere else (and for author credits) links to the platform point to its home page.
 const AIS = CFG.ai_seo, AIS_RE = AIS && new RegExp(AIS.page_pattern, "i");
 const isSeoPage = (p) => !!AIS_RE && p !== "/" && AIS_RE.test(p);
+// site-config live_report: opens the current live SEO report of the app (functions/api/live-report.js)
+const liveReportBtn = () => `<a class="btn btn-primary" href="${E(CFG.live_report.url)}" target="_blank" rel="nofollow noopener">${E(CFG.live_report.label)}</a>`;
 function seoCta(p, html) {
   if (!AIS) return html;
   const seo = isSeoPage(p);
@@ -978,7 +980,7 @@ function pageTpl(rec) {
     <div>${breadcrumb(rec.hub ? [[rec.whatsapp_guide ? "WhatsApp AI Chatbot" : "Website Design & Development", rec.hub], [rec.card_title || crumb, null]] : [[crumb, null]])}
     ${eyebrow ? `<span class="eyebrow">${E(eyebrow)}</span>` : ""}
     <h1>${h1}</h1>${lead ? `<!--seo:content-->${lead}<!--/seo:content-->` : ""}
-    ${legal ? "" : rec.plan ? `<div class="hero-ctas"><a class="btn btn-primary" href="#brochure">Download the brochure</a><a class="btn btn-ghost" href="/contact-us/">Contact Us</a></div>` : `<div class="hero-ctas"><a class="btn btn-primary" href="${E(CFG.contact.demo_url)}" target="_blank" rel="noopener">Schedule a Free Demo</a><a class="btn btn-ghost" href="/contact-us/">Contact Us</a></div>`}
+    ${legal ? "" : rec.plan || (CFG.live_report.pages || []).includes(rec.path) ? `<div class="hero-ctas">${liveReportBtn()}<a class="btn btn-ghost" href="/contact-us/">Contact Us</a></div>` : `<div class="hero-ctas"><a class="btn btn-primary" href="${E(CFG.contact.demo_url)}" target="_blank" rel="noopener">Schedule a Free Demo</a><a class="btn btn-ghost" href="/contact-us/">Contact Us</a></div>`}
     </div>${heroImg}
   </div>
 </section>
