@@ -4,23 +4,23 @@
  "method": "Pass = full weight, needs work = half, fail = none. Points that need Search Console, Analytics or a person are listed as not measured and are left out of the score.",
  "overall": {
   "total": 370,
-  "pass": 257,
-  "improve": 27,
+  "pass": 268,
+  "improve": 16,
   "fail": 1,
   "manual": 58,
   "na": 27,
-  "score": 95
+  "score": 96
  },
  "areas": [
   {
    "name": "SEO",
    "total": 179,
-   "pass": 130,
-   "improve": 21,
+   "pass": 140,
+   "improve": 11,
    "fail": 0,
    "manual": 22,
    "na": 6,
-   "score": 93
+   "score": 96
   },
   {
    "name": "AEO",
@@ -55,8 +55,8 @@
   {
    "name": "SXO",
    "total": 109,
-   "pass": 80,
-   "improve": 1,
+   "pass": 81,
+   "improve": 0,
    "fail": 1,
    "manual": 6,
    "na": 21,
@@ -99,23 +99,23 @@
    "area": "SEO",
    "name": "Image & Video SEO",
    "total": 14,
-   "pass": 8,
-   "improve": 1,
+   "pass": 9,
+   "improve": 0,
    "fail": 0,
    "manual": 2,
    "na": 3,
-   "score": 94
+   "score": 100
   },
   {
    "area": "SEO",
    "name": "On-Page SEO – Content",
    "total": 39,
-   "pass": 26,
-   "improve": 7,
+   "pass": 29,
+   "improve": 4,
    "fail": 0,
    "manual": 6,
    "na": 0,
-   "score": 90
+   "score": 94
   },
   {
    "area": "SEO",
@@ -143,23 +143,23 @@
    "area": "SEO",
    "name": "Performance SEO",
    "total": 16,
-   "pass": 8,
-   "improve": 4,
+   "pass": 10,
+   "improve": 2,
    "fail": 0,
    "manual": 4,
    "na": 0,
-   "score": 87
+   "score": 93
   },
   {
    "area": "SEO",
    "name": "Performance SEO – PageSpeed Insights",
    "total": 27,
-   "pass": 17,
-   "improve": 8,
+   "pass": 21,
+   "improve": 4,
    "fail": 0,
    "manual": 1,
    "na": 1,
-   "score": 81
+   "score": 89
   },
   {
    "area": "SEO",
@@ -253,12 +253,12 @@
    "area": "SXO",
    "name": "SXO & Accessibility",
    "total": 21,
-   "pass": 15,
-   "improve": 1,
+   "pass": 16,
+   "improve": 0,
    "fail": 0,
    "manual": 5,
    "na": 0,
-   "score": 98
+   "score": 100
   },
   {
    "area": "SXO",
@@ -458,12 +458,13 @@
   "A named reviewer on 424 of 426 pages",
   "Official sources linked at the end of 126 articles",
   "Only the website's own known scripts can run (strict security policy)",
-  "One original price study with open data: 84 agency websites"
+  "One original price study with open data: 84 agency websites",
+  "Lighthouse finds nothing that delays the first paint, no unused styles and no oversized images on the 3 pages tested"
  ],
  "next": [
-  "Measure how often AI tools name Openink Hub (30 fixed questions are ready)",
-  "Add smaller image sizes for phones",
+  "Get named in AI answers (first measurement: 0 of 12 answers)",
   "Reduce the weight of Google Tag Manager",
-  "Add education for the rest of the team and the ISO certificate number"
+  "Add education for the rest of the team and the ISO certificate number",
+  "Add real client examples to more pages"
  ]
 }
