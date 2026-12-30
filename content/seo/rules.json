@@ -771,6 +771,10 @@
       "/website-maintenance-checklist/",
       "/website-maintenance-cost/",
       "/website-optimization/"
+    ],
+    "/google-my-business/": [
+      "/how-to-setup-gmb-step-by-step-local-guide/",
+      "/boost-your-business-with-geo-targeting-marketing/"
     ]
   }
 }

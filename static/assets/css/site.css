@@ -804,3 +804,5 @@ main:has(.work-more) .wrap.narrow:has(>.c-card.prose>ul:only-child:not(.guide-li
 @media (min-width:1000px){.prose .all-rates{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* AEO and GEO pages: rows of six cards sit three across, so no gap is left at the end */
 @media (min-width:900px){main:has(a[href="#framework"]) .svc-cards-auto:has(>:nth-child(6):last-child){grid-template-columns:repeat(3,1fr)}}
+/* two price cards fill the row, so no gap is left where a third would be */
+@media (min-width:1120px){.prose .rate-cards:has(>:nth-child(2):last-child){margin-inline:0;grid-template-columns:repeat(2,1fr)}}
