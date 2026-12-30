@@ -353,6 +353,7 @@ export function fixRecord(rec) {
         if (!n.telephone && B.phone) n.telephone = B.phone;
         n.publishingPrinciples = `${SITE.url}/editorial-policy/`;
         if (AUTHORS._company?.certificate) n.hasCertification = { "@type": "Certification", name: AUTHORS._company.certificate };
+        if (AUTHORS._company?.description) n.description = AUTHORS._company.description;
         if (AUTHORS._company?.gstin) n.taxID = AUTHORS._company.gstin;
         if (AUTHORS._company?.founded) n.foundingDate = AUTHORS._company.founded;
         if (AUTHORS._company?.award) n.award = AUTHORS._company.award;
@@ -364,6 +365,13 @@ export function fixRecord(rec) {
     const V = AUTHORS._review;
     if (isReviewed(rec, V, AUTHORS))
       graph.push({ "@type": "WebPage", "@id": `${url}#reviewed`, url, name: title, reviewedBy: personNode(V.reviewer) });
+    // our WhatsApp platform (customers sign in at automate.openinkhub.io). The price only goes on the page that shows it. No rating: we have none to publish.
+    if (["/", "/whatsapp-ai-chatbot/"].includes(rec.path)) graph.push({ "@type": "SoftwareApplication", "@id": `${SITE.url}/whatsapp-ai-chatbot/#software`,
+      name: "Openink Hub WhatsApp AI Chatbot", applicationCategory: "BusinessApplication", operatingSystem: "Web browser", url: `${SITE.url}/whatsapp-ai-chatbot/`,
+      description: "WhatsApp automation platform on the Official Meta Cloud API: AI chatbot, broadcast campaigns, follow-ups, team inbox and CRM in one place.",
+      featureList: ["AI chatbot", "Broadcast campaigns", "Automatic follow-ups", "Team inbox", "Unified CRM"], publisher: { "@id": orgId },
+      ...(rec.path === "/" ? {} : { offers: { "@type": "Offer", url, price: "9999", priceCurrency: "INR", priceSpecification: { "@type": "UnitPriceSpecification", price: "9999", priceCurrency: "INR",
+        valueAddedTaxIncluded: false, billingDuration: 1, unitCode: "ANN" }, seller: { "@id": orgId } } }) });
     // original data published with an article (authors.json has no part in it: content/seo/datasets.json)
     const D = DATASETS[rec.path];
     if (D) graph.push({ "@type": "Dataset", "@id": `${url}#dataset`, name: D.name, description: D.description, url, creator: { "@id": orgId }, isAccessibleForFree: true,
