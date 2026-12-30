@@ -11,7 +11,8 @@
   }
   var onScroll = function () { header && header.classList.toggle("scrolled", window.scrollY > 8); };
   window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  // first check after the first paint: reading scrollY earlier forces an extra layout
+  requestAnimationFrame(function () { setTimeout(onScroll, 0); });
 
   // gentle reveal for cards/sections
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
