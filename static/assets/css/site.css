@@ -715,6 +715,8 @@ main :is(p, li, td, dd, small, blockquote) a:not([class]):hover{text-decoration-
 .prose .web-rates .price strong{font:800 28px/1.1 var(--f-head);color:var(--ink)}
 .prose .web-rates .svc-card .spec{font-size:14.5px;margin-bottom:8px}
 .prose .web-rates .svc-card .spec+.btn{margin-top:auto}
+/* six price cards: 3 per row, 2 rows on desktop */
+@media (min-width:1000px){.wrap.narrow:has(>.c-card .web-rates>:nth-child(6):last-child){max-width:var(--wrap)}.prose .web-rates:has(>:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* ---- home page: FAQ and guide cards use the full page width ---- */
 .home-faq{padding-block:64px}.home-faq .faq-list,.is-about .faq-list{grid-template-columns:repeat(6,minmax(0,1fr))}.faq-list>.faq-card{grid-column:span 2;min-width:0;overflow-wrap:anywhere}.faq-list>.faq-card:first-child:nth-last-child(3n+1){grid-column:1/-1}.faq-list>.faq-card:first-child:nth-last-child(3n+2),.faq-list>.faq-card:first-child:nth-last-child(3n+2)+.faq-card{grid-column:span 3}

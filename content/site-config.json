@@ -15,10 +15,6 @@
       "href": "/best-seo-services-in-india/",
       "children": [
         {
-          "label": "WhatsApp Automation",
-          "href": "/whatsapp-ai-chatbot/"
-        },
-        {
           "label": "Website Development",
           "href": "/website-design-agency/"
         },
@@ -29,6 +25,10 @@
         {
           "label": "Social Media Optimization",
           "href": "/social-media-optimization/"
+        },
+        {
+          "label": "WhatsApp Automation",
+          "href": "/whatsapp-ai-chatbot/"
         },
         {
           "label": "AI Tools",
