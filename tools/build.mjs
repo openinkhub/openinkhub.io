@@ -14,7 +14,8 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { fixRecord, fixHtml, listingLabel, RULES, SQUIRRLY, COPY_MISSES } from "./seo-fix.mjs";
+import { engineRecords, GUEST_HUB, PROFILE_HUB } from "./engine-content.mjs";
+import { fixRecord, fixHtml, imageSize, listingLabel, RULES, SQUIRRLY, COPY_MISSES } from "./seo-fix.mjs";
 import { makeCover, makeArticleCover, coverFigure } from "./covers.mjs";
 import { kitHtml, cardify, cardLists, faqPlain, openDetails, fixLinks } from "./layout.mjs";
 import { polishHtml, toMarkdown, isReviewed } from "./polish.mjs";
@@ -230,7 +231,11 @@ function cityCompare(rec) {
 </div></section>`;
 }
 const RECS = fs.readdirSync(path.join(C, "pages")).filter((n) => n.endsWith(".json")).sort()
-  .map((n) => load(path.join(C, "pages", n))).filter((r) => r.status === 200 && r.head).map(fixRecord); // safe SEO auto-fixes (content/seo/rules.json)
+  .map((n) => load(path.join(C, "pages", n))).filter((r) => r.status === 200 && r.head);
+// articles, guest posts and business profiles sent by the Engine (content/engine, checked in engine-content.mjs)
+const sizeAttr = (src) => { const d = imageSize(path.join(ROOT, "static", ...src.split("/").filter(Boolean))); return d?.w && d?.h ? ` width="${d.w}" height="${d.h}"` : ""; };
+RECS.push(...engineRecords(new Set(RECS.map((r) => r.path)), sizeAttr));
+RECS.forEach(fixRecord); // safe SEO auto-fixes (content/seo/rules.json)
 // client case studies on city pages (content/city-case-studies.json), added before the SEO checks read the content
 const CASES = fs.existsSync(path.join(C, "city-case-studies.json")) ? load(path.join(C, "city-case-studies.json")) : {};
 for (const r of RECS) addCaseStudy(r, CASES, HOME.work?.items || []);
@@ -303,6 +308,7 @@ function directAnswers(html, kp, p) {
   return promoteAnswer(html, kp, p);
 }
 const POSTS = RECS.filter((r) => r.type === "post").sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+const OWN_POSTS = POSTS.filter((r) => !r.guest); // guest posts are listed in their categories, never picked for the home page or service pages
 const now = new Date();
 const VERSION = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}${pad(now.getHours())}${pad(now.getMinutes())}`;
 
@@ -427,6 +433,8 @@ function waIconLink(p) {
   const link = p?.endsWith("/") ? `\nPage: ${BASE}${p}` : ""; // not on the 404 page
   return `${CFG.contact.whatsapp}?text=${encodeURIComponent(`${W.greeting} ${own || W.default}${link}`)}`;
 }
+// the lists of guest posts and business profiles are linked in the footer once they exist
+const ENGINE_HUBS = [[GUEST_HUB, "Guest Posts"], [PROFILE_HUB, "Business Profiles"]].filter(([h]) => RECS.some((r) => r.path === h)).map(([h, t]) => `<a href="${h}">${t}</a> · `).join("");
 function footer(p) {
   const c = CFG.contact;
   const SOC = { "instagram.com": ["instagram", "Instagram"], "facebook.com": ["facebook", "Facebook"], "linkedin.com": ["linkedin", "LinkedIn"], "x.com": ["x", "X (Twitter)"] };
@@ -458,7 +466,7 @@ function footer(p) {
   </div>
   <div class="foot-bar"><div class="wrap foot-bottom">
     <span>© ${now.getFullYear()} ${E(CFG.name)}. All rights reserved.</span>
-    <span class="legal"><a href="/best-expert-in-answer-engine-optimization/">About Us</a> · <a href="/contact-us/">Contact Us</a> · ${CFG.footer.legal.map((l) => `<a href="${E(l.href)}">${E(l.label)}</a>`).join(" · ")}</span>
+    <span class="legal"><a href="/best-expert-in-answer-engine-optimization/">About Us</a> · <a href="/contact-us/">Contact Us</a> · ${ENGINE_HUBS}${CFG.footer.legal.map((l) => `<a href="${E(l.href)}">${E(l.label)}</a>`).join(" · ")}</span>
   </div></div>
 </footer>
 <aside aria-label="WhatsApp chat"><a class="wa-float" href="${E(waIconLink(p))}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${icon("wa")}</a></aside>
@@ -992,10 +1000,10 @@ function pageTpl(rec) {
   const crumb = len(rec.title) < 60 ? rec.title : wcut(h1Txt, 60);
   return document_(rec, `<section class="page-hero${legal ? " page-hero-sm" : ""}">
   <div class="wrap ${heroImg ? "hero-split" : ""}">
-    <div>${breadcrumb(rec.hub ? [[rec.whatsapp_guide ? "WhatsApp AI Chatbot" : "Website Design & Development", rec.hub], [rec.card_title || crumb, null]] : [[crumb, null]])}
+    <div>${breadcrumb(rec.profile ? [["Business Profiles", PROFILE_HUB], [crumb, null]] : rec.hub ? [[rec.whatsapp_guide ? "WhatsApp AI Chatbot" : "Website Design & Development", rec.hub], [rec.card_title || crumb, null]] : [[crumb, null]])}
     ${eyebrow ? `<span class="eyebrow">${E(eyebrow)}</span>` : ""}
     <h1>${h1}</h1>${lead ? `<!--seo:content-->${lead}<!--/seo:content-->` : ""}
-    ${legal ? "" : rec.plan || (CFG.live_report.pages || []).includes(rec.path) ? `<div class="hero-ctas">${liveReportBtn()}<a class="btn btn-ghost" href="/contact-us/">Contact Us</a></div>` : `<div class="hero-ctas"><a class="btn btn-primary" href="${E(CFG.contact.demo_url)}" target="_blank" rel="noopener">Schedule a Free Demo</a><a class="btn btn-ghost" href="/contact-us/">Contact Us</a></div>`}
+    ${legal ? "" : rec.profile ? (rec.profile.phone ? `<div class="hero-ctas"><a class="btn btn-primary" href="tel:${E(rec.profile.phone)}">Call ${E(rec.profile.name)}</a></div>` : "") : rec.plan || (CFG.live_report.pages || []).includes(rec.path) ? `<div class="hero-ctas">${liveReportBtn()}<a class="btn btn-ghost" href="/contact-us/">Contact Us</a></div>` : `<div class="hero-ctas"><a class="btn btn-primary" href="${E(CFG.contact.demo_url)}" target="_blank" rel="noopener">Schedule a Free Demo</a><a class="btn btn-ghost" href="/contact-us/">Contact Us</a></div>`}
     </div>${heroImg}
   </div>
 </section>
@@ -1011,7 +1019,7 @@ ${rec.plan ? brochureBar(rec.plan) : ""}${cityCompare(rec)}${hubArticles(rec)}${
 const ART_USED = new Set();
 function serviceArticles(rec, n = 2) {
   const SA = RULES.service_articles || {};
-  const forSvc = (svc) => POSTS.filter((p) => p.path !== rec.path && (serviceFor(p) || []).includes(svc));
+  const forSvc = (svc) => OWN_POSTS.filter((p) => p.path !== rec.path && (serviceFor(p) || []).includes(svc));
   // rules.json service_article_picks: a fixed list of posts for this page
   const fixed = (RULES.service_article_picks || {})[rec.path];
   let pool = fixed ? fixed.map((u) => POSTS.find((p) => p.path === u)).filter(Boolean) : forSvc(rec.path);
@@ -1030,7 +1038,7 @@ function serviceArticles(rec, n = 2) {
 
 function related(rec, n = 3) {
   const cats = new Set((rec.categories || []).map((c) => c.path));
-  const pool = POSTS.filter((p) => p.path !== rec.path && (p.categories || []).some((c) => cats.has(c.path)));
+  const pool = OWN_POSTS.filter((p) => p.path !== rec.path && (p.categories || []).some((c) => cats.has(c.path)));
   // content-plan articles: same hub first, then same cluster
   if (rec.brief_hub) {
     const score = (p) => (p.brief_hub === rec.brief_hub ? 2 : 0) + (p.cluster && p.cluster === rec.cluster ? 1 : 0);
@@ -1040,7 +1048,7 @@ function related(rec, n = 3) {
   // prefer non-city articles, oldest first (matches the original ordering)
   pool.sort((a, b) => (isCityPath(a.path) - isCityPath(b.path)) ||
     (a.date || "").localeCompare(b.date || ""));
-  return pool.length ? pool.slice(0, n) : POSTS.filter((p) => p.path !== rec.path).slice(0, n);
+  return pool.length ? pool.slice(0, n) : OWN_POSTS.filter((p) => p.path !== rec.path).slice(0, n);
 }
 
 const noSize = (u) => u.replace(/-\d+x\d+(?=\.\w+$)/, "");
@@ -1375,7 +1383,7 @@ function homeTpl(rec) {
   const sol = H.solutions.links.map((l) => `<a class="sol-link" href="${E(l.href)}">${E(l.label)}${icon("arrow")}</a>`).join("");
   const faqItems = RULES.autofix.plainFaq ? `<div class="faq-list">${H.faq.items.map((f) => `<div class="faq-card"><h3>${E(f.q)}</h3><div class="faq-a"><p>${f.a}</p></div></div>`).join("")}</div>`
     : H.faq.items.map((f) => `<details class="faq"><summary>${E(f.q)}</summary><div class="faq-a"><p>${f.a}</p></div></details>`).join("");
-  const latest = POSTS.filter((p) => !isCityPath(p.path)).slice(0, 3).map(postCard).join("");
+  const latest = OWN_POSTS.filter((p) => !isCityPath(p.path)).slice(0, 3).map(postCard).join("");
   const blogCat = CATS.find((c) => c.slug === "best-seo-content-agency")?.path || "/";
   return document_(rec, (RULES.autofix.linkText ? (h) => fixLinks(h, titleOf) : (h) => h)(`<!--seo:content--><section class="hero">
   <div class="hero-bg" aria-hidden="true"></div>
@@ -1504,7 +1512,7 @@ function sitemaps() {
 function notFound() {
   const rec = { path: "/404", head: { title: "Page not found | Openink Hub", lang: "en-US", links: [], jsonld: [],
     meta: [{ attr: "name", key: "robots", content: "noindex,follow" }] } };
-  const latest = POSTS.slice(0, 3).map(postCard).join("");
+  const latest = OWN_POSTS.slice(0, 3).map(postCard).join("");
   write("/404.html", document_(rec, `<section class="page-hero"><div class="wrap narrow center">
 <span class="eyebrow">Error 404</span><h1>We couldn’t find that page</h1>
 <p class="lead">The link may be outdated. Try one of our services or the latest articles below.</p>
@@ -1628,7 +1636,7 @@ function addCovers() {
     if (/<img\b/.test(r.content_html || "")) continue;
     const h1 = stripTags(r.h1 || r.title || "");
     const title = h1.length <= 90 ? h1 : stripTags(r.head?.title || r.title || h1).replace(/\s*[|–-]\s*openink Hub$/i, "");
-    const img = makeCover({ dir: "pages", slug, title, label: r.type === "guide" ? "Website development guide" : "openink Hub" });
+    const img = makeCover({ dir: "pages", slug: slug.replace(/\//g, "-"), title, label: r.type === "guide" ? "Website development guide" : "openink Hub" });
     const fig = coverFigure(img);
     // after the first paragraph that follows the H1 (that paragraph becomes the hero lead)
     r.content_html = r.content_html.replace(/(<\/h1>\s*(?:<p>[\s\S]*?<\/p>)?)/, `$1\n${fig}\n`);

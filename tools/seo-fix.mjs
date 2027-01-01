@@ -220,9 +220,9 @@ export function fixRecord(rec) {
   rec.keyphrase = kp.keyphrase; rec.keyphrase_source = kp.source; rec.keyphrase_secondary = kp.secondary;
   // plain words (keyphrases kept) and paragraph length - see tools/content-rules.mjs
   if (FIX.realHeadings) realHeadings(rec, fixes);
-  if (FIX.simpleWords) simpleWords(rec, fixes, RULES.simpleWords || {});
-  if (FIX.shortSentences) shortSentences(rec, fixes, RULES.thresholds.sentenceLength.splitOver || 22);
-  if (FIX.longParagraphs) longParagraphs(rec, fixes, RULES.thresholds.paragraphLength.maxWords);
+  if (FIX.simpleWords && !rec.as_written) simpleWords(rec, fixes, RULES.simpleWords || {});
+  if (FIX.shortSentences && !rec.as_written) shortSentences(rec, fixes, RULES.thresholds.sentenceLength.splitOver || 22);
+  if (FIX.longParagraphs && !rec.as_written) longParagraphs(rec, fixes, RULES.thresholds.paragraphLength.maxWords);
 
   // archive / tag pages: unique H1 + repair WordPress's broken archive <title> (e.g. "2026-01-07T05:30:00+05:30")
   if (FIX.listingHeadings && ["archive", "tag"].includes(rec.type)) {

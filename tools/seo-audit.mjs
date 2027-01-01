@@ -14,6 +14,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { engineRecords } from "./engine-content.mjs";
 import { fileURLToPath } from "node:url";
 import { RULES, fixRecord } from "./seo-fix.mjs";
 
@@ -93,7 +94,9 @@ function typesIn(node, out = []) {
 
 // ---------------------------------------------------------------- load
 const recs = fs.readdirSync(PAGES).filter((n) => n.endsWith(".json")).sort()
-  .map((n) => fixRecord(JSON.parse(fs.readFileSync(path.join(PAGES, n), "utf8")))).filter((x) => x.status === 200 && x.head);
+  .map((n) => JSON.parse(fs.readFileSync(path.join(PAGES, n), "utf8"))).filter((x) => x.status === 200 && x.head);
+recs.push(...engineRecords(new Set(recs.map((x) => x.path)))); // sent by the Engine (content/engine)
+recs.forEach(fixRecord);
 // drafts are built but noindex and unlinked: list them, don't score them
 const drafts = recs.filter((x) => x.draft).map((x) => ({ path: x.path, title: x.head.title, n: x.n || "" }));
 recs.splice(0, recs.length, ...recs.filter((x) => !x.draft));

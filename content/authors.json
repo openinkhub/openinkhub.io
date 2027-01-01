@@ -43,7 +43,7 @@
   "_review": {
     "_note": "Reviewer named on every page except the reviewer's own profile (owner confirmed on 2026-12-31 that all pages have been read). Add a NEW page to skip_paths, or its content_source to skip_sources, until it has been reviewed.",
     "reviewer": "Tanya Raj",
-    "skip_sources": [],
+    "skip_sources": ["engine"],
     "skip_paths": []
   }
 }
